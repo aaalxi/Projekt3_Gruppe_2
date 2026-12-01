@@ -5,8 +5,6 @@ public class CarModel {
     private int brandId;
     private String modelName;
 
-    public CarModel() {}
-
     public CarModel(int modelId, int brandId, String modelName) {
         this.modelId = modelId;
         this.brandId = brandId;

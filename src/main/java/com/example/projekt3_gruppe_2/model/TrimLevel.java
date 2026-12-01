@@ -9,6 +9,8 @@ public class TrimLevel {
     private String trimLevelName;
     private List<Equipment> equipmentList = new ArrayList<>();
 
+    // Denne tomme constructor skal bruges senere for @ModelAttribute, i en controller ansvarlig for,
+    // skabelse af et TrimLevel, da der der skal sendes en tom TrimLevel med til createTrimLevel
     public TrimLevel() {}
 
     public TrimLevel(int trimLevelId, String trimLevelName, int modelId) {
