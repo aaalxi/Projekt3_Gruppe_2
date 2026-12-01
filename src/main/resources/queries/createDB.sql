@@ -1,8 +1,8 @@
 -- ALL CREATE QUERIES GOES IN THIS FILE  --
 DROP DATABASE IF EXISTS projekt3_gruppe_2_db;
-CREATE DATABASE IF NOT EXISTS projekt3_gruppe_2_db;
+CREATE DATABASE IF NOT EXISTS Projekt3_Gruppe_2_db;
 
-USE projekt3_gruppe_2_db;
+USE Projekt3_Gruppe_2_db;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Brand;
 DROP TABLE IF EXISTS CarModel;
@@ -19,13 +19,13 @@ CREATE TABLE User(
        );
 
 CREATE TABLE Brand (
-                       brand_id INT NOT NULL,
+                       brand_id INT AUTO_INCREMENT,
                        brand_name VARCHAR(60) NOT NULL,
-                       PRIMARY KEY (brand_id)
+                       PRIMARY KEY (brand_id)               -- NO NOT NULL INFRONT OF PRIMARY KEY--
 );
 
 CREATE TABLE CarModel (
-                          model_id INT NOT NULL,
+                          model_id INT AUTO_INCREMENT,
                           brand_id INT NOT NULL,
                           model_name VARCHAR(60) NOT NULL,
                           PRIMARY KEY (model_id),
@@ -33,7 +33,7 @@ CREATE TABLE CarModel (
 );
 
 CREATE TABLE TrimLevel (
-                           trim_level_id INT NOT NULL,
+                           trim_level_id INT AUTO_INCREMENT,
                            model_id INT NOT NULL,
                            trim_level_name VARCHAR(45) NOT NULL,
                            PRIMARY KEY (trim_level_id),
@@ -41,7 +41,7 @@ CREATE TABLE TrimLevel (
 );
 
 CREATE TABLE Equipment (
-                           equipment_id INT NOT NULL,
+                           equipment_id INT AUTO_INCREMENT,
                            equipment_name VARCHAR(45) NOT NULL,
                            PRIMARY KEY (equipment_id)
 );
@@ -55,15 +55,17 @@ CREATE TABLE TrimLevelEquipment (
 );
 
 CREATE TABLE Car (
+                     car_number INT,                             -- NOTICE: THIS PK IS NOT AUTO INCREMENTED --
                      trim_level_id INT NOT NULL,
-                     car_number INT NOT NULL,
                      frame_number VARCHAR (45) NOT NULL,
                      steel_price DECIMAL (7,2) NOT NULL,
                      registration_fee DECIMAL (7,2) NOT NULL,
                      co2_emission DECIMAL (5,2) NOT NULL,
                      status ENUM ('LEASEABLE', 'LEASED', 'MAINTENANCE', 'SELLABLE', 'SOLD') NOT NULL DEFAULT 'LEASEABLE',
                      PRIMARY KEY (car_number),
-                     FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id)
+                     FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id),
+                     INDEX index_frame_number (frame_number)        -- SECONDARY KEY --
+
 );
 
 
