@@ -21,7 +21,7 @@ CREATE TABLE User(
 CREATE TABLE Brand (
                        brand_id INT AUTO_INCREMENT,
                        brand_name VARCHAR(60) NOT NULL,
-                       PRIMARY KEY (brand_id)               -- NO NOT NULL INFRONT OF PRIMARY KEY--
+                       PRIMARY KEY (brand_id)               -- NO NOT NULL IN FRONT OF PRIMARY KEY--
 );
 
 CREATE TABLE CarModel (
