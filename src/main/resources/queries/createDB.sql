@@ -55,7 +55,6 @@ CREATE TABLE TrimLevelEquipment (
 );
 
 CREATE TABLE Car (
-                     car_id INT NOT NULL,
                      trim_level_id INT NOT NULL,
                      car_number INT NOT NULL,
                      frame_number VARCHAR (45) NOT NULL,
@@ -63,7 +62,7 @@ CREATE TABLE Car (
                      registration_fee DECIMAL (7,2) NOT NULL,
                      co2_emission DECIMAL (5,2) NOT NULL,
                      status ENUM ('LEASEABLE', 'LEASED', 'MAINTENANCE', 'SELLABLE', 'SOLD') NOT NULL DEFAULT 'LEASEABLE',
-                     PRIMARY KEY (car_id),
+                     PRIMARY KEY (car_number),
                      FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id)
 );
 
