@@ -7,7 +7,7 @@ public class Car {
     private String brand;
     private String model;
     private String trimLevel;
-    private int trimlevelId;
+    private int trimLevelId;
     private BigDecimal steelPrice;
     private BigDecimal registrationFee;
     private double co2Emission;
@@ -18,7 +18,7 @@ public class Car {
                String brand,
                String model,
                String trimLevel,
-               int trimlevelId,
+               int trimLevelId,
                BigDecimal steelPrice,
                BigDecimal registrationFee,
                double co2Emission,
@@ -28,10 +28,50 @@ public class Car {
         this.brand = brand;
         this.model = model;
         this.trimLevel = trimLevel;
-        this.trimlevelId = trimlevelId;
+        this.trimLevelId = trimLevelId;
         this.steelPrice = steelPrice;
         this.registrationFee = registrationFee;
         this.co2Emission = co2Emission;
         this.status = status;
+    }
+
+    public int getCarNumber() {
+        return carNumber;
+    }
+
+    public String getFrameNumber() {
+        return frameNumber;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public String getTrimLevel() {
+        return trimLevel;
+    }
+
+    public int getTrimLevelId() {
+        return trimLevelId;
+    }
+
+    public BigDecimal getSteelPrice() {
+        return steelPrice;
+    }
+
+    public BigDecimal getRegistrationFee() {
+        return registrationFee;
+    }
+
+    public double getCo2Emission() {
+        return co2Emission;
+    }
+
+    public CarStatus getStatus() {
+        return status;
     }
 }
