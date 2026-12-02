@@ -2,19 +2,21 @@ package com.example.projekt3_gruppe_2.repository;
 
 import com.example.projekt3_gruppe_2.model.Role;
 import com.example.projekt3_gruppe_2.model.User;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 @Repository
 public class UserRepository {
-    private final DataSource dataSource;
 
-    public UserRepository(DataSource dataSource) {
-        this.dataSource = dataSource;
-    }
+    @Autowired
+    DataSource dataSource;
 
     public ArrayList<User> getAllUsers() {
         ArrayList<User> users = new ArrayList<>();
