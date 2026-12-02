@@ -7,18 +7,21 @@ public class Car {
     private String brand;
     private String model;
     private String trimLevel;
-    private int trimlevelId;
+    private int trimLevelId;
     private BigDecimal steelPrice;
     private BigDecimal registrationFee;
     private double co2Emission;
     private CarStatus status;
+
+    public Car() {
+    }
 
     public Car(int carNumber,
                String frameNumber,
                String brand,
                String model,
                String trimLevel,
-               int trimlevelId,
+               int trimLevelId,
                BigDecimal steelPrice,
                BigDecimal registrationFee,
                double co2Emission,
@@ -28,10 +31,90 @@ public class Car {
         this.brand = brand;
         this.model = model;
         this.trimLevel = trimLevel;
-        this.trimlevelId = trimlevelId;
+        this.trimLevelId = trimLevelId;
         this.steelPrice = steelPrice;
         this.registrationFee = registrationFee;
         this.co2Emission = co2Emission;
+        this.status = status;
+    }
+
+    public int getCarNumber() {
+        return carNumber;
+    }
+
+    public void setCarNumber(int carNumber) {
+        this.carNumber = carNumber;
+    }
+
+    public String getFrameNumber() {
+        return frameNumber;
+    }
+
+    public void setFrameNumber(String frameNumber) {
+        this.frameNumber = frameNumber;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getTrimLevel() {
+        return trimLevel;
+    }
+
+    public void setTrimLevel(String trimLevel) {
+        this.trimLevel = trimLevel;
+    }
+
+    public int getTrimLevelId() {
+        return trimLevelId;
+    }
+
+    public void setTrimLevelId(int trimLevelId) {
+        this.trimLevelId = trimLevelId;
+    }
+
+    public BigDecimal getSteelPrice() {
+        return steelPrice;
+    }
+
+    public void setSteelPrice(BigDecimal steelPrice) {
+        this.steelPrice = steelPrice;
+    }
+
+    public BigDecimal getRegistrationFee() {
+        return registrationFee;
+    }
+
+    public void setRegistrationFee(BigDecimal registrationFee) {
+        this.registrationFee = registrationFee;
+    }
+
+    public double getCo2Emission() {
+        return co2Emission;
+    }
+
+    public void setCo2Emission(double co2Emission) {
+        this.co2Emission = co2Emission;
+    }
+
+    public CarStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(CarStatus status) {
         this.status = status;
     }
 }

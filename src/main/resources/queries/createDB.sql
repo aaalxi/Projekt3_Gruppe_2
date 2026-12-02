@@ -13,7 +13,7 @@ DROP TABLE IF EXISTS Car;
 
 CREATE TABLE User(
               user_id INT PRIMARY KEY AUTO_INCREMENT,
-              user_name INT UNIQUE,
+              user_name VARCHAR(50) UNIQUE,
               password_hashed VARCHAR(255) NOT NULL,
               role ENUM('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
        );
