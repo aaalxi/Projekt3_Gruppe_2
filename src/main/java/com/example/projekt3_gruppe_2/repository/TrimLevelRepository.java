@@ -17,6 +17,7 @@ public class TrimLevelRepository {
     DataSource dataSource;
 
 
+    // Nicklas - Gemmer et TrimLevel
     public void saveTrimLevel(TrimLevel t) {
         String sql = "INSERT INTO TrimLevel (model_id, trim_level_name) VALUES (?, ?)";
         String linkSql = "INSERT INTO TrimLevelEquipment (trim_level_id, equipment_id) VALUES (?, ?)";
@@ -56,6 +57,7 @@ public class TrimLevelRepository {
         }
     }
 
+    // Nicklas - Finder TrimLevel Med dets ID
     public TrimLevel getTrimLevelById(int trimLevelId) throws SQLException {
         String sql = "SELECT trim_level_id, model_id, trim_level_name from TrimLevel where trim_level_id = ?";
 
@@ -76,7 +78,7 @@ public class TrimLevelRepository {
         }
     }
 
-    // Bruger Connection con som parameter da den kun bruges i getTrimLevelById, så den udnytter samme connection.
+    // Nicklas - Bruger Connection con som parameter da den kun bruges i getTrimLevelById, så den udnytter samme connection.
     public List<Equipment> getEquipmentForTrimLevel(Connection con, int trimLevelId) throws SQLException {
         String sql = "SELECT e.equipment_id, e.equipment_name FROM Equipment e JOIN TrimLevelEquipment tle ON tle.equipment_id = e.equipment_id WHERE tle.trim_level_id = ?";
         List<Equipment> equipmentList = new ArrayList<>();
@@ -92,23 +94,28 @@ public class TrimLevelRepository {
         return equipmentList;
     }
 
-    public List<TrimLevel> getTrimLevelByModelId(int modelId) throws SQLException {
-        String sql = "SELECT trim_level_id, model_id, trim_level_name from TrimLevel where model_id = ? ";
-        List<TrimLevel> trimLevelList = new ArrayList<>();
+    // Nicklas - Finder alle TrimLevels som er knyttet til et specifikt model
+    public List<TrimLevel> getTrimLevelByModelId(int modelId) {
+        String sql = "SELECT trim_level_id, model_id, trim_level_name FROM TrimLevel WHERE model_id = ?";
+        List<TrimLevel> trimLevels = new ArrayList<>();
 
-        try (Connection con = dataSource.getConnection()) {
-            PreparedStatement ps = con.prepareStatement(sql);
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setInt(1, modelId);
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    trimLevelList.add(new TrimLevel(rs.getInt("trim_level_id"), rs.getString("trim_level_name"), rs.getInt("model_id")));
+                    trimLevels.add(new TrimLevel(
+                            rs.getInt("trimLevel_id"),
+                            rs.getString("trimLevel_name"),
+                            rs.getInt("model_id")));
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Could not get trim level", e);
+            throw new RuntimeException("Could not get trim levels", e);
         }
-        return trimLevelList;
+        return trimLevels;
     }
 }
 
