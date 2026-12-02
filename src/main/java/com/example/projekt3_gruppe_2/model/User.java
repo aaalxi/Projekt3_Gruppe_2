@@ -3,14 +3,14 @@ package com.example.projekt3_gruppe_2.model;
 public class User {
     private int userId;
     private String userName;
-    private String password;
+    private String passwordHashed;
     private Role role;
 
     //AVA HAR LAVET HER INDTIL VIDERE, SKRIV JERES NAVN UDFRA DET I LAVER HER,
     public User (int userId, String userName, String password, Role role){
         this.userId=userId;
         this.userName=userName;
-        this.password=password;
+        this.passwordHashed =password;
         this.role=role;
     }
 
@@ -30,12 +30,12 @@ public class User {
         this.userName = userName;
     }
 
-    public String getPassword() {
-        return password;
+    public String getPasswordHashed() {
+        return passwordHashed;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPasswordHashed(String passwordHashed) {
+        this.passwordHashed = passwordHashed;
     }
 
     public Role getRole() {
