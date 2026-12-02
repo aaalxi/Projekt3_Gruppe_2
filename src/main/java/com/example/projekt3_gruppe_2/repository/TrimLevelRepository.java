@@ -95,7 +95,7 @@ public class TrimLevelRepository {
     }
 
     // Nicklas - Finder alle TrimLevels som er knyttet til et specifikt model
-    public List<TrimLevel> getTrimLevelByModelId(int modelId) {
+    public List<TrimLevel> getTrimLevelsByModelId(int modelId) {
         String sql = "SELECT trim_level_id, model_id, trim_level_name FROM TrimLevel WHERE model_id = ?";
         List<TrimLevel> trimLevels = new ArrayList<>();
 
