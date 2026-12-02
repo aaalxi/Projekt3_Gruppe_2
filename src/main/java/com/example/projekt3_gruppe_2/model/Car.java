@@ -1,6 +1,6 @@
 package com.example.projekt3_gruppe_2.model;
 import java.math.BigDecimal;
-
+//Mikkel
 public class Car {
     private int carNumber;
     private String frameNumber;
