@@ -43,4 +43,54 @@ public class UserRepository {
 
     }
 
+    public User getUserById(int id) {
+        String sql = "SELECT user_id, user_name, password_hashed, role FROM User WHERE user_id = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                return new User(
+                        rs.getInt("user_id"),
+                        rs.getString("user_name"),
+                        rs.getString("password_hashed"),
+                        Role.valueOf(rs.getString("role")));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not get user", e);
+        }
+    }
+
+    public int countByRole(Role role) {
+        String sql = "SELECT COUNT(*) FROM User WHERE role = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, role.name());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not count users", e);
+        }
+    }
+
+    public void deleteUser(int userId) {
+        String sql = "DELETE FROM User WHERE user_id = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not delete user", e);
+        }
+    }
+
 }
