@@ -7,7 +7,7 @@ public class Car {
     private String brand;
     private String model;
     private String trimLevel;
-    private int trimLevelId;
+    private Integer trimLevelId;
     private BigDecimal steelPrice;
     private BigDecimal registrationFee;
     private double co2Emission;
@@ -21,7 +21,7 @@ public class Car {
                String brand,
                String model,
                String trimLevel,
-               int trimLevelId,
+               Integer trimLevelId,
                BigDecimal steelPrice,
                BigDecimal registrationFee,
                double co2Emission,
@@ -78,11 +78,11 @@ public class Car {
         this.trimLevel = trimLevel;
     }
 
-    public int getTrimLevelId() {
+    public Integer getTrimLevelId() {
         return trimLevelId;
     }
 
-    public void setTrimLevelId(int trimLevelId) {
+    public void setTrimLevelId(Integer trimLevelId) {
         this.trimLevelId = trimLevelId;
     }
 

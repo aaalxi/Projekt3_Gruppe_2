@@ -45,12 +45,13 @@
         </div>
         <div>
             <label for="trimLevelId">Trimlevel</label>
-            <select id="trimLevelId" th:field="*{trimLevelId}" required
+            <select id="trimLevelId" name="trimLevelId" required
                     th:disabled="${selectedModelId == null}">
                 <option value="">Choose trimlevel</option>
                 <option th:each="trimLevel : ${trimLevels}"
                         th:value="${trimLevel.trimLevelId}"
-                        th:text="${trimLevel.trimLevelName}">
+                        th:text="${trimLevel.trimLevelName}"
+                        th:selected="${car.trimLevelId != null and car.trimLevelId == trimLevel.trimLevelId}">
                 </option>
             </select>
         </div>
