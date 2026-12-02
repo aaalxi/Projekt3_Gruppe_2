@@ -27,6 +27,10 @@ public class CarRepository {
 
     // Jesper - Gemmer bilens trimniveau-id; brand og model gemmes ikke direkte på bilen.
     public void createCar(Car car) {
+        if (car.getTrimLevelId() == null) {
+            throw new IllegalArgumentException("Bilen skal have et trimniveau");
+        }
+
         String sql = """
                 INSERT INTO car (
                     car_number, trim_level_id, frame_number, steel_price,

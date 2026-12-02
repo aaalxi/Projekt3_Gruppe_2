@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Car</title>
+</head>
+<body>
+<main>
+    <h1>Create Car</h1>
+    <p th:if="${created}" role="status">Bilen er oprettet.</p>
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <!-- GET-genindlæsning bruger de samme felter, så indtastede værdier bevares. -->
+    <form method="post" th:action="@{/cars/create}" th:object="${car}">
+        <div>
+            <label for="brandId">Brand</label>
+            <select id="brandId" name="brandId" required>
+                <option value="">Choose brand</option>
+                <option th:each="brand : ${brands}"
+                        th:value="${brand.brandId}"
+                        th:text="${brand.brandName}"
+                        th:selected="${selectedBrandId != null and selectedBrandId == brand.brandId}">
+                </option>
+            </select>
+            <button type="submit" formmethod="get" formaction="/cars/create" formnovalidate>
+                Load models
+            </button>
+        </div>
+        <div>
+            <label for="modelId">Model</label>
+            <select id="modelId" name="modelId" required
+                    th:disabled="${selectedBrandId == null}">
+                <option value="">Choose model</option>
+                <option th:each="carModel : ${models}"
+                        th:value="${carModel.modelId}"
+                        th:text="${carModel.modelName}"
+                        th:selected="${selectedModelId != null and selectedModelId == carModel.modelId}">
+                </option>
+            </select>
+            <button type="submit" formmethod="get" formaction="/cars/create" formnovalidate
+                    th:disabled="${selectedBrandId == null}">
+                Load trim levels
+            </button>
+        </div>
+        <div>
+            <label for="trimLevelId">Trimlevel</label>
+            <select id="trimLevelId" name="trimLevelId" required
+                    th:disabled="${selectedModelId == null}">
+                <option value="">Choose trimlevel</option>
+                <option th:each="trimLevel : ${trimLevels}"
+                        th:value="${trimLevel.trimLevelId}"
+                        th:text="${trimLevel.trimLevelName}"
+                        th:selected="${car.trimLevelId != null and car.trimLevelId == trimLevel.trimLevelId}">
+                </option>
+            </select>
+        </div>
+        <div>
+            <label for="carNumber">Car number</label>
+            <input id="carNumber" type="number" min="1" th:field="*{carNumber}" required>
+        </div>
+        <div>
+            <label for="frameNumber">Frame number</label>
+            <input id="frameNumber" type="text" maxlength="45" th:field="*{frameNumber}" required>
+        </div>
+        <div>
+            <label for="steelPrice">Steel price</label>
+            <input id="steelPrice" type="number" min="0" step="0.01" th:field="*{steelPrice}" required>
+        </div>
+        <div>
+            <label for="registrationFee">Registration Fee</label>
+            <input id="registrationFee" type="number" min="0" step="0.01"
+                   th:field="*{registrationFee}" required>
+        </div>
+        <div>
+            <label for="co2Emission">CO2-Emission</label>
+            <input id="co2Emission" type="number" min="0" step="0.01" th:field="*{co2Emission}" required>
+        </div>
+
+        <button type="submit">Create Car</button>
+    </form>
+</main>
+</body>
+</html>
