@@ -2,6 +2,7 @@ package com.example.projekt3_gruppe_2.repository;
 
 import com.example.projekt3_gruppe_2.model.Role;
 import com.example.projekt3_gruppe_2.model.User;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -14,10 +15,10 @@ import java.sql.SQLException;
 //Ava
 @Repository
 public class UserRepository {
-    private DataSource dataSource;
-    private JdbcTemplate jdbcTemplate;
+    private final DataSource dataSource;
+    private final JdbcTemplate jdbcTemplate;
 
-    private RowMapper<User> users = (rs, rowNum) ->
+    private final RowMapper<User> users = (rs, rowNum) ->
            new User(rs.getInt("user_id"),
                    rs.getString("user_name"),
                    rs.getString("password_hashed"),
@@ -30,9 +31,11 @@ public class UserRepository {
 
     //Ava
     public User findByUsername(String username){
-        String sql ="SELECT * FROM user WHERE username = ?";
-        try{ return jdbcTemplate.queryForObject(sql, users, username);
-        }catch (org.springframework.dao.DataAccessException e){
+        String sql ="SELECT * FROM user WHERE user_name = ?";
+        try{
+            return jdbcTemplate.queryForObject(sql, users, username);
+        }catch (EmptyResultDataAccessException e){
+            System.out.println("User not found");
             return null;
         }
     }
@@ -51,7 +54,8 @@ public class UserRepository {
         }
     }
 
-    public void getAll(){
+    public void deleteUser(User user){
+
     }
 
 }

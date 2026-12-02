@@ -1,5 +1,5 @@
 package com.example.projekt3_gruppe_2.config;
-/*
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -9,12 +9,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 public class PasswordConfig {
 
     @Bean
-    public PasswordEncoder passwordEncode(){
+    public PasswordEncoder getEncoder(){
         return new BCryptPasswordEncoder();
     }
 
     public static void main(String []args){
-        System.out.println();
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        System.out.println(encoder.encode("1234"));
     }
 
-}*/
+}

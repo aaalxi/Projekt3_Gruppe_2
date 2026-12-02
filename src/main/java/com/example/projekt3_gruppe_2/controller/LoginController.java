@@ -29,15 +29,15 @@ public class LoginController {
     @PostMapping("/login")
     public String login(HttpSession session,
                         Model model,
-                        @RequestParam String username,
+                        @RequestParam String userName,
                         @RequestParam String password){
-        User user = service.login(username, password);
+        User user = service.login(userName, password);
         if (user==null){
             model.addAttribute("error", "Wrong password or username");
-            return "redirect:/login";
+            return "/";
         } //logic for handling for role and pages is missing
         session.setAttribute("userId", user.getUserId());
-        return "redirect:/";
+        return "/a";
     }
 
 
@@ -46,18 +46,6 @@ public class LoginController {
 
 
 
-    /*
-    // Kontrollerer loginoplysningerne og viser en fejl, hvis login afvises. - Jesper
-    @PostMapping("/login")
-    public String login(@RequestParam String userName,
-                        @RequestParam String password,
-                        Model model) {
-        if (service.login(userName, password)) {
-            return "redirect:/";
-        }
 
-        // Besked som vises hvis login afvises. - Jesper
-        model.addAttribute("error", "Username or Password is incorrect.");
-        return "index";
-    }*/
+
 }

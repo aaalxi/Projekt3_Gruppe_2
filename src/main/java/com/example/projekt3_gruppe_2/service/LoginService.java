@@ -29,6 +29,6 @@ public class LoginService {
     }
     //Ava
     public boolean allowedAccess (User user, String password){
-        return encoder.matches(user.getPasswordHashed(), password);
+        return encoder.matches(password, user.getPasswordHashed());
     }
 }
