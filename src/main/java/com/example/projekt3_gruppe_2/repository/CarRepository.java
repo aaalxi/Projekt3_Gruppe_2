@@ -5,6 +5,7 @@ import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -18,7 +19,8 @@ import java.util.List;
 @Repository
 public class CarRepository {
 
-    private final DataSource dataSource;
+    @Autowired
+    DataSource dataSource;
 
     // Jesper - DataSource opretter en databaseforbindelse til hver repository-operation.
     public CarRepository(DataSource dataSource) {
