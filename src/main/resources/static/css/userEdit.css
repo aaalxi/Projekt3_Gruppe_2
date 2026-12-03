@@ -1,0 +1,24 @@
+/* Detaljer */
+.detail {
+    margin-bottom: 8px;
+}
+
+.detail strong {
+    display: inline-block;
+    width: 120px;
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.warning {
+    margin: 24px 0 16px 0;
+}
+
+
+/* Mobil */
+@media (max-width: 700px) {
+    .detail strong {
+        display: block;
+        width: auto;
+    }
+}

@@ -1,0 +1,66 @@
+/* Topbar */
+.navbar {
+    background: var(--color-primary);
+    height: 50px;
+}
+
+.navbar-inner {
+    max-width: 1152px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    color: var(--color-text-inverse);
+    font-size: 20px;
+    text-decoration: none;
+    transition: filter 0.2s;
+}
+
+.navbar-brand:hover {
+    filter: brightness(0.80);
+}
+
+.navbar-links {
+    display: flex;
+    gap: 32px;
+}
+
+.navbar-links a {
+    color: var(--color-text-inverse);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navbar-links a:hover {
+    text-decoration: underline;
+}
+
+/* Tablet og mindre: luft i siderne */
+@media (max-width: 1200px) {
+    .navbar-inner {
+        padding: 0 16px;
+    }
+}
+
+/* Mobil: logo over linkene, linkene må ombrydes */
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+    }
+
+    .navbar-inner {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+}

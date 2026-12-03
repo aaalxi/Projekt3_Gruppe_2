@@ -5,6 +5,7 @@ import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -18,7 +19,8 @@ import java.util.List;
 @Repository
 public class CarRepository {
 
-    private final DataSource dataSource;
+    @Autowired
+    DataSource dataSource;
 
     // Jesper - DataSource opretter en databaseforbindelse til hver repository-operation.
     public CarRepository(DataSource dataSource) {
@@ -27,6 +29,10 @@ public class CarRepository {
 
     // Jesper - Gemmer bilens trimniveau-id; brand og model gemmes ikke direkte på bilen.
     public void createCar(Car car) {
+        if (car.getTrimLevelId() == null) {
+            throw new IllegalArgumentException("Bilen skal have et trimniveau");
+        }
+
         String sql = """
                 INSERT INTO car (
                     car_number, trim_level_id, frame_number, steel_price,
