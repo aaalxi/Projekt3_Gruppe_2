@@ -16,7 +16,7 @@
 
     <div class="card">
         <h2>Create user</h2>
-        <a class="btn" th:href="@{/users/create}">Create New User</a>
+        <a class="btn" th:href="@{/admin/createUser}">Create New User</a>
     </div>
 
     <div class="card">
@@ -36,7 +36,7 @@
             <tbody>
             <tr th:each="u : ${users}">
                 <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.userId}"></a></td>
-                <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.userName}"></a></td>
+                <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.username}"></a></td>
                 <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.role}"></a></td>
             </tr>
             </tbody>
