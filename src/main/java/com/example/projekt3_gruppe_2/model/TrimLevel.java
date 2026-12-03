@@ -27,11 +27,11 @@ public class TrimLevel {
         this.trimLevelId = trimLevelId;
     }
 
-    public int getModelId() {
+    public Integer getModelId() {
         return modelId;
     }
 
-    public void setModelId(int modelId) {
+    public void setModelId(Integer modelId) {
         this.modelId = modelId;
     }
 
