@@ -27,17 +27,17 @@ public class UserService {
         // 1. The user must exist
         User user = userRepository.getUserById(userId);
         if (user == null) {
-            throw new IllegalArgumentException("Brugeren findes ikke");
+            throw new IllegalArgumentException("User was not found");
         }
 
         // 2. You cannot delete yourself
         if (userId == currentUserId) {
-            throw new IllegalArgumentException("Du kan ikke slette dig selv");
+            throw new IllegalArgumentException("You can't delete yourself");
         }
 
         // 3. The last admin cannot be deleted
         if (user.getRole() == Role.ADMIN && userRepository.countByRole(Role.ADMIN) <= 1) {
-            throw new IllegalArgumentException("Den sidste admin kan ikke slettes");
+            throw new IllegalArgumentException("The last admin can't be deleted");
         }
 
         userRepository.deleteUser(userId);
