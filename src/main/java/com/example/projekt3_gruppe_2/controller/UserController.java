@@ -47,6 +47,13 @@ public class UserController {
             model.addAttribute("error", e.getMessage());
             return "UserEdit";
         }
-
     }
+
+    //AVA: ADMIN PAGES
+    @GetMapping("/admin/createUser")
+    public String createUser(){
+        return "admin/createUser";
+    }
+
+
 }
