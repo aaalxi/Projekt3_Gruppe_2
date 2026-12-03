@@ -2,9 +2,15 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Frontpage</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
+<body>
+<header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
 <body>
 <main>
     <!-- Overskrift og fejlbesked, hvis loginoplysningerne ikke godkendes. - Jesper -->
@@ -22,7 +28,7 @@
             <input id="password" name="password" type="password" autocomplete="current-password" required>
         </div>
 
-        <button type="submit">Log ind</button>
+        <button type="submit" class="btn">Log ind</button>
     </form>
 
     <a th:href="@{/users}">UserList</a>

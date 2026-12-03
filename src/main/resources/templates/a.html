@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Create User</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+</head>
+<body>
+<header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+<main class="card">
+    <h3>THIS IS A PLACEHOLDER FOR A STARTPAGE ? </h3>
+    <h4>Hello <span th:text="${user.userName}">name</span>!</h4>       <!--AVA: th:text SHOWS TEXT-VALUE IF NOT EMPTY  -->
+
+</main>
+</body>
+</html>

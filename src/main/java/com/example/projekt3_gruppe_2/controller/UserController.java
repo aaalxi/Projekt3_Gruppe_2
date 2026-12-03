@@ -1,5 +1,6 @@
 package com.example.projekt3_gruppe_2.controller;
 
+import com.example.projekt3_gruppe_2.model.Role;
 import com.example.projekt3_gruppe_2.model.User;
 import com.example.projekt3_gruppe_2.service.UserService;
 import jakarta.servlet.http.HttpSession;
@@ -49,10 +50,38 @@ public class UserController {
         }
     }
 
-    //AVA: ADMIN PAGES
+    //AVA: ADMIN PAGES (endpoints): USES SESSION ATTRIBUTE TO CONTROL USER Role / ACCESS
     @GetMapping("/admin/createUser")
-    public String createUser(){
-        return "admin/createUser";
+    public String createUser(HttpSession session,
+                             Model model){
+        Role role = (Role) session.getAttribute("thisUserRole"); //AVA: PARSING/CASTING FROM OBJECT TO Role
+        if (role != Role.ADMIN){
+            return "redirect:/a";
+        }
+        return "/admin/createUser";
+    }
+
+    @PostMapping("admin/createUser")
+    public String postCreateUser(HttpSession session,
+                                 Model model){
+        Role role = (Role) session.getAttribute("thisUserRole");
+        if(role != Role.ADMIN){
+            return "redirect:/a";       //AVA: OR REDIRECT TO / ?
+        }
+
+        return "/";
+    }
+    //AVA: TEMP 'FRONT PAGE'
+    @GetMapping("/a")
+    public String frontpage(HttpSession session,
+                            Model model){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId==null){
+            return "redirect:/";
+        }                                   //AVA: SENDING USER IN MODEL TO THYMELEAF TO PAGE
+        User user = service.getUserById(userId);
+        model.addAttribute("user", user);
+        return "/a";
     }
 
 
