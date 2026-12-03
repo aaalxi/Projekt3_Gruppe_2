@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Delete User</title>
@@ -9,22 +9,22 @@
 <body>
 
 <div class="container">
-    <h1>Slet bruger</h1>
-    <p class="subtitle">Bekræft sletning af den valgte bruger</p>
+    <h1>Delete User</h1>
+    <p class="subtitle">Confirm deletion of user</p>
 
     <div class="card">
         <h2>Bruger</h2>
 
         <p class="error" th:if="${error}" th:text="${error}"></p>
 
-        <p class="detail"><strong>Bruger-id</strong> <span th:text="${user.userId}"></span></p>
-        <p class="detail"><strong>Brugernavn</strong> <span th:text="${user.userName}"></span></p>
-        <p class="detail"><strong>Rolle</strong> <span th:text="${user.role}"></span></p>
+        <p class="detail"><strong>User-id</strong> <span th:text="${user.userId}"></span></p>
+        <p class="detail"><strong>Username</strong> <span th:text="${user.userName}"></span></p>
+        <p class="detail"><strong>Role</strong> <span th:text="${user.role}"></span></p>
 
 
         <form method="post" th:action="@{/users/{id}/delete(id=${user.userId})}">
-            <button class="btn" type="submit">Slet bruger</button>
-            <a class="link-secondary" th:href="@{/users}">Annuller</a>
+            <button class="btn" type="submit">Delete User</button>
+            <a class="link-secondary" th:href="@{/users}">Cancel</a>
         </form>
     </div>
 </div>
