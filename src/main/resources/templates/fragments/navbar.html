@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<!-- Nicklas - Dette er ikke tæt op done, men kan først komme vider efter login er done -->
+
+<nav th:fragment="navbar" class="navbar">
+    <div class="navbar-inner">
+        <a class="navbar-brand" th:href="@{/}">BILABONNEMENT</a>
+        <div class="navbar-links">
+            <a th:href="@{/cars}">Biler</a>
+            <a th:href="@{/leasing}">Aftaler</a>
+            <a th:href="@{/customers}">Kunder</a>
+            <a th:href="@{/conditions}">Tilstand</a>
+            <a th:href="@{/users}">Brugere</a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
