@@ -12,6 +12,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+
 //Ava
 @Repository
 public class UserRepository {
@@ -41,21 +42,19 @@ public class UserRepository {
     }
 
     public void addUser (User user){
-        String sql = """
-                INSERT INTO Users (user_name, password_hashed, role)
-                VALUES (?, ?, ?)
-                """;
+        String sql = " INSERT INTO Users (user_name, password_hashed, role)  " +
+                "VALUES (?, ?, ?)";
+
         try(Connection connection = dataSource.getConnection();
-            PreparedStatement ps = connection.prepareStatement(sql)){
-            ps.executeUpdate();
+            PreparedStatement stmt = connection.prepareStatement(sql)){
+
+            stmt.setString(1, user.getUserName());
+            stmt.setString(2, user.getPasswordHashed());
         }catch (SQLException e){ //THIS ONLY FOR TEST ENV. WILL BE CHANGED
             System.out.println("didn't save user, look in repo");
             e.printStackTrace();
         }
     }
 
-    public void deleteUser(User user){
-
-    }
 
 }
