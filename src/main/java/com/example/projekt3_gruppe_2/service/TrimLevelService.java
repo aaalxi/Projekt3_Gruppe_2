@@ -31,7 +31,7 @@ public class TrimLevelService {
         trimLevel.setTrimLevelName(name);
 
         // 2.Model er valgt
-        if(trimLevel.getModelId() <= 0) {
+        if (trimLevel.getModelId() == null || trimLevel.getModelId() <= 0) {
             throw new IllegalArgumentException("Model choice is required");
         }
 
