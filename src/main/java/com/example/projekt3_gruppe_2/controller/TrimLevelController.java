@@ -29,8 +29,6 @@ public class TrimLevelController {
     @GetMapping("/create")
     public String createTrimLevelForm(
             @RequestParam(required = false) Integer brandId,
-            @RequestParam(required = false) Integer modelId,
-            @RequestParam(required = false, defaultValue = "1") int step,
             @ModelAttribute("trimLevel") TrimLevel trimLevel,
             Model model) {
         model.addAttribute("brandList", carService.getAllBrands());
@@ -40,16 +38,8 @@ public class TrimLevelController {
             model.addAttribute("modelList", carService.getModelsByBrand(brandId));
         }
 
-        if (step == 1) {
-            trimLevel.setModelId(null);
-        }
-
-        if (step == 2 && modelId != null) {
-            trimLevel.setModelId(modelId);
-        }
 
         model.addAttribute("selectedBrandId", brandId);
-        model.addAttribute("selectedModelId", modelId);
 
         return "createTrimLevel";
     }
