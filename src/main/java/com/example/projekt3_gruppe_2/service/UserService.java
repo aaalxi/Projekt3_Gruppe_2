@@ -26,6 +26,7 @@ public class UserService {
         return repository.getUserById(userId);
     }
 
+    // Nicklas
     public void deleteUser(int userId, int currentUserId) {
         // 1. The user must exist
         User user = repository.getUserById(userId);
