@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <title>Show User</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
 <body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <div class="container">
     <h1>User List</h1>
