@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TrimLevel {
-    private int trimLevelId;
-    private int modelId;
+    private Integer trimLevelId;
+    private Integer modelId;
     private String trimLevelName;
     private List<Equipment> equipmentList = new ArrayList<>();
 
@@ -27,11 +27,11 @@ public class TrimLevel {
         this.trimLevelId = trimLevelId;
     }
 
-    public int getModelId() {
+    public Integer getModelId() {
         return modelId;
     }
 
-    public void setModelId(int modelId) {
+    public void setModelId(Integer modelId) {
         this.modelId = modelId;
     }
 

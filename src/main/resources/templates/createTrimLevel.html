@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create TrimLevel</title>
+</head>
+<body>
+
+<!-- Mikkel -->
+<h1>Create TrimLevel</h1>
+<!-- Burde være fejl og succes beskeder ved oprettelse -->
+<p th:if="${success}" th:text="${success}" style="color:green"></p>
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<form method="post" th:action="@{/trim-levels/create}" th:object="${trimLevel}">
+    <div>
+        <label for="brandId">Brand</label>
+    <select  id="brandId" name="brandId" required>
+        <option value="">Choose Brand</option>
+
+        <option th:each="brand : ${brandList}"
+                th:value="${brand.brandId}"
+                th:text="${brand.brandName}"
+                th:selected="${brand.brandId == selectedBrandId}">
+        </option>
+    </select>
+
+    <button type="submit" formmethod="get" th:action="@{/trim-levels/create}" formnovalidate>
+        Confirm
+    </button>
+</div>
+<div>
+    <label for="modelId">Model</label>
+    <select  id="modelId" name="modelId" required th:field="*{modelId}"
+        th:disabled="${selectedBrandId == null}">
+        <option value="">Choose model</option>
+
+        <option th:each="m : ${modelList}"
+                th:value="${m.modelId}"
+                th:text="${m.modelName}">
+        </option>
+    </select>
+
+    <button type="submit" formmethod="get" name="step" value="2" th:action="@{/trim-levels/create}" formnovalidate
+    th:disabled="${selectedBrandId == null}">
+        Confirm
+    </button>
+</div>
+</form>
+
+<form th:if="${trimLevel.modelId != null}"
+      method="post"
+      th:action="@{/trim-levels/create}"
+      th:object="${trimLevel}">
+
+    <input type="hidden" th:field="*{modelId}">
+    <input type="hidden" name="brandId" th:value="${selectedBrandId}">
+
+
+    <div>
+        <label>Trimlevel name</label>
+
+        <input type="text"
+               th:field="*{trimLevelName}">
+    </div>
+
+    <div>
+
+        <h3>Equipment</h3>
+
+        <div th:each="equipment : ${equipmentList}">
+            <label>
+                <input type="checkbox"
+                       name="equipmentIds"
+                       th:value="${equipment.equipmentId}">
+                <span th:text="${equipment.equipmentName}"></span>
+            </label>
+        </div>
+
+    </div>
+
+    <button type="submit">
+        Create trimlevel
+    </button>
+
+</form>
+
+</body>
+</html>
