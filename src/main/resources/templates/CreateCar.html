@@ -1,20 +1,15 @@
 <!DOCTYPE html>
-<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <title>Create Car</title>
 </head>
 <body>
 <header>
-    <div class="topnav">
-        <a th:href="@{/Inventory.html}">Inventory</a>
-        <a th:href="@{/CreateCar.html}">New Car</a>
-        <a th:href="@{/Leasingagreements.html}">Leasingagreements</a>
-        <a th:href="@{/CreateLeasingagreement.html}">New Leasingagreement</a>
-        <a th:href="@{/PrePurchase.html}">Pre-purchase</a>
-        <a th:href="@{/CreatePrePurchase.html}">New Pre-purchase</a>
-    </div>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
 </header>
 <main>
     <h1>Create Car</h1>
