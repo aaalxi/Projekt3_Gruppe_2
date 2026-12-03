@@ -7,6 +7,7 @@ import com.example.projekt3_gruppe_2.service.TrimLevelService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import java.util.List;
 
 //Mikkel
@@ -56,6 +57,7 @@ public class TrimLevelController {
     @PostMapping("/create")
     public String createTrimLevel(
             @ModelAttribute("trimLevel") TrimLevel trimLevel,
+            @RequestParam(required = false) Integer brandId,
             @RequestParam(required = false) List<Integer> equipmentIds,
             RedirectAttributes redirectAttributes,
             Model model) {
@@ -68,20 +70,15 @@ public class TrimLevelController {
 
             return "redirect:/trim-levels/create";
 
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
 
             model.addAttribute("error", e.getMessage());
             model.addAttribute("brandList", carService.getAllBrands());
-            model.addAttribute("equipmentList",
-                    trimLevelService.getAllEquipments());
+            model.addAttribute("equipmentList", trimLevelService.getAllEquipments());
+            model.addAttribute("selectedBrandId", brandId);
 
-            if (trimLevel.getModelId() != null) {
-                Integer brandId =
-                        carService.getBrandIdByModelId(trimLevel.getModelId());
-
-                model.addAttribute("selectedBrandId", brandId);
-                model.addAttribute("modelList",
-                        carService.getModelsByBrand(brandId));
+            if (brandId != null) {
+                model.addAttribute("modelList", carService.getModelsByBrand(brandId));
             }
 
             return "createTrimLevel";
