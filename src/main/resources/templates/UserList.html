@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show User</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>User List</h1>
+    <p class="subtitle">Create users and see the current list of users</p>
+
+    <div class="card">
+        <h2>Create user</h2>
+        <a class="btn" th:href="@{/users/create}">Create New User</a>
+    </div>
+
+    <div class="card">
+        <h2>User overview</h2>
+
+        <p class="empty" th:if="${#lists.isEmpty(users)}">No Users</p>
+
+        <!-- Nicklas - Opretter en Tabel clickable af users, hvis listen af users ikke er tom -->
+        <table th:unless="${#lists.isEmpty(users)}">
+            <thead>
+            <tr>
+                <th>User-id</th>
+                <th>User Name</th>
+                <th>Role</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.userId}"></a></td>
+                <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.userName}"></a></td>
+                <td><a th:href="@{/users/{id}(id=${u.userId})}" th:text="${u.role}"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
