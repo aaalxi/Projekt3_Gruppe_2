@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete User</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/userEdit.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Slet bruger</h1>
+    <p class="subtitle">Bekræft sletning af den valgte bruger</p>
+
+    <div class="card">
+        <h2>Bruger</h2>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <p class="detail"><strong>Bruger-id</strong> <span th:text="${user.userId}"></span></p>
+        <p class="detail"><strong>Brugernavn</strong> <span th:text="${user.userName}"></span></p>
+        <p class="detail"><strong>Rolle</strong> <span th:text="${user.role}"></span></p>
+
+
+        <form method="post" th:action="@{/users/{id}/delete(id=${user.userId})}">
+            <button class="btn" type="submit">Slet bruger</button>
+            <a class="link-secondary" th:href="@{/users}">Annuller</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
