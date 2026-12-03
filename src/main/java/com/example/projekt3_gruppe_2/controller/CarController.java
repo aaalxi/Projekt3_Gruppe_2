@@ -58,7 +58,7 @@ public class CarController {
         model.addAttribute("selectedBrandId", brandId);
         model.addAttribute("selectedModelId", modelId);
         model.addAttribute("created", created);
-        return "CreateCar";
+        return "createCar";
     }
 
     // Jesper - Kontrollerer formularens valg, sætter standardstatus og opretter bilen.
@@ -93,7 +93,7 @@ public class CarController {
             model.addAttribute("selectedModelId", modelId);
             model.addAttribute("created", false);
             model.addAttribute("error", "Kontrollér bilens oplysninger, og vælg gyldigt mærke, model og trimniveau.");
-            return "CreateCar";
+            return "createCar";
         }
 
         if (car.getStatus() == null) {

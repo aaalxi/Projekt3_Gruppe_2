@@ -108,10 +108,13 @@ public class UserRepository {
 
     //AVA
     public void createUser(User user){
-        String sql = " INSERT INTO Users (user_name, password_hashed, role)  " +
+        String sql = " INSERT INTO User (user_name, password_hashed, role)  " +
                 "VALUES (?, ?, ?)";         //AVA: THESE 3 VALUES ARE GIVEN AS ARGS IN .update()
-        jdbcTemplate.update(sql, user.getUserName(), user.getPassword(), user.getRole().name());
-    }   //AVA: THE .update(), SINGLE UPDATE OPERATION, RETURNS NUMBERS OF ROWS AFFECTED
+        jdbcTemplate.update(sql,        //AVA: THE .update(), SINGLE UPDATE OPERATION, RETURNS NUMBERS OF ROWS AFFECTED
+                user.getUsername(),
+                user.getPassword(),
+                user.getRole().name());
+    }
 
 
 
