@@ -13,3 +13,12 @@
 .warning {
     margin: 24px 0 16px 0;
 }
+
+
+/* Mobil */
+@media (max-width: 700px) {
+    .detail strong {
+        display: block;
+        width: auto;
+    }
+}
