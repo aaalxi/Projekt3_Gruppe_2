@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Create User</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+</head>
+<body>
+<header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+<main>
+
+<!-- AVA HAS WRITTEN THIS CODE UNTIL OTHER NAME IS MENTIONED -->
+    <div class="container">
+        <h1> Create a new User in the System</h1>
+        <p class="subtitle"> Hello <span th:text="${user.username}">name</span>!</p>
+        <p th:if="${error}" th:text="${error}"></p>
+
+        <div class="card">
+            <form th:action="@{/admin/createUser}" th:object="${user}" method="post">
+                <label for="username">Username:</label>
+                <input type="text" id="username" th:field="*{username}" placeholder="Choose User name" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" th:field="*{password}" placeholder="Choose password" required>
+
+                <label for="role">Role:</label>
+                <select id="role" th:field="*{role}" required>
+                    <option value="">Choose Role for User</option>
+                    <option th:each="role : ${roles}" th:value="${role}" th:text="${role}"></option>
+                </select>
+
+                <button class="btn" type="submit">Create</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -29,15 +29,23 @@ public class LoginController {
     @PostMapping("/login")
     public String login(HttpSession session,
                         Model model,
-                        @RequestParam String userName,
+                        @RequestParam String username,
                         @RequestParam String password){
-        User user = service.login(userName, password);
+        User user = service.login(username, password);
         if (user==null){
             model.addAttribute("error", "Wrong password or username");
             return "/";
         } //logic for handling for role and pages is missing
-        session.setAttribute("userId", user.getUserId());
-        return "/a";
+        session.setAttribute("userId", user.getUserId());   //INT
+        session.setAttribute("userRole", user.getRole()); //AVA: ENUM SAVED IN SESSION
+        return "redirect:/a";
     }
+    //AVA: .invalidate() METHOD DESTROYS THE SESSION
+    @PostMapping("/logout")
+    public String logout(HttpSession session){
+        session.invalidate();
+        return "redirect:/";
+    }
+
 
 }
