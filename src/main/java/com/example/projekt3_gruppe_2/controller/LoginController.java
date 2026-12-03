@@ -1,6 +1,8 @@
 package com.example.projekt3_gruppe_2.controller;
 
+import com.example.projekt3_gruppe_2.model.User;
 import com.example.projekt3_gruppe_2.service.LoginService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,11 +12,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class LoginController {
 
-    private final LoginService loginService;
+    private final LoginService service;
 
-    // Jesper - LoginService kontrollerer brugerens loginoplysninger.
-    public LoginController(LoginService loginService) {
-        this.loginService = loginService;
+
+    public LoginController(LoginService service) {
+        this.service = service;
     }
 
     // Jesper - Viser login-siden, når brugeren åbner hjemmesiden på "/".
@@ -23,17 +25,19 @@ public class LoginController {
         return "index";
     }
 
-    // Jesper - Kontrollerer loginoplysningerne og viser en fejl, hvis login afvises.
+    //Ava
     @PostMapping("/login")
-    public String login(@RequestParam String userName,
-                        @RequestParam String password,
-                        Model model) {
-        if (loginService.login(userName, password)) {
-            return "redirect:/";
-        }
-
-        // Jesper - Besked som vises hvis login afvises.
-        model.addAttribute("error", "Username or Password is incorrect.");
-        return "index";
+    public String login(HttpSession session,
+                        Model model,
+                        @RequestParam String userName,
+                        @RequestParam String password){
+        User user = service.login(userName, password);
+        if (user==null){
+            model.addAttribute("error", "Wrong password or username");
+            return "/";
+        } //logic for handling for role and pages is missing
+        session.setAttribute("userId", user.getUserId());
+        return "/a";
     }
+
 }

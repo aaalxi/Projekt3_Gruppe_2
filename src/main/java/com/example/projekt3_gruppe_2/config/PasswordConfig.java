@@ -9,12 +9,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 public class PasswordConfig {
 
     @Bean
-    public PasswordEncoder getPasswordEncoder(){
+    public PasswordEncoder getEncoder(){
         return new BCryptPasswordEncoder();
     }
 
+    //AVA: PRINTING IN CONSOLE THE HASH VALUE FOR RAW VALUE '1234'
     public static void main(String []args){
-        System.out.println();
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        System.out.println(encoder.encode("1234"));
     }
 
 }
