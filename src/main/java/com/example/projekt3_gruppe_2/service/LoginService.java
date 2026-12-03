@@ -24,12 +24,12 @@ public class LoginService {
         if (user==null){
             return null;
         }
-        boolean allowedAccess = allowedAccess(user, passwordHashed);
-        if(allowedAccess){
+        if (allowedAccess(user, passwordHashed)){
             return user;
         } return null;
     }
-    //Ava
+
+    //AVA: THIS METHOD USES THE BCRYPT METHOD .MATHCES() TO MATCH RAW (INSERTED) PASSWORD AGAINST PASSWORD_HASHED
     public boolean allowedAccess (User user, String password){
         return encoder.matches(password, user.getPassword());
     }
