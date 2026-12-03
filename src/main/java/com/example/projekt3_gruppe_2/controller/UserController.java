@@ -25,7 +25,7 @@ public class UserController {
         model.addAttribute("users", service.getAllUsers());
         return "userList";
     }
-
+    //NICKLAS
     @GetMapping("/users/{userId}")
     public String showUser(@PathVariable int userId, Model model) {
         User user = service.findByUserId(userId);
@@ -49,8 +49,8 @@ public class UserController {
         return "/a";
     }
 
-
     //AVA: ADMIN PAGES (endpoints): USES SESSION ATTRIBUTE TO CONTROL USER Role / ACCESS
+   //NICKLAS
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable int userId, HttpSession session, Model model) {
         // Indtil login findes, er der ingen bruger i sessionen, så vi bruger 0
