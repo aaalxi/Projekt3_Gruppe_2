@@ -11,21 +11,21 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class UserController {
-    private final UserService userService;
+    private final UserService service;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
+    public UserController(UserService service) {
+        this.service = service;
     }
 
     @GetMapping("/users")
     public String showUsers(Model model) {
-        model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("users", service.getAllUsers());
         return "UserList";
     }
 
     @GetMapping("/users/{userId}")
     public String showUser(@PathVariable int userId, Model model) {
-        User user = userService.getUserById(userId);
+        User user = service.getUserById(userId);
         if (user == null) {
             return "redirect:/users";
         }
@@ -40,10 +40,10 @@ public class UserController {
         int currentUserId = (sessionUserId != null) ? sessionUserId : 0;
 
         try {
-            userService.deleteUser(userId, currentUserId);
+            service.deleteUser(userId, currentUserId);
             return "redirect:/users";
         } catch (IllegalArgumentException e) {
-            model.addAttribute("user", userService.getUserById(userId));
+            model.addAttribute("user", service.getUserById(userId));
             model.addAttribute("error", e.getMessage());
             return "UserEdit";
         }
