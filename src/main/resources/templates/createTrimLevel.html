@@ -13,7 +13,7 @@
 <p th:if="${success}" th:text="${success}" style="color:green"></p>
 <p th:if="${error}" th:text="${error}" style="color:red"></p>
 
-<form method="post" th:action="@{/trimLevels/create}">
+<form method="post" th:action="@{/trim-levels/create}">
     <div>
         <label for="brandId">Brand</label>
     <select  id="brandId" name="brandId" required>
@@ -32,7 +32,7 @@
 </div>
 <div>
     <label for="modelId">Model</label>
-    <select  id="modelId" name="modelId" required th:field="${trimLevel.modelId}"
+    <select  id="modelId" name="modelId" required th:field="*{model.modelId}"
         th:disabled="${selectedBrandId == null}">
         <option value="">Choose model</option>
 

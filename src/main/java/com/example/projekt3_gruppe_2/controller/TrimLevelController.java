@@ -1,26 +1,26 @@
 package com.example.projekt3_gruppe_2.controller;
 
-import ch.qos.logback.core.model.Model;
+import org.springframework.ui.Model;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
 import com.example.projekt3_gruppe_2.service.CarService;
 import com.example.projekt3_gruppe_2.service.TrimLevelService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
 import java.util.List;
 
 //Mikkel
 
 @Controller
+//RequestMapping gør at alle metoder i controlleren vil have "/trim-levels" som base-URL.
+// Dette betyder, at alle endpoints i denne controller vil starte med "/trim-levels".
+// For eksempel, hvis der er en metode med @GetMapping("/create"), vil den fulde URL for denne metode være "/trim-levels/create".
 @RequestMapping("/trim-levels")
 public class TrimLevelController {
-    private final TrimLevelController trimLevelController;
     private final CarService carService;
     private final TrimLevelService trimLevelService;
 
-    public TrimLevelController(TrimLevelController trimLevelController, CarService carService, TrimLevelService trimLevelService) {
-        this.trimLevelController = trimLevelController;
+    public TrimLevelController(CarService carService, TrimLevelService trimLevelService) {
         this.carService = carService;
         this.trimLevelService = trimLevelService;
     }
