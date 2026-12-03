@@ -13,6 +13,7 @@
     --color-text-muted: #555;
     --color-text-inverse: #fff;
     --color-error: #b00020;
+    --color-success: #1b7a2b;
 
     /* Kanter */
     --color-border: #bbb;
@@ -68,6 +69,43 @@ body {
     margin-bottom: 20px;
 }
 
+/* Formularer */
+.form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--color-input-border);
+    background: var(--color-input-bg);
+    font-size: 16px;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 24px;
+}
+
+/* Luft mellem rækker */
+.form-row-spaced {
+    margin-top: 16px;
+}
+
 /* Knapper */
 .btn {
     display: inline-block;
@@ -90,6 +128,38 @@ body {
     color: var(--color-text);
 }
 
+/* Dropdown med secondary knap */
+.select-action {
+    display: flex;
+    gap: 8px;
+}
+
+.select-action select {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-primary);
+    font-size: 14px;
+    padding: 0 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: var(--color-row-hover);
+}
+
+/* Deaktiverede felter og knapper */
+select:disabled,
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 /* Tabel */
 table {
     width: 100%;
@@ -110,7 +180,7 @@ tbody td {
     font-size: 15px;
 }
 
-/* Hele cellen er clickable, så hele rækken føles som et link */
+/* Nicklas - Hele cellen er clickable, så hele rækken føles som et link */
 tbody td a {
     display: block;
     padding: 12px;
@@ -130,6 +200,11 @@ tbody tr:hover {
 
 .empty {
     margin: 0;
+}
+
+.success {
+    color: var(--color-success);
+    margin: 0 0 16px 0;
 }
 
 /* Tablet og mindre: giv indholdet luft i siderne */
@@ -158,7 +233,18 @@ tbody tr:hover {
         font-size: 22px;
     }
 
+    /* Formularfelter under hinanden */
+    .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-group {
+        min-width: 0;
+    }
+
     /* Knapper i fuld bredde */
+    .form-actions .btn,
     .card form .btn {
         width: 100%;
     }
