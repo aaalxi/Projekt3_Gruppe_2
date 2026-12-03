@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Delete User</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/userEdit.css}">
 </head>
 <body>
 
@@ -20,7 +21,6 @@
         <p class="detail"><strong>Brugernavn</strong> <span th:text="${user.userName}"></span></p>
         <p class="detail"><strong>Rolle</strong> <span th:text="${user.role}"></span></p>
 
-        <p class="warning">Er du sikker på, at du vil slette denne bruger?</p>
 
         <form method="post" th:action="@{/users/{id}/delete(id=${user.userId})}">
             <button class="btn" type="submit">Slet bruger</button>

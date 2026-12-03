@@ -78,6 +78,7 @@ body {
     font-size: 18px;
     cursor: pointer;
     text-decoration: none;
+    margin-top: 24px;
 }
 
 .btn:hover {
@@ -129,4 +130,51 @@ tbody tr:hover {
 
 .empty {
     margin: 0;
+}
+
+/* Tablet og mindre: giv indholdet luft i siderne */
+@media (max-width: 1200px) {
+    .container {
+        padding: 40px 16px;
+    }
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+    .container {
+        padding: 24px 12px;
+    }
+
+    .container h1 {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 14px;
+        overflow-x: auto; /* brede tabeller kan scrolles i stedet for at sprænge siden */
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+    /* Knapper i fuld bredde */
+    .card form .btn {
+        width: 100%;
+    }
+
+    .link-secondary {
+        display: block;
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    thead th {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    tbody td a {
+        padding: 10px 8px;
+    }
 }
