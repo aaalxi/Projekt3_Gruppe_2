@@ -31,6 +31,7 @@ public class UserRepository {
                     rs.getString("user_name"),
                     rs.getString("password_hashed"),
                     Role.valueOf(rs.getString("role")));
+                        //AVA: .valueOf() CONVERTS STRING-VALUE ("ADMIN") TO JAVA ENUM
 
     public ArrayList<User> getAllUsers() {
         ArrayList<User> users = new ArrayList<>();
@@ -53,9 +54,7 @@ public class UserRepository {
         }
         return users;
     }
-    public void getAll(){
 
-    }
 
     public User getUserById(int id) {
         String sql = "SELECT user_id, user_name, password_hashed, role FROM User WHERE user_id = ?";
@@ -107,27 +106,21 @@ public class UserRepository {
         }
     }
 
-    //AVA: ..DENNE BLIVER LAVET OM TIL BRUG AF TEMPLATE
+    //AVA
     public void createUser(User user){
         String sql = " INSERT INTO Users (user_name, password_hashed, role)  " +
-                "VALUES (?, ?, ?)";
+                "VALUES (?, ?, ?)";         //AVA: THESE 3 VALUES ARE GIVEN AS ARGS IN .update()
+        jdbcTemplate.update(sql, user.getUserName(), user.getPassword(), user.getRole().name());
+    }   //AVA: THE .update(), SINGLE UPDATE OPERATION, RETURNS NUMBERS OF ROWS AFFECTED
 
-        try(Connection connection = dataSource.getConnection();
-            PreparedStatement stmt = connection.prepareStatement(sql)){
-            stmt.setString(1, user.getUserName());
-            stmt.setString(2, user.getPassword());
-        }catch (SQLException e){ //THIS ONLY FOR TEST ENV. WILL BE CHANGED
-            System.out.println("didn't save user, look in repo");
-            e.printStackTrace();
-        }
-    }
 
-    //AVA: THIS REQUIRES NO IDENTICAL USER_NAME >>> NEEDS TO BE EDITED MAYBE
+
+    //AVA: THIS REQUIRES THERE'S NO IDENTICAL USER_NAME
     public User findByUsername(String username){
         String sql ="SELECT * FROM user WHERE user_name = ?";
         try{
             return jdbcTemplate.queryForObject(sql, users, username);
-        }catch (EmptyResultDataAccessException e){
+        }catch (EmptyResultDataAccessException e){      //SOME OTHER EXCEPTION HANDLING IS NEEDED
             System.out.println("User not found");
             return null;
         }
