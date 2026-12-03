@@ -107,8 +107,8 @@ public class TrimLevelRepository {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     trimLevels.add(new TrimLevel(
-                            rs.getInt("trimLevel_id"),
-                            rs.getString("trimLevel_name"),
+                            rs.getInt("trim_level_id"),
+                            rs.getString("trim_level_name"),
                             rs.getInt("model_id")));
                 }
             }
