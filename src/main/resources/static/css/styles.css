@@ -55,6 +55,12 @@ body {
     font-size: 16px;
 }
 
+.section-title {
+    font-size: 20px;
+    font-weight: 400;
+    margin: 24px 0 12px 0;
+}
+
 /* Kort */
 .card {
     background: var(--color-surface);
