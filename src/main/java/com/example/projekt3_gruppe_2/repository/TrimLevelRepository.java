@@ -38,6 +38,7 @@ public class TrimLevelRepository {
                 }
                 t.setTrimLevelId(newId);
 
+                // Nicklas - Kobler TrimLevel og valgte Equipments sammen, i TrimLevelEquipment.
                 try (PreparedStatement ps = con.prepareStatement(linkSql)) {
                     for (Equipment e : t.getEquipmentList()) {
                         ps.setInt(1, newId);
@@ -49,7 +50,7 @@ public class TrimLevelRepository {
 
                 con.commit();
             } catch (SQLException e) {
-                con.rollback(); // undo both inserts if anything fails
+                con.rollback();
                 throw e;
             }
         } catch (SQLException e) {
@@ -78,7 +79,8 @@ public class TrimLevelRepository {
         }
     }
 
-    // Nicklas - Bruger Connection con som parameter da den kun bruges i getTrimLevelById, så den udnytter samme connection.
+    // Nicklas - Tager Connection som parameter, så den kan genbruge samme forbindelse som getTrimLevelByIdm,
+    // i stedet for at åbne en ny.
     public List<Equipment> getEquipmentForTrimLevel(Connection con, int trimLevelId) throws SQLException {
         String sql = "SELECT e.equipment_id, e.equipment_name FROM Equipment e JOIN TrimLevelEquipment tle ON tle.equipment_id = e.equipment_id WHERE tle.trim_level_id = ?";
         List<Equipment> equipmentList = new ArrayList<>();

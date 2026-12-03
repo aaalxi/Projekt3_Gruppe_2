@@ -107,6 +107,14 @@ body {
     margin-top: 24px;
 }
 
+/* Fieldset uden browserens standardramme */
+.form-fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
 /* Luft mellem rækker */
 .form-row-spaced {
     margin-top: 16px;
@@ -160,6 +168,8 @@ body {
 }
 
 /* Deaktiverede felter og knapper */
+*:disabled,
+input:disabled,
 select:disabled,
 button:disabled {
     opacity: 0.5;

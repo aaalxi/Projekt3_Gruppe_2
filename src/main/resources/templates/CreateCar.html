@@ -19,13 +19,12 @@
     <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
 
     <!-- GET-genindlæsning bruger de samme felter, så indtastede værdier bevares. -->
-    <!-- Kædede dropdowns, for at in-snævre category -->
-    <div class="card">
-        <h2>Create car</h2>
+    <form method="post" th:action="@{/cars/create}" th:object="${car}">
 
-        <form method="post" th:action="@{/cars/create}" th:object="${car}">
+        <!-- Del 1: Mærke, Model, TrimLevel -->
+        <div class="card">
+            <h2>1. Choose trim level</h2>
 
-            <!-- Kædede dropdowns, for at in-snævre category -->
             <div class="form-row">
                 <div class="form-group">
                     <label for="brandId">Brand</label>
@@ -66,6 +65,7 @@
                 </div>
                 <div class="form-group">
                     <label for="trimLevelId">Trimlevel</label>
+                    <div class="select-action">
                     <select id="trimLevelId" name="trimLevelId" required
                             th:disabled="${selectedModelId == null}">
                         <option value="">Choose trimlevel</option>
@@ -75,11 +75,22 @@
                                 th:selected="${car.trimLevelId != null and car.trimLevelId == trimLevel.trimLevelId}">
                         </option>
                     </select>
+                    <button class="btn-secondary" type="submit" formmethod="get" th:formaction="@{/cars/create}"
+                            formnovalidate th:disabled="${selectedModelId == null}">🔎︎</button>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Bilens Oplysninger -->
-            <div class="form-row form-row-spaced">
+        <!-- Del.2: Bilens Oplysninger -->
+        <div class="card">
+
+            <!-- Fieldset grupperer alle inputs og knappen, så kun én th:disabled er nødvendig -->
+            <fieldset class="form-fieldset" th:disabled="${car.trimLevelId == null}">
+                <h2>2. Car details</h2>
+
+
+            <div class="form-row">
                 <div class="form-group">
                     <label for="carNumber">Car number</label>
                     <input id="carNumber" type="number" min="1" th:field="*{carNumber}" required>
@@ -104,10 +115,11 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit">Create Car</button>
+                <button class="btn" type="submit">Create Car</button>
             </div>
-        </form>
-    </div>
+            </fieldset>
+        </div>
+    </form>
 </main>
 </body>
 </html>

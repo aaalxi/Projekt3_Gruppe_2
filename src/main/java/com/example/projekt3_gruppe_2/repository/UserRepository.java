@@ -57,6 +57,7 @@ public class UserRepository {
 
     }
 
+    // Nicklas
     public User getUserById(int id) {
         String sql = "SELECT user_id, user_name, password_hashed, role FROM User WHERE user_id = ?";
 
@@ -79,6 +80,7 @@ public class UserRepository {
         }
     }
 
+    // Nicklas
     public int countByRole(Role role) {
         String sql = "SELECT COUNT(*) FROM User WHERE role = ?";
 
@@ -95,6 +97,7 @@ public class UserRepository {
         }
     }
 
+    // Nicklas
     public void deleteUser(int userId) {
         String sql = "DELETE FROM User WHERE user_id = ?";
 
