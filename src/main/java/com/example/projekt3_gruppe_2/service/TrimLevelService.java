@@ -21,7 +21,7 @@ public class TrimLevelService {
         this.equipmentRepository = equipmentRepository;
     }
 
-
+    // Nicklas
     public void createTrimLevel(TrimLevel trimLevel, List<Integer> equipmentIds) {
         // 1. Navn er udfyldt
         if (trimLevel.getTrimLevelName() == null || trimLevel.getTrimLevelName().isBlank()) {
@@ -61,14 +61,17 @@ public class TrimLevelService {
         trimLevelRepository.saveTrimLevel(trimLevel);
     }
 
+    //Nicklas
     public List<TrimLevel> getAllTrimLevels(int modelId) {
         return trimLevelRepository.getTrimLevelsByModelId(modelId);
     }
 
+    //Nicklas
     public List<Equipment> getAllEquipments() {
         return equipmentRepository.getAllEquipment();
     }
 
+    //Nicklas
     private boolean nameExistsOnModel(int modelId, String name) {
         for (TrimLevel t : trimLevelRepository.getTrimLevelsByModelId(modelId)) {
             if (t.getTrimLevelName().equalsIgnoreCase(name)) {

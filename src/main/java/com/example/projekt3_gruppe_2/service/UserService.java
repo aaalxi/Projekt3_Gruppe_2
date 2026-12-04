@@ -7,6 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class UserService {
@@ -22,10 +23,22 @@ public class UserService {
         return repository.getAllUsers();
     }
 
-    public User getUserById(int userId) {
+    public User findByUserId(int userId) {
         return repository.getUserById(userId);
     }
 
+    public User findByUsername(String username){
+        return repository.findByUsername(username);
+    }
+
+    //Ava: THIS METHOD ENCODES THE PASSWORD BEFORE SENDING TO REPO AND SAVING IN DB.
+    public void createUser(User user){
+        String hashedPassword = encoder.encode(user.getPassword());
+        user.setPassword(hashedPassword);
+        repository.createUser(user);
+    }
+
+    // Nicklas
     public void deleteUser(int userId, int currentUserId) {
         // 1. The user must exist
         User user = repository.getUserById(userId);
@@ -42,15 +55,7 @@ public class UserService {
         if (user.getRole() == Role.ADMIN && repository.countByRole(Role.ADMIN) <= 1) {
             throw new IllegalArgumentException("The last admin can't be deleted");
         }
-
         repository.deleteUser(userId);
-    }
-
-    //Ava: THIS METHOD ENCODES THE PASSWORD BEFORE SENDING TO REPO AND SAVING IN DB.
-    public void createUser(User user){
-        String hashedPassword = encoder.encode(user.getPassword());
-        user.setPassword(hashedPassword);
-        repository.createUser(user);
     }
 
 

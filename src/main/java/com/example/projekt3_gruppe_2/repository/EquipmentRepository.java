@@ -18,7 +18,7 @@ public class EquipmentRepository {
     @Autowired
     DataSource dataSource;
 
-    // Nicklas - Henter alle Equipments fra databasen
+    // Nicklas - Henter ALLE Equipments fra databasen
     public List<Equipment> getAllEquipment() {
         String sql = "SELECT equipment_id, equipment_name FROM Equipment";
         List<Equipment> equipmentList = new ArrayList<>();
