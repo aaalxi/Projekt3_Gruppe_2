@@ -1,5 +1,6 @@
 package com.example.projekt3_gruppe_2.controller;
 
+import com.example.projekt3_gruppe_2.model.Brand;
 import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -33,22 +35,20 @@ public class CarController {
             @RequestParam(defaultValue = "false") boolean created,
             Model model) {
 
-        var brands = carService.getAllBrands();
-        var models = brandId == null ? List.<CarModel>of()
-                : carService.getModelsByBrand(brandId);
-        Integer requestedModelId = modelId;
-        boolean modelBelongsToBrand = requestedModelId != null && models.stream()
-                .anyMatch(carModel -> carModel.getModelId() == requestedModelId);
-        if (!modelBelongsToBrand) {
+        List<Brand> brands = carService.getAllBrands();
+        List<CarModel> models = new ArrayList<>();
+        if (brandId != null) {
+            models = carService.getModelsByBrand(brandId);
+        }
+        if (!containsModel(models, modelId)) {
             modelId = null;
         }
 
-        var trimLevels = modelId == null ? List.<TrimLevel>of()
-                : carService.getTrimLevelsByModel(modelId);
-        boolean trimLevelBelongsToModel = trimLevels.stream()
-                .anyMatch(trimLevel -> Integer.valueOf(trimLevel.getTrimLevelId())
-                        .equals(car.getTrimLevelId()));
-        if (!trimLevelBelongsToModel) {
+        List<TrimLevel> trimLevels = new ArrayList<>();
+        if (modelId != null) {
+            trimLevels = carService.getTrimLevelsByModel(modelId);
+        }
+        if (!containsTrimLevel(trimLevels, car.getTrimLevelId())) {
             car.setTrimLevelId(null);
         }
 
@@ -58,7 +58,7 @@ public class CarController {
         model.addAttribute("selectedBrandId", brandId);
         model.addAttribute("selectedModelId", modelId);
         model.addAttribute("created", created);
-        return "CreateCar";
+        return "createCar";
     }
 
     // Jesper - Kontrollerer formularens valg, sætter standardstatus og opretter bilen.
@@ -69,31 +69,20 @@ public class CarController {
             @RequestParam int modelId,
             Model model) {
 
-        boolean modelBelongsToBrand = carService.getModelsByBrand(brandId).stream()
-                .anyMatch(carModel -> carModel.getModelId() == modelId);
-        boolean trimLevelBelongsToModel = car.getTrimLevelId() != null
-                && carService.getTrimLevelsByModel(modelId).stream()
-                .anyMatch(trimLevel -> Integer.valueOf(trimLevel.getTrimLevelId())
-                        .equals(car.getTrimLevelId()));
+        List<CarModel> models = carService.getModelsByBrand(brandId);
+        List<TrimLevel> trimLevels = carService.getTrimLevelsByModel(modelId);
+        boolean selectionsAreValid = containsModel(models, modelId)
+                && containsTrimLevel(trimLevels, car.getTrimLevelId());
 
-        boolean carFieldsAreValid = car.getCarNumber() > 0
-                && car.getFrameNumber() != null
-                && !car.getFrameNumber().isBlank()
-                && car.getSteelPrice() != null
-                && car.getSteelPrice().signum() >= 0
-                && car.getRegistrationFee() != null
-                && car.getRegistrationFee().signum() >= 0
-                && car.getCo2Emission() >= 0;
-
-        if (!modelBelongsToBrand || !trimLevelBelongsToModel || !carFieldsAreValid) {
+        if (!selectionsAreValid || !hasValidCarFields(car)) {
             model.addAttribute("brands", carService.getAllBrands());
-            model.addAttribute("models", carService.getModelsByBrand(brandId));
-            model.addAttribute("trimLevels", carService.getTrimLevelsByModel(modelId));
+            model.addAttribute("models", models);
+            model.addAttribute("trimLevels", trimLevels);
             model.addAttribute("selectedBrandId", brandId);
             model.addAttribute("selectedModelId", modelId);
             model.addAttribute("created", false);
             model.addAttribute("error", "Kontrollér bilens oplysninger, og vælg gyldigt mærke, model og trimniveau.");
-            return "CreateCar";
+            return "createCar";
         }
 
         if (car.getStatus() == null) {
@@ -101,5 +90,45 @@ public class CarController {
         }
         carService.createCar(car);
         return "redirect:/cars/create?created=true";
+    }
+
+    private boolean containsModel(List<CarModel> models, Integer modelId) {
+        if (modelId == null) {
+            return false;
+        }
+        for (CarModel carModel : models) {
+            if (carModel.getModelId() == modelId) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean containsTrimLevel(List<TrimLevel> trimLevels, Integer trimLevelId) {
+        if (trimLevelId == null) {
+            return false;
+        }
+        for (TrimLevel trimLevel : trimLevels) {
+            if (trimLevel.getTrimLevelId() == trimLevelId) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean hasValidCarFields(Car car) {
+        if (car.getCarNumber() <= 0) {
+            return false;
+        }
+        if (car.getFrameNumber() == null || car.getFrameNumber().isBlank()) {
+            return false;
+        }
+        if (car.getSteelPrice() == null || car.getSteelPrice().signum() < 0) {
+            return false;
+        }
+        if (car.getRegistrationFee() == null || car.getRegistrationFee().signum() < 0) {
+            return false;
+        }
+        return car.getCo2Emission() >= 0;
     }
 }

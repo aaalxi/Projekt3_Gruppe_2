@@ -2,16 +2,19 @@ package com.example.projekt3_gruppe_2.model;
 
 public class User {
     private int userId;
-    private String userName;
+    private String username;
     private String password;
     private Role role;
 
     //AVA HAR LAVET HER INDTIL VIDERE, SKRIV JERES NAVN UDFRA DET I LAVER HER,
-    public User (int userId, String userName, String password, Role role){
+    public User (int userId, String username, String password, Role role){
         this.userId=userId;
-        this.userName=userName;
+        this.username = username;
         this.password=password;
         this.role=role;
+    }
+    //AVA: USED TO SEND AN EMPTY USER OBJECT TO ADD TO MODEL AND SEND TO THYMELEAF
+    public User(){
     }
 
     public int getUserId() {
@@ -22,12 +25,12 @@ public class User {
         this.userId = userId;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getPassword() {
