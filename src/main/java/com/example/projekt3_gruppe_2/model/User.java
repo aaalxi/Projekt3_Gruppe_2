@@ -13,7 +13,6 @@ public class User {
         this.password=password;
         this.role=role;
     }
-    //AVA: USED TO SEND AN EMPTY USER OBJECT TO ADD TO MODEL AND SEND TO THYMELEAF
     public User(){
     }
 
