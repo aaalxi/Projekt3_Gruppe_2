@@ -57,7 +57,7 @@ CREATE TABLE TrimLevelEquipment (
 CREATE TABLE Car (
                      car_number INT,                             -- NOTICE: THIS PK IS NOT AUTO INCREMENTED --
                      trim_level_id INT NOT NULL,
-                     frame_number VARCHAR (45) NOT NULL,
+                     frame_number VARCHAR (45) UNIQUE NOT NULL,
                      steel_price DECIMAL (7,2) NOT NULL,
                      registration_fee DECIMAL (7,2) NOT NULL,
                      co2_emission DECIMAL (5,2) NOT NULL,

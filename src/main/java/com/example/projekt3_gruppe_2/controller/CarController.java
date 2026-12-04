@@ -40,7 +40,7 @@ public class CarController {
         if (brandId != null) {
             models = carService.getModelsByBrand(brandId);
         }
-        if (!containsModel(models, modelId)) {
+        if (!carService.containsModel(models, modelId)) {
             modelId = null;
         }
 
@@ -48,7 +48,7 @@ public class CarController {
         if (modelId != null) {
             trimLevels = carService.getTrimLevelsByModel(modelId);
         }
-        if (!containsTrimLevel(trimLevels, car.getTrimLevelId())) {
+        if (!carService.containsTrimLevel(trimLevels, car.getTrimLevelId())) {
             car.setTrimLevelId(null);
         }
 
@@ -71,10 +71,10 @@ public class CarController {
 
         List<CarModel> models = carService.getModelsByBrand(brandId);
         List<TrimLevel> trimLevels = carService.getTrimLevelsByModel(modelId);
-        boolean selectionsAreValid = containsModel(models, modelId)
-                && containsTrimLevel(trimLevels, car.getTrimLevelId());
+        boolean selectionsAreValid = carService.containsModel(models, modelId)
+                && carService.containsTrimLevel(trimLevels, car.getTrimLevelId());
 
-        if (!selectionsAreValid || !hasValidCarFields(car)) {
+        if (!selectionsAreValid || !carService.hasValidCarFields(car)) {
             model.addAttribute("brands", carService.getAllBrands());
             model.addAttribute("models", models);
             model.addAttribute("trimLevels", trimLevels);
@@ -92,43 +92,4 @@ public class CarController {
         return "redirect:/cars/create?created=true";
     }
 
-    private boolean containsModel(List<CarModel> models, Integer modelId) {
-        if (modelId == null) {
-            return false;
-        }
-        for (CarModel carModel : models) {
-            if (carModel.getModelId() == modelId) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private boolean containsTrimLevel(List<TrimLevel> trimLevels, Integer trimLevelId) {
-        if (trimLevelId == null) {
-            return false;
-        }
-        for (TrimLevel trimLevel : trimLevels) {
-            if (trimLevel.getTrimLevelId() == trimLevelId) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private boolean hasValidCarFields(Car car) {
-        if (car.getCarNumber() <= 0) {
-            return false;
-        }
-        if (car.getFrameNumber() == null || car.getFrameNumber().isBlank()) {
-            return false;
-        }
-        if (car.getSteelPrice() == null || car.getSteelPrice().signum() < 0) {
-            return false;
-        }
-        if (car.getRegistrationFee() == null || car.getRegistrationFee().signum() < 0) {
-            return false;
-        }
-        return car.getCo2Emission() >= 0;
-    }
 }
