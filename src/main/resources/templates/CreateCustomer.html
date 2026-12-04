@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <title>Create Customer</title>
+</head>
+<body>
+<header>
+    <!-- Jesper - Genbruger navigationen fra fælles fragments folder. -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+<main class="container">
+    <h1>Create Customer</h1>
+
+    <!-- Jesper - Viser en fejlbesked øverst, når controlleren har sendt en fejl. -->
+    <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <!-- Jesper - Sender kundeformularen til controlleren med Thymeleaf til customer-modellen. -->
+    <form th:action="@{/customers/create}" th:object="${customer}" method="post" class="card">
+        <div class="form-row">
+            <div class="form-group">
+                <!-- Jesper - Indtaster kundens navn. -->
+                <label for="name">Name</label>
+                <input id="name" type="text" th:field="*{name}" required>
+            </div>
+
+            <div class="form-group">
+                <!-- Jesper - Indtaster og kontrollerer formatet på kundens e-mailadresse. -->
+                <label for="email">E-mail</label>
+                <input id="email" type="email" th:field="*{email}" required>
+            </div>
+
+            <div class="form-group">
+                <!-- Jesper - Indtaster kundens telefonnummer. -->
+                <label for="phoneNumber">Phone number</label>
+                <input id="phoneNumber" type="tel" th:field="*{phoneNumber}" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <!-- Jesper - Indsender formularen for at oprette kunden. -->
+            <button class="btn" type="submit">Create Customer</button>
+            <!-- Jesper - Går tilbage til oversigten over kunder. -->
+            <a class="link-secondary" th:href="@{/customers}">Customer list</a>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>
