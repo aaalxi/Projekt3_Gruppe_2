@@ -36,11 +36,11 @@ public class LoginController {
             model.addAttribute("error", "Wrong password or username");
             return "/";
         } //logic for handling for role and pages is missing
-        session.setAttribute("userId", user.getUserId());   //INT
+        session.setAttribute("userId", user.getUserId());
         session.setAttribute("userRole", user.getRole()); //AVA: ENUM SAVED IN SESSION
         return "redirect:/a";
     }
-    //AVA: .invalidate() METHOD DESTROYS THE SESSION
+
     @PostMapping("/logout")
     public String logout(HttpSession session){
         session.invalidate();
