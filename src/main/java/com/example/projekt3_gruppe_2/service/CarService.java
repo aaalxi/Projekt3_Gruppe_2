@@ -24,6 +24,46 @@ public class CarService {
         carRepository.createCar(car);
     }
 
+    public boolean containsModel(List<CarModel> models, Integer modelId) {
+        if (modelId == null) {
+            return false;
+        }
+        for (CarModel carModel : models) {
+            if (carModel.getModelId() == modelId) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean containsTrimLevel(List<TrimLevel> trimLevels, Integer trimLevelId) {
+        if (trimLevelId == null) {
+            return false;
+        }
+        for (TrimLevel trimLevel : trimLevels) {
+            if (trimLevel.getTrimLevelId() == trimLevelId) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasValidCarFields(Car car) {
+        if (car.getCarNumber() <= 0) {
+            return false;
+        }
+        if (car.getFrameNumber() == null || car.getFrameNumber().isBlank()) {
+            return false;
+        }
+        if (car.getSteelPrice() == null || car.getSteelPrice().signum() < 0) {
+            return false;
+        }
+        if (car.getRegistrationFee() == null || car.getRegistrationFee().signum() < 0) {
+            return false;
+        }
+        return car.getCo2Emission() >= 0;
+    }
+
     // Jesper - Henter alle bilmærker til formularen.
     public List<Brand> getAllBrands() {
         return carRepository.getAllBrands();
