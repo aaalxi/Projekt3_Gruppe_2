@@ -19,7 +19,6 @@ public class UserController {
         this.service = service;
     }
 
-                                                // TRUE FOR ALL USERS
     @GetMapping("/users")
     public String showUsers(Model model) {
         model.addAttribute("users", service.getAllUsers());
@@ -36,7 +35,6 @@ public class UserController {
         return "userEdit";
     }
 
-    //AVA: TEMP 'FRONT PAGE'
     @GetMapping("/a")
     public String frontpage(HttpSession session,
                             Model model){
@@ -49,7 +47,6 @@ public class UserController {
         return "/a";
     }
 
-    //AVA: ADMIN PAGES (endpoints): USES SESSION ATTRIBUTE TO CONTROL USER Role / ACCESS
    //NICKLAS
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable int userId, HttpSession session, Model model) {
@@ -71,10 +68,10 @@ public class UserController {
     @GetMapping("/admin/createUser")
     public String createUser(HttpSession session,
                              Model model){
-        Role role = (Role) session.getAttribute("userRole"); //AVA: PARSING/CASTING FROM OBJECT TO Role
+        Role role = (Role) session.getAttribute("userRole");
         if (role != Role.ADMIN){
             return "redirect:/a";
-        }//AVA: THIS IS WHERE AN EMPTY CONSTRUCTOR IS USEFUL
+        }
         model.addAttribute("user", new User());
         model.addAttribute("roles", Role.values());
         return "admin/createUser";
@@ -89,7 +86,6 @@ public class UserController {
         if(role != Role.ADMIN){
             return "redirect:/a";
         }
-        //AVA: CHECKING IF USERNAME EXISTS   , this is what prints 'User not found'
         if(service.findByUsername(user.getUsername()) !=null){
             model.addAttribute("error", "Username already exists");
             model.addAttribute("roles", Role.values());
