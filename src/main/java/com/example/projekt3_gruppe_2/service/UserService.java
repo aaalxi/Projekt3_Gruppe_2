@@ -29,8 +29,6 @@ public class UserService {
     public User findByUsername(String username){
         return repository.findByUsername(username);
     }
-
-    //Ava: THIS METHOD ENCODES THE PASSWORD BEFORE SENDING TO REPO AND SAVING IN DB.
     public void createUser(User user){
         String hashedPassword = encoder.encode(user.getPassword());
         user.setPassword(hashedPassword);

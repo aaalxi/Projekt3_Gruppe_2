@@ -25,7 +25,7 @@ public class UserRepository {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
-    //Ava ... some comment here
+    //Ava ...
     private final RowMapper<User> users = (rs, rowNum) ->
             new User(rs.getInt("user_id"),
                     rs.getString("user_name"),
@@ -112,14 +112,12 @@ public class UserRepository {
     //AVA
     public void createUser(User user){
         String sql = " INSERT INTO User (user_name, password_hashed, role)  " +
-                "VALUES (?, ?, ?)";         //AVA: THESE 3 VALUES ARE GIVEN AS ARGS IN .update()
-        jdbcTemplate.update(sql,        //AVA: THE .update(), SINGLE UPDATE OPERATION, RETURNS NUMBERS OF ROWS AFFECTED
+                "VALUES (?, ?, ?)";
+        jdbcTemplate.update(sql,
                 user.getUsername(),
                 user.getPassword(),
                 user.getRole().name());
     }
-
-
 
     //AVA: THIS REQUIRES THERE'S NO IDENTICAL USER_NAME
     public User findByUsername(String username){
