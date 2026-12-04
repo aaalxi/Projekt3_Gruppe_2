@@ -6,7 +6,7 @@ import com.example.projekt3_gruppe_2.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class UserService {
@@ -18,7 +18,7 @@ public class UserService {
         this.encoder=encoder;
     }
 
-    public ArrayList<User> getAllUsers() {
+    public List<User> getAllUsers() {
         return repository.getAllUsers();
     }
 

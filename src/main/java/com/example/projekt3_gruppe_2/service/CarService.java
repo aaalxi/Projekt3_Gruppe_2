@@ -64,6 +64,11 @@ public class CarService {
         return car.getCo2Emission() >= 0;
     }
 
+    //WILLIAM - Henter alle biler
+    public List<Car> getAllCars() {
+        return carRepository.getAllCars();
+    }
+
     // Jesper - Henter alle bilmærker til formularen.
     public List<Brand> getAllBrands() {
         return carRepository.getAllBrands();

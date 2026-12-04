@@ -168,4 +168,42 @@ public class CarRepository {
             throw new IllegalStateException("Kunne ikke hente bilen med det angivne stelnummer", exception);
         }
     }
+
+    // William - Henter biler med trim, model og brand og sorterer listen efter car_number
+    public List<Car> getAllCars() {
+        String sql = """
+                SELECT c.car_number, c.frame_number, c.trim_level_id,
+                c.steel_price, c.registration_fee, c.co2_emission,
+                c.status, tl.trim_level_name, cm.model_name, b.brand_name
+                FROM Car c
+                JOIN TrimLevel tl ON c.trim_level_id = tl.trim_level_id
+                JOIN CarModel cm ON tl.model_id = cm.model_id
+                JOIN Brand b ON cm.brand_id = b.brand_id
+                ORDER BY c.car_number
+                """;
+        List<Car> cars = new ArrayList<>();
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while(resultSet.next()) {
+                cars.add(new Car(
+                        resultSet.getInt("car_number"),
+                        resultSet.getString("frame_number"),
+                        resultSet.getString("brand_name"),
+                        resultSet.getString("model_name"),
+                        resultSet.getString("trim_level_name"),
+                        resultSet.getInt("trim_level_id"),
+                        resultSet.getBigDecimal("steel_price"),
+                        resultSet.getBigDecimal("registration_fee"),
+                        resultSet.getDouble("co2_emission"),
+                        CarStatus.valueOf(resultSet.getString("status")))
+                        //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
+                );
+            }
+            return cars;
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Kunne ikke hente biler", exception);
+        }
+    }
 }

@@ -14,6 +14,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public class UserRepository {
@@ -33,26 +34,28 @@ public class UserRepository {
                     Role.valueOf(rs.getString("role")));
                         //AVA: .valueOf() CONVERTS STRING-VALUE ("ADMIN") TO JAVA ENUM
 
-    public ArrayList<User> getAllUsers() {
-        ArrayList<User> users = new ArrayList<>();
+    //William - liste af User objects
+    public List<User> getAllUsers() {
+        List<User> users = new ArrayList<>();
         String sql = "SELECT user_id, user_name, password_hashed, role FROM User";
 
         try (Connection con = dataSource.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+             PreparedStatement statement = con.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
 
-            while (rs.next()) {
-                int id = rs.getInt("user_id");
-                String userName = rs.getString("user_name");
-                String passwordHashed = rs.getString("password_hashed");
-                Role role = Role.valueOf(rs.getString("role"));
-
-                users.add(new User(id, userName, passwordHashed, role));
+            while (resultSet.next()) {
+                users.add(new User(
+                        resultSet.getInt("user_id"),
+                        resultSet.getString("user_name"),
+                        resultSet.getString("password_hashed"),
+                        Role.valueOf(resultSet.getString("role")))
+                        //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
+                );
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
+            return users;
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Kunne ikke hente brugere", exception);
         }
-        return users;
     }
 
 
