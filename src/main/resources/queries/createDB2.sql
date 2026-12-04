@@ -13,6 +13,13 @@ DROP TABLE IF EXISTS TrimLevel;
 DROP TABLE IF EXISTS Equipment;
 DROP TABLE IF EXISTS TrimLevelEquipment;
 DROP TABLE IF EXISTS Car;
+DROP TABLE IF EXISTS LeasingAgreement;
+DROP TABLE IF EXISTS Prepurchase;
+DROP TABLE IF EXISTS Customer;
+DROP TABLE IF EXISTS Location;
+DROP TABLE IF EXISTS StreetName;
+DROP TABLE IF EXISTS Town;
+
 
 -- STANDALONE TABLE --
 CREATE TABLE User
@@ -58,18 +65,19 @@ CREATE TABLE Equipment
 -- COMBINATION TABLE: --
 CREATE TABLE TrimLevelEquipment
 (
-    trim_level_id       INT          NOT NULL,
-    equipment_id        INT          NOT NULl,
+    trim_level_id       INT          NOT NULL,                       -- FK --
+    equipment_id        INT          NOT NULl,                       -- FK --
     PRIMARY KEY (trim_level_id, equipment_id),
     FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id),
     FOREIGN KEY (equipment_id) REFERENCES Equipment (equipment_id)
 );
 
--- LIG MÆRKE TIL CAR_NUMBER ER ÆNDRET FRA INT TIL VARCHAR !!! SKAL ÆNDRES I REPO OG ANDRE STEDER --
+-- LIG MÆRKE TIL CAR_NUMBER ER ÆNDRET FRA INT TIL VARCHAR ! SKAL ÆNDRES I REPO OG ANDRE STEDER --
+-- CHILD TABLE --
 CREATE TABLE Car
 (
-    car_number          VARCHAR(45) PRIMARY KEY,                             -- PK NOT AUTO INCREMENTED --
-    trim_level_id       INT            NOT NULL,                                -- FK --
+    car_number          VARCHAR(45) PRIMARY KEY,                     -- PK NOT AUTO INCREMENTED --
+    trim_level_id       INT            NOT NULL,                     -- FK --
     frame_number        VARCHAR(45)    UNIQUE NOT NULL,              -- SK --
     steel_price         DECIMAL(7, 2)  NOT NULL,
     registration_fee    DECIMAL(7, 2)  NOT NULL,
@@ -83,11 +91,10 @@ CREATE TABLE Car
 );
 
 
-                                        -- LOCATION TABLES --
 -- PARENT TABLE --
 CREATE TABLE Town
 (
-    town_id             INT PRIMARY KEY,
+    town_id             INT PRIMARY KEY,    -- PK --
     town_name           VARCHAR(50) NOT NULL,
     postal_code         VARCHAR(4)
 );
@@ -95,17 +102,18 @@ CREATE TABLE Town
 -- CHILD TABLE --
 CREATE TABLE StreetName
 (
-    street_id           INT PRIMARY KEY,
-    town_id             INT NOT NULL,
+    street_id           INT PRIMARY KEY,    -- PK --
+    town_id             INT NOT NULL,       -- FK --
     street_name         VARCHAR(50) NOT NULL,
 
     CONSTRAINT fk_streetname_town FOREIGN KEY (town_id) REFERENCES Town (town_id)
 );
 
+-- CHILD TABLE --
 CREATE TABLE Location
 (
-    location_id         INT PRIMARY KEY,
-    street_id           INT NOT NULL,       -- SKAL DER STÅ NOT NULL FORAN FK?--
+    location_id         INT PRIMARY KEY,        -- PK --
+    street_id           INT NOT NULL,       -- FK, SKAL DER STÅ NOT NULL FORAN FK?--
     street_number       VARCHAR(50) NOT NULL,
     isDS                BOOLEAN NOT NULL,
 
@@ -113,15 +121,16 @@ CREATE TABLE Location
     -- --
 );
 
---  --
+-- PARENT TABLE --
 CREATE TABLE Customer
 (
-    customer_id         INT PRIMARY KEY,
+    customer_id         INT PRIMARY KEY,                -- PK --
     name                VARCHAR(255) NOT NULL,
     email               VARCHAR(255) UNIQUE NOT NULL,
     phone_number        VARCHAR(45)  NOT NULL
 );
 
+-- CHILD TABLE --
 CREATE TABLE Prepurchase
 (
     prepurchase_id      INT PRIMARY KEY,                -- PK --
@@ -134,6 +143,7 @@ CREATE TABLE Prepurchase
     CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
 );
 
+-- CHILD TABLE --
 CREATE TABLE LeasingAgreement
 (
     leasing_id          INT PRIMARY KEY,
