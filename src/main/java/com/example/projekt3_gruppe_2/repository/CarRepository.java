@@ -206,4 +206,17 @@ public class CarRepository {
             throw new IllegalStateException("Kunne ikke hente biler", exception);
         }
     }
+
+    public void updateCarStatusByFrameNumber(String frameNumber, CarStatus status) {
+        String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, status.name());   // enum -> text, e.g. "MAINTENANCE"
+            ps.setString(2, frameNumber);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not update car status", e);
+        }
+    }
 }

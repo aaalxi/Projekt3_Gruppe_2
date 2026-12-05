@@ -1,0 +1,48 @@
+/* Header uden streg og ekstra luft, når den står alene i et kort */
+.car-header-flush {
+    margin-bottom: 0;
+}
+
+/* Statusflow: de fem trin ved siden af hinanden */
+.status-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.status-step {
+    position: relative;
+    padding: 8px 16px;
+    border: 1px solid var(--color-divider);
+    background: var(--color-input-bg);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+
+/* Pil mellem trinene */
+.status-step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+}
+
+.status-step-current {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+/* To kort ved siden af hinanden, under hinanden på små skærme */
+.edit-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 20px;
+    align-items: start;
+}
