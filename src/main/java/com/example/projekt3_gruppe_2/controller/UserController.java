@@ -5,7 +5,6 @@ import com.example.projekt3_gruppe_2.model.User;
 import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import com.example.projekt3_gruppe_2.service.UserService;
 import jakarta.servlet.http.HttpSession;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +22,7 @@ public class UserController {
     @GetMapping("/users")
     public String showUsers(Model model, HttpSession session) {
         if (!authenticationService.isAdmin(session)) {
-            return "redirect:/";
+            return "redirect:/a";
         }
         model.addAttribute("users", service.getAllUsers());
         return "userList";
@@ -33,7 +32,7 @@ public class UserController {
     public String editUser(@PathVariable int userId, Model model, HttpSession session,
                            @RequestParam(defaultValue = "false") boolean confirm) {
         if (!authenticationService.isAdmin(session)) {
-            return "redirect:/";
+            return "redirect:/a";
         }
 
         User user = service.findByUserId(userId);
@@ -77,7 +76,7 @@ public class UserController {
     public String createUser(HttpSession session,
                              Model model){
         if (!authenticationService.isAdmin(session)) {
-            return "redirect:/";
+            return "redirect:/a";
         }
         model.addAttribute("user", new User());
         model.addAttribute("roles", Role.values());
