@@ -1,9 +1,6 @@
 package com.example.projekt3_gruppe_2.service;
 
-import com.example.projekt3_gruppe_2.model.Brand;
-import com.example.projekt3_gruppe_2.model.Car;
-import com.example.projekt3_gruppe_2.model.CarModel;
-import com.example.projekt3_gruppe_2.model.TrimLevel;
+import com.example.projekt3_gruppe_2.model.*;
 import com.example.projekt3_gruppe_2.repository.CarRepository;
 import org.springframework.stereotype.Service;
 
@@ -82,5 +79,13 @@ public class CarService {
     // Jesper - Henter trimniveauer for den valgte model.
     public List<TrimLevel> getTrimLevelsByModel(int modelId) {
         return carRepository.getTrimLevelsByModel(modelId);
+    }
+
+    public Car getCarByFrameNumber(String frameNumber) {
+        return carRepository.getCarByFrameNumber(frameNumber);
+    }
+
+    public void updateStatus(String frameNumber, CarStatus carStatus) {
+        carRepository.updateCarStatusByFrameNumber(frameNumber, carStatus);
     }
 }
