@@ -47,10 +47,12 @@ public class UserController {
     @GetMapping("/a")
     public String frontpage(HttpSession session,
                             Model model){
-        Integer userId = (Integer) session.getAttribute("userId");
-        if(userId==null){
+        if(!authenticationService.isLoggedIn(session)) {
             return "redirect:/";
         }                                   //AVA: SENDING USER IN MODEL TO THYMELEAF TO PAGE
+
+        Integer userId = (Integer) session.getAttribute("userId");
+
         User user = service.findByUserId(userId);
         model.addAttribute("user", user);
         return "/a";
@@ -60,6 +62,9 @@ public class UserController {
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable int userId, HttpSession session, Model model) {
         int sessionUserId = (Integer) session.getAttribute("currentUserId");
+        if (!authenticationService.isAdmin(session)) {
+            return "redirect:/a";
+        }
 
         try {
             service.deleteUser(userId, sessionUserId);
@@ -88,8 +93,7 @@ public class UserController {
     public String postCreateUser(HttpSession session,
                                  @ModelAttribute User user,
                                  Model model){
-        Role role = (Role) session.getAttribute("userRole");
-        if(role != Role.ADMIN){
+        if(!authenticationService.isAdmin(session)) {
             return "redirect:/a";
         }
         if(service.findByUsername(user.getUsername()) !=null){
