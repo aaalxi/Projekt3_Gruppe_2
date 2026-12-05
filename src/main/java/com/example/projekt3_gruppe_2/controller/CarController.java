@@ -1,11 +1,9 @@
 package com.example.projekt3_gruppe_2.controller;
 
-import com.example.projekt3_gruppe_2.model.Brand;
-import com.example.projekt3_gruppe_2.model.Car;
-import com.example.projekt3_gruppe_2.model.CarModel;
-import com.example.projekt3_gruppe_2.model.CarStatus;
-import com.example.projekt3_gruppe_2.model.TrimLevel;
+import com.example.projekt3_gruppe_2.model.*;
+import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import com.example.projekt3_gruppe_2.service.CarService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +18,72 @@ import java.util.List;
 public class CarController {
 
     private final CarService carService;
+    private final AuthenticationService authenticationService;
 
     // Jesper - CarService bruges til at hente valgmuligheder og oprette biler.
-    public CarController(CarService carService) {
+    public CarController(CarService carService, AuthenticationService authenticationService) {
         this.carService = carService;
+        this.authenticationService = authenticationService;
     }
+
+    // Nicklas
+    @GetMapping("/cars")
+    public String showCars(HttpSession session, Model model) {
+        boolean canEdit = authenticationService.canEditCars(session);
+
+        model.addAttribute("cars", carService.getAllCars());
+        model.addAttribute("canEdit", canEdit);
+        model.addAttribute("carLinkBase", canEdit ? "/cars/edit" : "/cars/details");
+
+        return "car/CarList";
+    }
+
+    // Nicklas
+    @GetMapping("/cars/details")
+    public String carDetails(@RequestParam String frameNumber, Model model) {
+        Car car = carService.getCarByFrameNumber(frameNumber);
+        if (car == null) {
+            return "redirect:/cars";
+        }
+        model.addAttribute("car", car);
+        return "car/CarDetails";
+    }
+
+    // Nicklas
+    @GetMapping("/cars/edit")
+    public String editCarForm(@RequestParam String frameNumber, HttpSession session, Model model) {
+        if (!authenticationService.canEditCars(session)) {
+            return "redirect:/cars";
+        }
+
+        Car car = carService.getCarByFrameNumber(frameNumber);
+        if (car == null) {
+            return "redirect:/cars";
+        }
+        model.addAttribute("car", car);
+        model.addAttribute("statuses", CarStatus.values());
+        return "car/CarEdit";
+    }
+
+    // Nicklas
+    @PostMapping("/cars/edit")
+    public String editCar(@RequestParam String frameNumber,
+                          @RequestParam CarStatus status,
+                          HttpSession session, Model model) {
+        if (!authenticationService.canEditCars(session)) {
+            return "redirect:/cars";
+        }
+        try {
+            carService.updateStatus(frameNumber, status);
+            return "redirect:/cars";
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("car", carService.getCarByFrameNumber(frameNumber));
+            model.addAttribute("statuses", CarStatus.values());
+            model.addAttribute("error", e.getMessage());
+            return "car/CarEdit";
+        }
+    }
+
 
     // Jesper - Viser oprettelsesformularen og genindlæser den med valgte modeller og trimniveauer.
     @GetMapping("/cars/create")
@@ -33,7 +92,10 @@ public class CarController {
             @RequestParam(required = false) Integer brandId,
             @RequestParam(required = false) Integer modelId,
             @RequestParam(defaultValue = "false") boolean created,
-            Model model) {
+            Model model, HttpSession session) {
+        if (!authenticationService.canCreateCars(session)) {
+            return "redirect:/cars";
+        }
 
         List<Brand> brands = carService.getAllBrands();
         List<CarModel> models = new ArrayList<>();
@@ -67,7 +129,10 @@ public class CarController {
             @ModelAttribute("car") Car car,
             @RequestParam int brandId,
             @RequestParam int modelId,
-            Model model) {
+            Model model, HttpSession session) {
+        if (!authenticationService.canCreateCars(session)) {
+            return "redirect:/cars";
+        }
 
         List<CarModel> models = carService.getModelsByBrand(brandId);
         List<TrimLevel> trimLevels = carService.getTrimLevelsByModel(modelId);
