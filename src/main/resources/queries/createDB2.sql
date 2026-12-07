@@ -138,6 +138,7 @@ CREATE TABLE Prepurchase
     price               DECIMAL (9,2) NOT NULL,
     customer_id         INT NOT NULL,                   -- FK --
     car_number          INT NOT NULL,                   -- FK --
+    leasing_agreement_id     INT,                          -- FK, NULLABLE --
 
     CONSTRAINT fk_prepurchase_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number)

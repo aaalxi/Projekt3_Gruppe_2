@@ -20,17 +20,19 @@ public class PrePurchaseRepository {
     public PrePurchaseRepository(DataSource dataSource) {this.dataSource = dataSource;}
 
     public void createPrePurchaseAgreement(PrePurchaseAgreement p) {
-        String sql = "INSERT INTO PrePurchaseAgreement (frame_number, customer_id, price, maximum_kilometers, prepurchase_id) " +
-                "VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO PrePurchase " +
+                "(prepurchase_id, car_number, leasing_agreement_id, price, maximum_kilometers, customer_id) " +
+                "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, p.getFrameNumber());
-            ps.setInt(2, p.getCustomerId());
-            ps.setBigDecimal(3, p.getPrice());
-            ps.setDouble(4, p.getMaximumKilometers());
-            ps.setInt(5, p.getPrepurchaseId());
+            ps.setInt(1, p.getPrePurchaseId());
+            ps.setInt(2, p.getCarNumber());
+            ps.setInt(3, p.getLeasingAgreementId());
+            ps.setBigDecimal(4, p.getPrice());
+            ps.setDouble(5, p.getMaximumKilometers());
+            ps.setInt(6, p.getCustomerId());
 
             ps.executeUpdate();
 
@@ -40,7 +42,7 @@ public class PrePurchaseRepository {
     }
 
     public PrePurchaseAgreement getPrePurchaseById(int id) {
-        String sql = "SELECT * FROM PrePurchaseAgreement WHERE prepurchase_id = ?";
+        String sql = "SELECT * FROM PrePurchase WHERE prepurchase_id = ?";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -50,23 +52,20 @@ public class PrePurchaseRepository {
             ResultSet rs = ps.executeQuery();
 
             if(rs.next()) {
-                return mapRow(rs);
+                return new PrePurchaseAgreement(
+                        rs.getInt("prepurchase_id"),
+                        rs.getInt("car_number"),
+                        rs.getInt("leasing_agreement_id"),
+                        rs.getBigDecimal("price"),
+                        rs.getDouble("maximum_kilometers"),
+                        rs.getInt("customer_id")
+                );
             }
+
             } catch (SQLException e) {
             throw new RuntimeException(e);
         }
 
         return null;
-        }
-
-        private PrePurchaseAgreement mapRow(ResultSet rs) throws SQLException {
-
-        return new PrePurchaseAgreement(
-                rs.getInt("prepurchase_id"),
-                rs.getString("frame_number"),
-                rs.getInt("customer_id"),
-                rs.getDouble("price"),
-                rs.getInt("maximum_kilometers")
-        );
     }
 }
