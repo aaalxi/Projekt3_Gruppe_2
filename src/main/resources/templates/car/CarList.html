@@ -20,6 +20,32 @@
     </div>
 
     <div class="card">
+        <h2>Car filters</h2>
+        <form th:action="@{/cars}" method="get">
+            <select name="brand">
+                <option value="">All brands</option>
+                <option th:each="b : ${brands}"
+                        th:value="${b.brandName}"
+                        th:text="${b.brandName}"
+                        th:selected="${b.brandName == selectedBrand}"></option>
+            </select>
+
+            <input type="text" name="model" placeholder="Model" th:value="${selectedModel}">
+
+            <select name="status">
+                <option value="">All statuses</option>
+                <option th:each="s : ${statuses}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${s == selectedStatus}"></option>
+            </select>
+
+            <button class="btn" type="submit">Filter</button>
+            <a class="btn" th:href="@{/cars}">Reset</a>
+        </form>
+    </div>
+
+    <div class="card">
         <h2>Car overview</h2>
 
         <p class="empty" th:if="${#lists.isEmpty(cars)}">No cars</p>
