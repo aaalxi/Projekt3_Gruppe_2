@@ -29,7 +29,6 @@ public class LoginService {
         } return null;
     }
 
-    //AVA: THIS METHOD USES THE BCRYPT METHOD .MATHCES() TO MATCH RAW (INSERTED) PASSWORD AGAINST PASSWORD_HASHED
     public boolean allowedAccess (User user, String password){
         return encoder.matches(password, user.getPassword());
     }
