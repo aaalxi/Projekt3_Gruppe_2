@@ -5,7 +5,7 @@ CREATE DATABASE Projekt3_Gruppe_2_db;
 
         USE Projekt3_Gruppe_2_db;
                                 -- DO NOT AUTO FORMAT THIS, I'VE USED TIME FORMATTING ;'D --
-
+-- JUST DROPPING TO SHOW THE SEQUENCE --
 DROP TABLE IF EXISTS LeasingAgreement;
 DROP TABLE IF EXISTS Prepurchase;
 DROP TABLE IF EXISTS Customer;
@@ -21,7 +21,7 @@ DROP TABLE IF EXISTS Brand;
 DROP TABLE IF EXISTS User;
 
 
--- STANDALONE TABLE --
+-- AVA: STANDALONE TABLE --
 CREATE TABLE User
 (
     user_id              INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
@@ -29,7 +29,7 @@ CREATE TABLE User
     password_hashed      VARCHAR(255) NOT NULL,
     role                 ENUM ('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
 );
-
+-- WILLIAM --
 CREATE TABLE Brand
 (
     brand_id             INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
@@ -85,7 +85,6 @@ CREATE TABLE Car
 
     -- CONSTRAINTS: --
     CONSTRAINT fk_car_trimlevel FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id),
-    INDEX index_frame_number (frame_number)                         -- SECONDARY KEY --
 );
 
 
@@ -161,5 +160,17 @@ CREATE TABLE LeasingAgreement
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
     CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id),
     CONSTRAINT fk_leasing_car FOREIGN KEY (frame_number) REFERENCES Car (frame_number)
-)
+);
+
+CREATE TABLE DamageReport
+( damage_report_id     INT AUTO_INCREMENT,
+  car_number           INT NOT NULL,
+  leasing_id           INT NOT NULL,
+  user_id              INT NOT NULL,
+  description          VARCHAR(255) NOT NULL,
+  damage_date          DATE NOT NULL,
+  status               varchar(255)
+
+-- STILL WORKING HERE --
+);
 
