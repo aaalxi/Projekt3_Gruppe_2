@@ -22,4 +22,23 @@ public class PrePurchaseAgreement {
         this.maximumKilometers = maximumKilometers;
         this.customerId = customerId;
     }
+    public int getPrePurchaseId() {
+        return prePurchaseId;
+    }
+
+    public int getLeasingAgreementId() {
+        return leasingAgreementId;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public double getMaximumKilometers() {
+        return maximumKilometers;
+    }
+
+    public int getCustomerId() {
+        return customerId;
+    }
 }
