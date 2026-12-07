@@ -47,8 +47,8 @@ public class TrimLevelRepository {
                     }
                     ps.executeBatch();
                 }
-
-                con.commit();
+                //DET HER GØR MAN IKKE TIL EKSAMEN > TRANSACTION
+                con.commit();       //FEJLER VED HALV, >
             } catch (SQLException e) {
                 con.rollback();
                 throw e;

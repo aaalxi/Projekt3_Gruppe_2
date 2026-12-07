@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/Details.css}">
+  <link rel="stylesheet" th:href="@{/css/CarEdit.css}">
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <title>Edit Car</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+  <h1>Edit Car</h1>
+  <p class="subtitle">Change the status of the selected car</p>
+
+  <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+
+  <!-- Header card: name, trim level and current status -->
+  <div class="card">
+    <div class="car-header car-header-flush">
+      <div>
+        <h2 class="car-title" th:text="${car.brand + ' ' + car.model}">Brand Model</h2>
+        <p class="car-trim" th:text="${car.trimLevel}">Trim level</p>
+      </div>
+      <span class="badge"
+            th:classappend="'badge-' + ${car.status}"
+            th:text="${car.status}">STATUS</span>
+    </div>
+
+    <!-- Status flow: current status is highlighted -->
+    <h3 class="section-title">Status flow</h3>
+    <ol class="status-flow">
+      <li class="status-step"
+          th:each="s : ${statuses}"
+          th:classappend="${s == car.status} ? 'status-step-current'"
+          th:text="${s}">STATUS</li>
+    </ol>
+  </div>
+
+  <!-- Two columns: summary and form -->
+  <div class="edit-layout">
+    <div class="card">
+      <h2>Car information</h2>
+      <dl class="info-grid info-grid-single">
+        <div class="info-item">
+          <dt>Car number</dt>
+          <dd th:text="${car.carNumber}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Frame number</dt>
+          <dd th:text="${car.frameNumber}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Brand</dt>
+          <dd th:text="${car.brand}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Model</dt>
+          <dd th:text="${car.model}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Trim level</dt>
+          <dd th:text="${car.trimLevel}"></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>Change status</h2>
+
+      <form method="post" th:action="@{/cars/edit}">
+        <input type="hidden" name="frameNumber" th:value="${car.frameNumber}">
+
+        <div class="form-group">
+          <label for="status">New status</label>
+          <select id="status" name="status">
+            <option th:each="s : ${statuses}"
+                    th:value="${s}"
+                    th:text="${s}"
+                    th:selected="${s == car.status}">
+            </option>
+          </select>
+        </div>
+
+        <div class="form-actions form-actions-split">
+          <a class="link-secondary" th:href="@{/cars}">Cancel</a>
+          <button class="btn" type="submit">Update Car</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>
