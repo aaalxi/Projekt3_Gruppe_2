@@ -19,7 +19,7 @@ public class CarService {
     // Jesper - Gemmer en bil via repositoryet.
     public void createCar(Car car) {
         if (car.getTrimLevelId() == null) {
-            throw new IllegalArgumentException("Char should have a trim level");
+            throw new IllegalArgumentException("Car should have a trim level");
         }
         carRepository.createCar(car);
     }
@@ -65,8 +65,8 @@ public class CarService {
     }
 
     //WILLIAM - Henter alle biler
-    public List<Car> getAllCars() {
-        return carRepository.getAllCars();
+    public List<Car> getAllCars(String brand, String model, CarStatus status) {
+        return carRepository.getAllCars(brand, model, status);
     }
 
     // Jesper - Henter alle bilmærker til formularen.
