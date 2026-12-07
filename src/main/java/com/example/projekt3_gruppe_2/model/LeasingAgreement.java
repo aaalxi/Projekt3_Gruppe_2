@@ -9,13 +9,16 @@ public class LeasingAgreement {
     private String frameNumber;
     private int customerId;
     private boolean isLimited;
-    private int pickupLocationId;
-    private int dropoffLocationId;
     private BigDecimal price;
-
-    private double maximumKilometers;
+    private int maximumKilometers;
     private LocalDate startDate;
     private LocalDate endDate;
+    private int pickupLocationId;
+    private int dropoffLocationId;
+
+
+
+
 
     public LeasingAgreement(int agreementId,
                             String frameNumber,
@@ -24,7 +27,7 @@ public class LeasingAgreement {
                             int pickupLocationId,
                             int dropoffLocationId,
                             BigDecimal price,
-                            double maximumKilometers,
+                            int maximumKilometers,
                             LocalDate startDate,
                             LocalDate endDate) {
         this.agreementId = agreementId;
@@ -95,11 +98,11 @@ public class LeasingAgreement {
         this.price = price;
     }
 
-    public double getMaximumKilometers() {
+    public int getMaximumKilometers() {
         return maximumKilometers;
     }
 
-    public void setMaximumKilometers(double maximumKilometers) {
+    public void setMaximumKilometers(int maximumKilometers) {
         this.maximumKilometers = maximumKilometers;
     }
 

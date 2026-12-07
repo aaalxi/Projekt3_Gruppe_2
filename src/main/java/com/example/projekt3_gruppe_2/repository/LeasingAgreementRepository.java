@@ -18,7 +18,7 @@ public class LeasingAgreementRepository {
             rs.getInt("pickup_location_id"),
             rs.getInt("dropoff_location_id"),
             rs.getBigDecimal("price"),
-            rs.getBigDecimal("maximum_kilometers").doubleValue(),
+            rs.getInt("maximum_kilometers"),
             rs.getDate("start_date").toLocalDate(),
             rs.getDate("end_date").toLocalDate()
     );
@@ -34,6 +34,6 @@ public class LeasingAgreementRepository {
 
         jdbcTemplate.update(sql, leasingAgreement.getFrameNumber(), leasingAgreement.getCustomerId(),
                 leasingAgreement.isLimited(), leasingAgreement.getPrice(), leasingAgreement.getMaximumKilometers(),
-                leasingAgreement.getStartDate(), leasingAgreement.getEndDate(), leasingAgreement)
+                leasingAgreement.getStartDate(), leasingAgreement.getEndDate());
     }
 }
