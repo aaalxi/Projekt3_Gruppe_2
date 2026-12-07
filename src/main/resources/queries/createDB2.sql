@@ -137,7 +137,7 @@ CREATE TABLE Prepurchase
     maximum_kilometers  DECIMAL (9,2) NOT NULL,
     price               DECIMAL (9,2) NOT NULL,
     customer_id         INT NOT NULL,                   -- FK --
-    car_number          VARCHAR(45) NOT NULL,           -- FK --
+    car_number          INT NOT NULL,                   -- FK --
 
     CONSTRAINT fk_prepurchase_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
@@ -155,7 +155,7 @@ CREATE TABLE LeasingAgreement
     end_date            DATE NOT NULL,
     prepurchase_id      INT NULL,                                  -- FK, NULLABLE --
     pickup_location_id  INT NOT NULL,                              -- FK --
-    dropoff_location_id INT NOT NULL DEFAULT pickup_location_id,   -- FK, STARTS NULL, NULLABLE --
+    dropoff_location_id INT NOT NULL,   -- FK, STARTS NULL, NULLABLE --
 
     CONSTRAINT fk_leasing_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_leasing_prepurchase FOREIGN KEY (prepurchase_id) REFERENCES Prepurchase (prepurchase_id),
