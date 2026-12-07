@@ -29,7 +29,7 @@ public class UserRepository {
     //Ava ...
     private final RowMapper<User> users = (rs, rowNum) ->
             new User(rs.getInt("user_id"),
-                    rs.getString("user_name"),
+                    rs.getString("username"),
                     rs.getString("password_hashed"),
                     Role.valueOf(rs.getString("role")));
                         //AVA: .valueOf() CONVERTS STRING-VALUE ("ADMIN") TO JAVA ENUM
@@ -37,7 +37,7 @@ public class UserRepository {
     //William - liste af User objects
     public List<User> getAllUsers() {
         List<User> users = new ArrayList<>();
-        String sql = "SELECT user_id, user_name, password_hashed, role FROM User";
+        String sql = "SELECT user_id, username, password_hashed, role FROM User";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql);
@@ -46,7 +46,7 @@ public class UserRepository {
             while (resultSet.next()) {
                 users.add(new User(
                         resultSet.getInt("user_id"),
-                        resultSet.getString("user_name"),
+                        resultSet.getString("username"),
                         resultSet.getString("password_hashed"),
                         Role.valueOf(resultSet.getString("role")))
                         //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
@@ -61,7 +61,7 @@ public class UserRepository {
 
     // Nicklas
     public User getUserById(int id) {
-        String sql = "SELECT user_id, user_name, password_hashed, role FROM User WHERE user_id = ?";
+        String sql = "SELECT user_id, username, password_hashed, role FROM User WHERE user_id = ?";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -73,7 +73,7 @@ public class UserRepository {
                 }
                 return new User(
                         rs.getInt("user_id"),
-                        rs.getString("user_name"),
+                        rs.getString("username"),
                         rs.getString("password_hashed"),
                         Role.valueOf(rs.getString("role")));
             }
@@ -114,7 +114,7 @@ public class UserRepository {
 
     //AVA
     public void createUser(User user){
-        String sql = " INSERT INTO User (user_name, password_hashed, role)  " +
+        String sql = " INSERT INTO User (username, password_hashed, role)  " +
                 "VALUES (?, ?, ?)";
         jdbcTemplate.update(sql,
                 user.getUsername(),
@@ -124,7 +124,7 @@ public class UserRepository {
 
     //AVA: THIS REQUIRES THERE'S NO IDENTICAL USER_NAME
     public User findByUsername(String username){
-        String sql ="SELECT * FROM user WHERE user_name = ?";
+        String sql ="SELECT * FROM user WHERE username = ?";
         try{
             return jdbcTemplate.queryForObject(sql, users, username);
         }catch (EmptyResultDataAccessException e){      //SOME OTHER EXCEPTION HANDLING IS NEEDED
@@ -132,8 +132,5 @@ public class UserRepository {
             return null;
         }
     }
-
-
-
 
 }
