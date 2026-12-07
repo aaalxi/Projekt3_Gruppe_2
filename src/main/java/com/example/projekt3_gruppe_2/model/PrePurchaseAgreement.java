@@ -7,14 +7,14 @@ import java.math.BigDecimal;
 public class PrePurchaseAgreement {
     private int prePurchaseId;
     private int carNumber;
-    private int leasingAgreementId;
+    private Integer leasingAgreementId;
     private BigDecimal price;
     private double maximumKilometers;
     private int customerId;
 
     public PrePurchaseAgreement(int prePurchaseId,
                                 int carNumber,
-                                int leasingAgreementId,
+                                Integer leasingAgreementId,
                                 BigDecimal price,
                                 double maximumKilometers,
                                 int customerId) {
@@ -33,7 +33,7 @@ public class PrePurchaseAgreement {
         return carNumber;
     }
 
-    public int getLeasingAgreementId() {
+    public Integer getLeasingAgreementId() {
         return leasingAgreementId;
     }
 

@@ -42,7 +42,7 @@ public class PrePurchaseRepository {
     }
 
     public PrePurchaseAgreement getPrePurchaseById(int id) {
-        String sql = "SELECT * FROM PrePurchaseAgreement WHERE prepurchase_id = ?";
+        String sql = "SELECT * FROM PrePurchase WHERE prepurchase_id = ?";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -52,24 +52,20 @@ public class PrePurchaseRepository {
             ResultSet rs = ps.executeQuery();
 
             if(rs.next()) {
-                return mapRow(rs);
+                return new PrePurchaseAgreement(
+                        rs.getInt("prepurchase_id"),
+                        rs.getInt("car_number"),
+                        rs.getInt("leasing_agreement_id"),
+                        rs.getBigDecimal("price"),
+                        rs.getDouble("maximum_kilometers"),
+                        rs.getInt("customer_id")
+                );
             }
+
             } catch (SQLException e) {
             throw new RuntimeException(e);
         }
 
         return null;
-        }
-
-        private PrePurchaseAgreement mapRow(ResultSet rs) throws SQLException {
-
-        return new PrePurchaseAgreement(
-                rs.getInt("prepurchase_id"),
-                rs.getInt("car_number"),
-                rs.getInt("leasing_agreement_id"),
-                rs.getBigDecimal("price"),
-                rs.getDouble("maximum_kilometers"),
-                rs.getInt("customer_id")
-        );
     }
 }
