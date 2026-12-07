@@ -13,11 +13,13 @@ import java.util.List;
 //Mikkel
 
 @Controller
+
 //RequestMapping gør at alle metoder i controlleren vil have "/trim-levels" som base-URL.
 // Dette betyder, at alle endpoints i denne controller vil starte med "/trim-levels".
 // For eksempel, hvis der er en metode med @GetMapping("/create"), vil den fulde URL for denne metode være "/trim-levels/create".
 @RequestMapping("/trim-levels")
 public class TrimLevelController {
+
     private final CarService carService;
     private final TrimLevelService trimLevelService;
 
@@ -25,7 +27,7 @@ public class TrimLevelController {
         this.carService = carService;
         this.trimLevelService = trimLevelService;
     }
-//Laver en formel til at lave trimlevel
+//Laver en formel til at lave trimlevelz
     @GetMapping("/create")
     public String createTrimLevelForm(
             @RequestParam(required = false) Integer brandId,

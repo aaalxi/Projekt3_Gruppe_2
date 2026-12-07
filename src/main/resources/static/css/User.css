@@ -1,0 +1,19 @@
+/* Avatar med brugerens forbogstav */
+.user-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    font-size: 26px;
+    flex-shrink: 0;
+}
