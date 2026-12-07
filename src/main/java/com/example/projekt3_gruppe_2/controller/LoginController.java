@@ -1,7 +1,7 @@
 package com.example.projekt3_gruppe_2.controller;
 
 import com.example.projekt3_gruppe_2.model.User;
-import com.example.projekt3_gruppe_2.service.LoginService;
+import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,11 +11,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class LoginController {
+    private final AuthenticationService service;
 
-    private final LoginService service;
 
-
-    public LoginController(LoginService service) {
+    public LoginController(AuthenticationService service) {
         this.service = service;
     }
 

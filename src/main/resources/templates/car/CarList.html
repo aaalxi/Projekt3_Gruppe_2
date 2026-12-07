@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <title>Cars</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Cars</h1>
+    <p class="subtitle">See the current car stock and change a car's status</p>
+
+    <div class="card" th:if="${canEdit}">
+        <h2>Create car</h2>
+        <a class="btn" th:href="@{/cars/create}">Create New Car</a>
+    </div>
+
+    <div class="card">
+        <h2>Car overview</h2>
+
+        <p class="empty" th:if="${#lists.isEmpty(cars)}">No cars</p>
+
+        <table th:unless="${#lists.isEmpty(cars)}">
+            <thead>
+            <tr>
+                <th>Car number</th>
+                <th>Frame number</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Trim level</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="car : ${cars}">
+                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.carNumber}"></a></td>
+                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.frameNumber}"></a></td>
+                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.brand}"></a></td>
+                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.model}"></a></td>
+                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.trimLevel}"></a></td>
+                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.status}"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

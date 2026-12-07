@@ -6,13 +6,14 @@
 
 <nav th:fragment="navbar" class="navbar">
     <div class="navbar-inner">
-        <a class="navbar-brand" th:href="@{/}">BILABONNEMENT</a>
+        <a class="navbar-brand" th:href="@{/a}">BILABONNEMENT</a>
         <div class="navbar-links">
-            <a th:href="@{/cars/create}">Biler</a>
+            <a th:href="@{/cars}">Biler</a>
             <a th:href="@{/leasing}">Aftaler</a>
             <a th:href="@{/customers}">Kunder</a>
             <a th:href="@{/conditions}">Tilstand</a>
             <a th:href="@{/users}">Users</a>    <!-- AVA: NEEDS TO BE HIDDEN FOR OTHER THAN ADMIN + USERCONTROLLER CONTROL-->
+            <a th:href="@{/trim-levels/create}">TrimLevel</a>
             <li><form th:action="@{/logout}" method="post">
                 <button type="submit" class="navbar-links">Logout</button>
             </form></li>
