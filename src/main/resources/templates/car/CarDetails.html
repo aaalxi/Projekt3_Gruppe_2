@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/Details.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <title>Car Details</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Car Details</h1>
+    <p class="subtitle">All information about the selected car</p>
+
+    <div class="card">
+        <!-- Header: name, trim level and status badge -->
+        <div class="car-header">
+            <div>
+                <h2 class="car-title" th:text="${car.brand + ' ' + car.model}">Brand Model</h2>
+                <p class="car-trim" th:text="${car.trimLevel}">Trim level</p>
+            </div>
+            <span class="badge"
+                  th:classappend="'badge-' + ${car.status}"
+                  th:text="${car.status}">STATUS</span>
+        </div>
+
+        <!-- Stat tiles: the numbers -->
+        <div class="stat-grid">
+            <div class="stat-tile">
+                <span class="stat-label">Steel price</span>
+                <span class="stat-value" th:text="${#numbers.formatDecimal(car.steelPrice, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">Registration fee</span>
+                <span class="stat-value" th:text="${#numbers.formatDecimal(car.registrationFee, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">CO2 emission</span>
+                <span class="stat-value" th:text="${car.co2Emission}">0</span>
+                <span class="stat-unit">g/km</span>
+            </div>
+        </div>
+
+        <!-- Identity: compact two-column list -->
+        <h3 class="section-title">Identification</h3>
+        <dl class="info-grid">
+            <div class="info-item">
+                <dt>Car number</dt>
+                <dd th:text="${car.carNumber}"></dd>
+            </div>
+            <div class="info-item">
+                <dt>Frame number</dt>
+                <dd th:text="${car.frameNumber}"></dd>
+            </div>
+            <div class="info-item">
+                <dt>Brand</dt>
+                <dd th:text="${car.brand}"></dd>
+            </div>
+            <div class="info-item">
+                <dt>Model</dt>
+                <dd th:text="${car.model}"></dd>
+            </div>
+            <div class="info-item">
+                <dt>Trim level</dt>
+                <dd th:text="${car.trimLevel}"></dd>
+            </div>
+            <div class="info-item">
+                <dt>Status</dt>
+                <dd th:text="${car.status}"></dd>
+            </div>
+        </dl>
+
+
+        <div class="form-actions">
+            <a class="btn" th:href="@{/cars}">Back to list</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
