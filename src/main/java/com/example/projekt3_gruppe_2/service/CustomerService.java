@@ -5,6 +5,7 @@ import com.example.projekt3_gruppe_2.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 // Jesper - Indeholder forretningslogikken for kundehåndtering.
 @Service
@@ -35,6 +36,10 @@ public class CustomerService {
                 || c.getPhoneNumber() == null || c.getPhoneNumber().isBlank()) {
             throw new IllegalArgumentException("Name, e-mail, and phone number are required.");
         }
+
+        String name = c.getName();
+        c.setName(name.substring(0, 1).toUpperCase(Locale.ROOT)
+                + name.substring(1).toLowerCase(Locale.ROOT));
 
         // Jesper - Sender den validerede kunde videre til repositoryet.
         customerRepository.createCustomer(c);
