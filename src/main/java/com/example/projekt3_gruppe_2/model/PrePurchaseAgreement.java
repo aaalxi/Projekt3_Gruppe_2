@@ -6,17 +6,20 @@ import java.math.BigDecimal;
 
 public class PrePurchaseAgreement {
     private int prePurchaseId;
+    private int carNumber;
     private int leasingAgreementId;
     private BigDecimal price;
     private double maximumKilometers;
     private int customerId;
 
     public PrePurchaseAgreement(int prePurchaseId,
+                                int carNumber,
                                 int leasingAgreementId,
                                 BigDecimal price,
                                 double maximumKilometers,
                                 int customerId) {
         this.prePurchaseId = prePurchaseId;
+        this.carNumber = carNumber;
         this.leasingAgreementId = leasingAgreementId;
         this.price = price;
         this.maximumKilometers = maximumKilometers;
@@ -24,6 +27,10 @@ public class PrePurchaseAgreement {
     }
     public int getPrePurchaseId() {
         return prePurchaseId;
+    }
+
+    public int getCarNumber() {
+        return carNumber;
     }
 
     public int getLeasingAgreementId() {
