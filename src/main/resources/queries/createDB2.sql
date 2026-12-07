@@ -146,9 +146,10 @@ CREATE TABLE Prepurchase
 -- CHILD TABLE --
 CREATE TABLE LeasingAgreement
 (
-    leasing_id          INT PRIMARY KEY,
+    agreement_id          INT PRIMARY KEY,
+    frame_number        VARCHAR(50) UNIQUE NOT NULL,               --  --
     customer_id         INT NOT NULL,                              -- FK --
-    isLimited           BOOLEAN NOT NULL,
+    is_limited           BOOLEAN NOT NULL,
     price               DECIMAL(7,2) NOT NULL,
     maximum_kilometers  DECIMAL(9,2) NOT NULL,                     -- I AM NOT SURE ABOUT DECIMAL HERE--
     start_date          DATE NOT NULL,
@@ -160,6 +161,7 @@ CREATE TABLE LeasingAgreement
     CONSTRAINT fk_leasing_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_leasing_prepurchase FOREIGN KEY (prepurchase_id) REFERENCES Prepurchase (prepurchase_id),
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
-    CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id)
+    CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id),
+    CONSTRAINT fk_leasing_car FOREIGN KEY (frame_number) REFERENCES Car (frame_number)
 )
 
