@@ -18,6 +18,9 @@ public class CarService {
 
     // Jesper - Gemmer en bil via repositoryet.
     public void createCar(Car car) {
+        if (car.getTrimLevelId() == null) {
+            throw new IllegalArgumentException("Char should have a trim level");
+        }
         carRepository.createCar(car);
     }
 
