@@ -29,7 +29,7 @@ public class CustomerRepository {
     public List<Customer> getAllCustomers() {
         // Jesper - Vælger kundens id og kontaktoplysninger fra kundetabellen.
         String sql = """
-                SELECT customer_id, name, email, phoneNumber
+                SELECT customer_id, name, email, phone_number
                 FROM Customer
                 ORDER BY customer_id
                 """;
@@ -46,7 +46,7 @@ public class CustomerRepository {
                         resultSet.getInt("customer_id"),
                         resultSet.getString("name"),
                         resultSet.getString("email"),
-                        resultSet.getString("phoneNumber")
+                        resultSet.getString("phone_number")
                 ));
             }
             return customers;
@@ -60,7 +60,7 @@ public class CustomerRepository {
     public Customer getCustomerById(int id) {
         // Jesper - Forespørgsel til at hente én kunde efter id.
         String sql = """
-                SELECT customer_id, name, email, phoneNumber
+                SELECT customer_id, name, email, phone_number
                 FROM Customer
                 WHERE customer_id = ?
                 """;
@@ -80,7 +80,7 @@ public class CustomerRepository {
                         resultSet.getInt("customer_id"),
                         resultSet.getString("name"),
                         resultSet.getString("email"),
-                        resultSet.getString("phoneNumber")
+                        resultSet.getString("phone_number")
                 );
             }
         } catch (SQLException exception) {
@@ -95,7 +95,7 @@ public class CustomerRepository {
         String nextIdSql = "SELECT COALESCE(MAX(customer_id), 0) + 1 FROM Customer";
         // Jesper - Indsætter id, navn, e-mail og telefonnummer som parametre.
         String insertSql = """
-                INSERT INTO Customer (customer_id, name, email, phoneNumber)
+                INSERT INTO Customer (customer_id, name, email, phone_number)
                 VALUES (?, ?, ?, ?)
                 """;
 
