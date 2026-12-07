@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <title>Customer List</title>
+</head>
+<body>
+<header>
+    <!-- Jesper - Genbruger navigationen fra fælles fragments folder. -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+<main class="container">
+    <h1>Customer List</h1>
+
+    <!-- Jesper - Åbner formularen til oprettelse af en ny kunde. -->
+    <a class="btn" th:href="@{/customers/create}">Create Customer</a>
+
+    <div class="card">
+        <!-- Jesper - Viser en besked, hvis kundelisten er tom. -->
+        <p class="empty" th:if="${#lists.isEmpty(customers)}">No customers yet</p>
+
+        <!-- Jesper - Viser tabellen kun, når der findes kunder. -->
+        <table th:unless="${#lists.isEmpty(customers)}">
+            <thead>
+            <tr>
+                <!-- Jesper - Viser kolonneoverskrifterne for kundens kontaktoplysninger. -->
+                <th>Name</th>
+                <th>E-mail</th>
+                <th>Phone number</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Jesper - Opretter en tabelrække for hver kunde i modellen. -->
+            <tr th:each="customer : ${customers}">
+                <!-- Jesper - Viser kundens navn, e-mailadresse og telefonnummer. -->
+                <td th:text="${customer.name}"></td>
+                <td th:text="${customer.email}"></td>
+                <td th:text="${customer.phoneNumber}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
