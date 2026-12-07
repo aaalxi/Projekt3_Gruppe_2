@@ -6,7 +6,6 @@ import com.example.projekt3_gruppe_2.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -19,7 +18,7 @@ public class UserService {
         this.encoder=encoder;
     }
 
-    public ArrayList<User> getAllUsers() {
+    public List<User> getAllUsers() {
         return repository.getAllUsers();
     }
 
@@ -30,8 +29,6 @@ public class UserService {
     public User findByUsername(String username){
         return repository.findByUsername(username);
     }
-
-    //Ava: THIS METHOD ENCODES THE PASSWORD BEFORE SENDING TO REPO AND SAVING IN DB.
     public void createUser(User user){
         String hashedPassword = encoder.encode(user.getPassword());
         user.setPassword(hashedPassword);

@@ -13,10 +13,5 @@ public class PasswordConfig {
         return new BCryptPasswordEncoder();
     }
 
-    //AVA: PRINTING IN CONSOLE THE HASH VALUE FOR RAW VALUE '1234'
-    public static void main(String []args){
-        PasswordEncoder encoder = new BCryptPasswordEncoder();
-        System.out.println(encoder.encode("1234"));
-    }
 
 }

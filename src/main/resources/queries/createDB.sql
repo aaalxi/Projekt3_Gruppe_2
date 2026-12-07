@@ -25,23 +25,23 @@ CREATE TABLE Brand (
 );
 
 CREATE TABLE CarModel (
-                          model_id INT AUTO_INCREMENT,
-                          brand_id INT NOT NULL,
+                          model_id INT AUTO_INCREMENT,          -- PK --
+                          brand_id INT NOT NULL,                -- FK --
                           model_name VARCHAR(60) NOT NULL,
                           PRIMARY KEY (model_id),
                           FOREIGN KEY (brand_id) REFERENCES Brand (brand_id)
 );
 
 CREATE TABLE TrimLevel (
-                           trim_level_id INT AUTO_INCREMENT,
-                           model_id INT NOT NULL,
+                           trim_level_id INT AUTO_INCREMENT,     -- PK --
+                           model_id INT NOT NULL,                -- FK --
                            trim_level_name VARCHAR(45) NOT NULL,
                            PRIMARY KEY (trim_level_id),
                            FOREIGN KEY (model_id) REFERENCES CarModel (model_id)
 );
 
 CREATE TABLE Equipment (
-                           equipment_id INT AUTO_INCREMENT,
+                           equipment_id INT AUTO_INCREMENT,     -- PK --
                            equipment_name VARCHAR(45) NOT NULL,
                            PRIMARY KEY (equipment_id)
 );
@@ -55,8 +55,8 @@ CREATE TABLE TrimLevelEquipment (
 );
 
 CREATE TABLE Car (
-                     car_number INT,                             -- NOTICE: THIS PK IS NOT AUTO INCREMENTED --
-                     trim_level_id INT NOT NULL,
+                     car_number INT,                             -- PK: NOTICE: NOT AUTO INCREMENTED --
+                     trim_level_id INT NOT NULL,                 -- FK --
                      frame_number VARCHAR (45) UNIQUE NOT NULL,
                      steel_price DECIMAL (7,2) NOT NULL,
                      registration_fee DECIMAL (7,2) NOT NULL,
