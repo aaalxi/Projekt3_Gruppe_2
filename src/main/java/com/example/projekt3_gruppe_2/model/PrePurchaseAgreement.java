@@ -11,7 +11,7 @@ public class PrePurchaseAgreement {
     private BigDecimal price;
     private int maximumKilometers;
     private int customerId;
-
+    //vil råde til at sætte det op i rækkefølgen som står i DB
     public PrePurchaseAgreement(int prePurchaseId,
                                 int carNumber,
                                 Integer leasingAgreementId,
