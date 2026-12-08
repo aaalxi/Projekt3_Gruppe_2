@@ -2,7 +2,7 @@ package com.example.projekt3_gruppe_2.model;
 import java.math.BigDecimal;
 //Mikkel
 public class Car {
-    private int carNumber;
+    private Integer carNumber;
     private String frameNumber;
     private String brand;
     private String model;
@@ -10,13 +10,13 @@ public class Car {
     private Integer trimLevelId;
     private BigDecimal steelPrice;
     private BigDecimal registrationFee;
-    private double co2Emission;
+    private Double co2Emission;
     private CarStatus status;
 
     public Car() {
     }
 
-    public Car(int carNumber,
+    public Car(Integer carNumber,
                String frameNumber,
                String brand,
                String model,
@@ -24,7 +24,7 @@ public class Car {
                Integer trimLevelId,
                BigDecimal steelPrice,
                BigDecimal registrationFee,
-               double co2Emission,
+               Double co2Emission,
                CarStatus status) {
         this.carNumber = carNumber;
         this.frameNumber = frameNumber;
@@ -38,11 +38,11 @@ public class Car {
         this.status = status;
     }
 
-    public int getCarNumber() {
+    public Integer getCarNumber() {
         return carNumber;
     }
 
-    public void setCarNumber(int carNumber) {
+    public void setCarNumber(Integer carNumber) {
         this.carNumber = carNumber;
     }
 
@@ -102,11 +102,11 @@ public class Car {
         this.registrationFee = registrationFee;
     }
 
-    public double getCo2Emission() {
+    public Double getCo2Emission() {
         return co2Emission;
     }
 
-    public void setCo2Emission(double co2Emission) {
+    public void setCo2Emission(Double co2Emission) {
         this.co2Emission = co2Emission;
     }
 
