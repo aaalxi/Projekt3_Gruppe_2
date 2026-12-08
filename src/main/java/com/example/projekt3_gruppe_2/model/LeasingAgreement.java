@@ -1,5 +1,7 @@
 package com.example.projekt3_gruppe_2.model;
 
+import com.example.projekt3_gruppe_2.repository.EquipmentRepository;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -13,34 +15,36 @@ public class LeasingAgreement {
     private int maximumKilometers;
     private LocalDate startDate;
     private LocalDate endDate;
+    private int prepurchase_id;
     private int pickupLocationId;
     private int dropoffLocationId;
 
 
 
-
-
-    public LeasingAgreement(int agreementId,
-                            String frameNumber,
-                            int customerId,
-                            boolean isLimited,
-                            int pickupLocationId,
-                            int dropoffLocationId,
-                            BigDecimal price,
-                            int maximumKilometers,
-                            LocalDate startDate,
-                            LocalDate endDate) {
+    public LeasingAgreement(       int agreementId,
+                                   String frameNumber,
+                                   int customerId,
+                                   boolean isLimited,
+                                   BigDecimal price,
+                                   int maximumKilometers,
+                                   LocalDate startDate,
+                                   LocalDate endDate,
+                                   int prepurchase_id,
+                                   int pickupLocationId,
+                                   int dropoffLocationId) {
         this.agreementId = agreementId;
         this.frameNumber = frameNumber;
         this.customerId = customerId;
         this.isLimited = isLimited;
-        this.pickupLocationId = pickupLocationId;
-        this.dropoffLocationId = dropoffLocationId;
         this.price = price;
         this.maximumKilometers = maximumKilometers;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.prepurchase_id = prepurchase_id;
+        this.pickupLocationId = pickupLocationId;
+        this.dropoffLocationId = dropoffLocationId;
     }
+
 
     public int getAgreementId() {
         return agreementId;
@@ -72,22 +76,6 @@ public class LeasingAgreement {
 
     public void setLimited(boolean limited) {
         isLimited = limited;
-    }
-
-    public int getPickupLocationId() {
-        return pickupLocationId;
-    }
-
-    public void setPickupLocationId(int pickupLocationId) {
-        this.pickupLocationId = pickupLocationId;
-    }
-
-    public int getDropoffLocationId() {
-        return dropoffLocationId;
-    }
-
-    public void setDropoffLocationId(int dropoffLocationId) {
-        this.dropoffLocationId = dropoffLocationId;
     }
 
     public BigDecimal getPrice() {
@@ -122,8 +110,28 @@ public class LeasingAgreement {
         this.endDate = endDate;
     }
 
+    public int getPrepurchase_id() {
+        return prepurchase_id;
+    }
 
+    public void setPrepurchase_id(int prepurchase_id) {
+        this.prepurchase_id = prepurchase_id;
+    }
 
+    public int getPickupLocationId() {
+        return pickupLocationId;
+    }
 
+    public void setPickupLocationId(int pickupLocationId) {
+        this.pickupLocationId = pickupLocationId;
+    }
+
+    public int getDropoffLocationId() {
+        return dropoffLocationId;
+    }
+
+    public void setDropoffLocationId(int dropoffLocationId) {
+        this.dropoffLocationId = dropoffLocationId;
+    }
 }
 
