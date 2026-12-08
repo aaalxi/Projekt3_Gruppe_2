@@ -19,4 +19,24 @@ public class Location {
         this.streetName = streetName;
         this.streetNumber = streetNumber;
     }
+
+    public int getLocationId() {
+        return locationId;
+    }
+
+    public boolean isDS() {
+        return isDS;
+    }
+
+    public int getPostalCode() {
+        return postalCode;
+    }
+
+    public String getStreetName() {
+        return streetName;
+    }
+
+    public String getStreetNumber() {
+        return streetNumber;
+    }
 }
