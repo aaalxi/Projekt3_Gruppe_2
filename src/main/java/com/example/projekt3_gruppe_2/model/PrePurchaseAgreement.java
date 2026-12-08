@@ -9,14 +9,14 @@ public class PrePurchaseAgreement {
     private int carNumber;
     private Integer leasingAgreementId;
     private BigDecimal price;
-    private double maximumKilometers;
+    private int maximumKilometers;
     private int customerId;
 
     public PrePurchaseAgreement(int prePurchaseId,
                                 int carNumber,
                                 Integer leasingAgreementId,
                                 BigDecimal price,
-                                double maximumKilometers,
+                                int maximumKilometers,
                                 int customerId) {
         this.prePurchaseId = prePurchaseId;
         this.carNumber = carNumber;
@@ -41,7 +41,7 @@ public class PrePurchaseAgreement {
         return price;
     }
 
-    public double getMaximumKilometers() {
+    public int getMaximumKilometers() {
         return maximumKilometers;
     }
 

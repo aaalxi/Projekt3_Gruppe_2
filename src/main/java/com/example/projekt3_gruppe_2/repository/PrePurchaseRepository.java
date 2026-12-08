@@ -31,7 +31,7 @@ public class PrePurchaseRepository {
             ps.setInt(2, p.getCarNumber());
             ps.setInt(3, p.getLeasingAgreementId());
             ps.setBigDecimal(4, p.getPrice());
-            ps.setDouble(5, p.getMaximumKilometers());
+            ps.setInt(5, p.getMaximumKilometers());
             ps.setInt(6, p.getCustomerId());
 
             ps.executeUpdate();
@@ -57,7 +57,7 @@ public class PrePurchaseRepository {
                         rs.getInt("car_number"),
                         rs.getInt("leasing_agreement_id"),
                         rs.getBigDecimal("price"),
-                        rs.getDouble("maximum_kilometers"),
+                        rs.getInt("maximum_kilometers"),
                         rs.getInt("customer_id")
                 );
             }
