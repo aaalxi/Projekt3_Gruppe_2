@@ -65,8 +65,8 @@ public class CarService {
     }
 
     //WILLIAM - Henter alle biler
-    public List<Car> getAllCars() {
-        return carRepository.getAllCars();
+    public List<Car> getAllCars(String brand, String model, CarStatus status) {
+        return carRepository.getAllCars(brand, model, status);
     }
 
     // Jesper - Henter alle bilmærker til formularen.
