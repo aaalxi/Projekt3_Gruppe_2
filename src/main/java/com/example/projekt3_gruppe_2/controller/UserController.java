@@ -49,13 +49,11 @@ public class UserController {
                             Model model){
         if(!authenticationService.isLoggedIn(session)) {
             return "redirect:/";
-        }                                   //AVA: SENDING USER IN MODEL TO THYMELEAF TO PAGE
-
+        }//AVA: SENDING USER IN MODEL TO THYMELEAF TO PAGE
         Integer userId = (Integer) session.getAttribute("userId");
-
         User user = service.findByUserId(userId);
         model.addAttribute("user", user);
-        return "/a";
+        return "a";
     }
 
    //NICKLAS
