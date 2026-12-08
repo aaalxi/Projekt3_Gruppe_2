@@ -21,11 +21,11 @@ DROP TABLE IF EXISTS Brand;
 DROP TABLE IF EXISTS User;
 
 
--- AVA: STANDALONE TABLE --
+-- STANDALONE TABLE --
 CREATE TABLE User
 (
     user_id              INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
-    username             VARCHAR(50)  UNIQUE,
+    username             VARCHAR(50)  UNIQUE NOT NULL,
     password_hashed      VARCHAR(255) NOT NULL,
     role                 ENUM ('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
 );
@@ -39,7 +39,7 @@ CREATE TABLE Brand
 CREATE TABLE CarModel
 (
     model_id             INT AUTO_INCREMENT PRIMARY KEY,              -- PK --
-    brand_id             INT         NOT NULL,                        -- FK --
+    brand_id             INT          NOT NULL,                        -- FK --
     model_name           VARCHAR(255) NOT NULL,
 
     -- REFERENTIAL INTEGRITY: --
@@ -49,7 +49,7 @@ CREATE TABLE CarModel
 CREATE TABLE TrimLevel
 (
     trim_level_id        INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
-    model_id             INT         NOT NULL,                       -- FK --
+    model_id             INT          NOT NULL,                       -- FK --
     trim_level_name      VARCHAR(255) NOT NULL,
 
     -- FOREIGN KEY CONSTRAINTS:  --
@@ -62,7 +62,7 @@ CREATE TABLE Equipment
     equipment_name      VARCHAR(255)  NOT NULL
 );
 
--- COMBINATION TABLE/ HAS A: --
+-- COMBINATION TABLE/ HAS A. MAYBE THERE SHOULD BE ON DELETE CASCADE HERE --
 CREATE TABLE TrimLevelEquipment
 (
     trim_level_id       INT          NOT NULL,                       -- FK --
@@ -77,7 +77,7 @@ CREATE TABLE Car
 (
     car_number          INT PRIMARY KEY,                     -- PK NOT AUTO INCREMENTED --
     trim_level_id       INT            NOT NULL,                     -- FK --
-    frame_number        VARCHAR(255)   UNIQUE NOT NULL,              -- SK --
+    frame_number        VARCHAR(255)   NOT NULL UNIQUE,              -- SK, REMOVED UNIQUE FROM HERE --
     steel_price         DECIMAL(7, 2)  NOT NULL,
     registration_fee    DECIMAL(7, 2)  NOT NULL,
     co2_emission        DECIMAL(5, 2)  NOT NULL,
@@ -85,6 +85,7 @@ CREATE TABLE Car
 
     -- CONSTRAINTS: --
     CONSTRAINT fk_car_trimlevel FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id),
+    INDEX index_framenumber (frame_number)
 );
 
 
@@ -92,7 +93,7 @@ CREATE TABLE Car
 CREATE TABLE Town
 (
     town_id             INT AUTO_INCREMENT PRIMARY KEY,    -- PK --
-    town_name           VARCHAR(255) NOT NULL,
+    town_name           VARCHAR(255)   NOT NULL,
     postal_code         VARCHAR(255)
 );
 
@@ -100,8 +101,8 @@ CREATE TABLE Town
 CREATE TABLE StreetName
 (
     street_id           INT AUTO_INCREMENT PRIMARY KEY,    -- PK --
-    town_id             INT NOT NULL,       -- FK --
-    street_name         VARCHAR(255) NOT NULL,
+    town_id             INT             NOT NULL,          -- FK --
+    street_name         VARCHAR(255)    NOT NULL,
 
     CONSTRAINT fk_streetname_town FOREIGN KEY (town_id) REFERENCES Town (town_id)
 );
@@ -143,8 +144,8 @@ CREATE TABLE Prepurchase
 -- CHILD TABLE --
 CREATE TABLE LeasingAgreement
 (
-    agreement_id        INT AUTO_INCREMENT PRIMARY KEY,                           -- PK --
-    frame_number        VARCHAR(20) UNIQUE NOT NULL,               -- FK --
+    agreement_id        INT AUTO_INCREMENT PRIMARY KEY,            -- PK --
+    frame_number        VARCHAR(255) NOT NULL,                      -- FK: NOT UNIQUE: SAME CAR CAN BE RENTED MORE THAN ONCE --
     customer_id         INT NOT NULL,                              -- FK --
     is_limited          BOOLEAN NOT NULL,
     price               DECIMAL(7,2) NOT NULL,
@@ -153,7 +154,7 @@ CREATE TABLE LeasingAgreement
     end_date            DATE NOT NULL,
     prepurchase_id      INT NULL,                                  -- FK --
     pickup_location_id  INT NOT NULL,                              -- FK --
-    dropoff_location_id INT NOT NULL,   -- FK, STARTS NULL, NULLABLE --
+    dropoff_location_id INT NULL,                              -- FK, CONSIDER HAVE THIS NULL --
 
     CONSTRAINT fk_leasing_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_leasing_prepurchase FOREIGN KEY (prepurchase_id) REFERENCES Prepurchase (prepurchase_id),
@@ -162,15 +163,24 @@ CREATE TABLE LeasingAgreement
     CONSTRAINT fk_leasing_car FOREIGN KEY (frame_number) REFERENCES Car (frame_number)
 );
 
-CREATE TABLE DamageReport
-( damage_report_id     INT AUTO_INCREMENT,
-  car_number           INT NOT NULL,
-  leasing_id           INT NOT NULL,
-  user_id              INT NOT NULL,
-  description          VARCHAR(255) NOT NULL,
-  damage_date          DATE NOT NULL,
-  status               varchar(255)
+CREATE TABLE ConditionReport
+(
+    report_id           INT PRIMARY KEY,
+    kilometers_driven   INT NOT NULL,
+    excess_kilometers   INT NOT NULL,
+    car_number          INT NOT NULL,       -- FK --
+    user_id             INT NOT NULL,       -- FK --
 
--- STILL WORKING HERE --
+    CONSTRAINT fk_conditionreport_car FOREIGN KEY (car_number) REFERENCES Car(car_number),
+    CONSTRAINT fk_conditionreport_user FOREIGN KEY (user_id) REFERENCES User (user_id)
 );
 
+CREATE TABLE Damage
+(
+    damage_id           INT PRIMARY KEY,
+    description         VARCHAR(255) NOT NULL,
+    price               DECIMAL(8,2) NOT NULL,
+    report_id           INT NOT NULL,         -- FK --
+
+    CONSTRAINT fk_damage_conditionreport FOREIGN KEY (report_id) REFERENCES ConditionReport (report_id)
+)
