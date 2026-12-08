@@ -12,7 +12,7 @@ public class LeasingAgreement {
     private Location pickupLocation;
     private Location dropoffLocation;
     private BigDecimal price;
-    private double maximumKilometers;
+    private int maximumKilometers;
     private LocalDate startDate;
     private LocalDate endDate;
 
@@ -23,7 +23,7 @@ public class LeasingAgreement {
                             Location pickupLocation,
                             Location dropoffLocation,
                             BigDecimal price,
-                            double maximumKilometers,
+                            int maximumKilometers,
                             LocalDate startDate,
                             LocalDate endDate) {
         this.agreementId = agreementId;
