@@ -2,7 +2,7 @@
 
 USE projekt3_gruppe_2_db;
 
-INSERT INTO User(user_name, password_hashed, role)
+INSERT INTO User(username, password_hashed, role)
 VALUES
     ( 'F26A', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
     ( 'Benjamin', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
@@ -149,3 +149,18 @@ VALUES
 (1010, 3, 'WVWZZZ1KZ6W100010', 25000.00, 32000.00, 0.00, 'LEASEABLE'),
 (1011, 4, 'WBA8E91010K100011', 35000.00, 35000.00, 145.00, 'MAINTENANCE'),
 (1012, 6, '5YJ3E1EA7KF100012', 35000.00, 0.00, 0.00, 'SELLABLE');
+
+-- TOWNS
+INSERT INTO Town (town_id, town_name, postal_code)
+VALUES (1, 'Copenhagen', '1050'),
+       (2, 'Aarhus', '8000');
+
+-- STREET NAMES
+INSERT INTO StreetName (street_id, town_id, street_name)
+VALUES (1, 1, 'Test Street'),
+       (2, 2, 'Sample Road');
+
+-- LOCATIONS: DS has isDS = true; FDM has isDS = false
+INSERT INTO Location (location_id, street_number, isDS, street_id)
+VALUES (1, '1', true, 1),
+       (2, '2', false, 2);
