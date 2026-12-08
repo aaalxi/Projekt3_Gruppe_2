@@ -165,8 +165,8 @@ public class CarRepository {
         }
     }
 
-    // William - Henter biler med trim, model og brand og sorterer listen efter car_number
-    public List<Car> getAllCars() {
+    // William - Henter biler, hvor du kan filtrere efter brand, model og status
+    public List<Car> getAllCars(String brand, String model, CarStatus status) {
         String sql = """
                 SELECT c.car_number, c.frame_number, c.trim_level_id,
                 c.steel_price, c.registration_fee, c.co2_emission,
@@ -175,27 +175,43 @@ public class CarRepository {
                 JOIN TrimLevel tl ON c.trim_level_id = tl.trim_level_id
                 JOIN CarModel cm ON tl.model_id = cm.model_id
                 JOIN Brand b ON cm.brand_id = b.brand_id
+                WHERE (? IS NULL OR b.brand_name = ?)
+                AND (? IS NULL OR cm.model_name = ?)
+                AND (? IS NULL OR c.status = ?)
                 ORDER BY c.car_number
                 """;
+
+        String brandValue = (brand == null || brand.isBlank()) ? null : brand;
+        String modelValue = (model == null || model.isBlank()) ? null : model;
+        String statusValue = (status == null) ? null : status.name();
+
         List<Car> cars = new ArrayList<>();
 
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
-            while(resultSet.next()) {
-                cars.add(new Car(
-                        resultSet.getInt("car_number"),
-                        resultSet.getString("frame_number"),
-                        resultSet.getString("brand_name"),
-                        resultSet.getString("model_name"),
-                        resultSet.getString("trim_level_name"),
-                        resultSet.getInt("trim_level_id"),
-                        resultSet.getBigDecimal("steel_price"),
-                        resultSet.getBigDecimal("registration_fee"),
-                        resultSet.getDouble("co2_emission"),
-                        CarStatus.valueOf(resultSet.getString("status")))
-                        //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
-                );
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, brandValue);
+            statement.setString(2, brandValue);
+            statement.setString(3, modelValue);
+            statement.setString(4, modelValue);
+            statement.setString(5, statusValue);
+            statement.setString(6, statusValue);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    cars.add(new Car(
+                            resultSet.getInt("car_number"),
+                            resultSet.getString("frame_number"),
+                            resultSet.getString("brand_name"),
+                            resultSet.getString("model_name"),
+                            resultSet.getString("trim_level_name"),
+                            resultSet.getInt("trim_level_id"),
+                            resultSet.getBigDecimal("steel_price"),
+                            resultSet.getBigDecimal("registration_fee"),
+                            resultSet.getDouble("co2_emission"),
+                            CarStatus.valueOf(resultSet.getString("status")))
+                            //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
+                    );
+                }
             }
             return cars;
         } catch (SQLException exception) {

@@ -27,11 +27,20 @@ public class CarController {
     }
 
     // Nicklas
+    // WILLIAM - Model er anderledes end brand, da man ellers laver tjek for hvilke models til hvilket brand
     @GetMapping("/cars")
-    public String showCars(HttpSession session, Model model) {
+    public String showCars(@RequestParam(required = false) String brand,
+                           @RequestParam(name = "model", required = false) String carModel,
+                           @RequestParam(required = false) CarStatus status,
+                           HttpSession session, Model model) {
         boolean canEdit = authenticationService.canEditCars(session);
 
-        model.addAttribute("cars", carService.getAllCars());
+        model.addAttribute("cars", carService.getAllCars(brand, carModel, status));
+        model.addAttribute("brands", carService.getAllBrands());
+        model.addAttribute("statuses", CarStatus.values());
+        model.addAttribute("selectedBrand", brand);
+        model.addAttribute("selectedModel", carModel);
+        model.addAttribute("selectedStatus", status);
         model.addAttribute("canEdit", canEdit);
         model.addAttribute("carLinkBase", canEdit ? "/cars/edit" : "/cars/details");
 
