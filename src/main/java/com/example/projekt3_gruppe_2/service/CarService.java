@@ -19,7 +19,7 @@ public class CarService {
     // Jesper - Gemmer en bil via repositoryet.
     public void createCar(Car car) {
         if (car.getTrimLevelId() == null) {
-            throw new IllegalArgumentException("Char should have a trim level");
+            throw new IllegalArgumentException("Car should have a trim level");
         }
         carRepository.createCar(car);
     }
@@ -49,7 +49,7 @@ public class CarService {
     }
 
     public boolean hasValidCarFields(Car car) {
-        if (car.getCarNumber() <= 0) {
+        if (car.getCarNumber() == null || car.getCarNumber() <= 0) {
             return false;
         }
         if (car.getFrameNumber() == null || car.getFrameNumber().isBlank()) {
@@ -61,7 +61,7 @@ public class CarService {
         if (car.getRegistrationFee() == null || car.getRegistrationFee().signum() < 0) {
             return false;
         }
-        return car.getCo2Emission() >= 0;
+        return car.getCo2Emission() != null && car.getCo2Emission() >= 0;
     }
 
     //WILLIAM - Henter alle biler
