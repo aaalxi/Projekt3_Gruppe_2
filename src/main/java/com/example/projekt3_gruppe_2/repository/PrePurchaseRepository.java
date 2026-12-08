@@ -1,6 +1,5 @@
 package com.example.projekt3_gruppe_2.repository;
 
-import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.PrePurchaseAgreement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -49,23 +48,50 @@ public class PrePurchaseRepository {
 
             ps.setInt(1, id);
 
-            ResultSet rs = ps.executeQuery();
-
-            if(rs.next()) {
-                return new PrePurchaseAgreement(
-                        rs.getInt("prepurchase_id"),
-                        rs.getInt("car_number"),
-                        rs.getInt("leasing_agreement_id"),
-                        rs.getBigDecimal("price"),
-                        rs.getInt("maximum_kilometers"),
-                        rs.getInt("customer_id")
-                );
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapPrePurchaseAgreement(rs);
+                }
             }
 
-            } catch (SQLException e) {
-            throw new RuntimeException(e);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not retrieve pre-purchase agreement", e);
         }
 
         return null;
+    }
+
+    // Jesper - Finder bilens PrePurchase-aftale, så service kan kontrollere dubletter.
+    public PrePurchaseAgreement getPrePurchaseByCarNumber(int carNumber) {
+        String sql = "SELECT * FROM PrePurchase WHERE car_number = ?";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, carNumber);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapPrePurchaseAgreement(rs);
+                }
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not retrieve pre-purchase agreement for car", e);
+        }
+
+        return null;
+    }
+
+    // Jesper - Omdanner en database række til en PrePurchase-aftale og bevarer et eventuelt null-aftale-id.
+    private PrePurchaseAgreement mapPrePurchaseAgreement(ResultSet rs) throws SQLException {
+        int leasingAgreementId = rs.getInt("leasing_agreement_id");
+        Integer nullableLeasingAgreementId = rs.wasNull() ? null : leasingAgreementId;
+        return new PrePurchaseAgreement(
+                rs.getInt("prepurchase_id"),
+                rs.getInt("car_number"),
+                nullableLeasingAgreementId,
+                rs.getBigDecimal("price"),
+                rs.getInt("maximum_kilometers"),
+                rs.getInt("customer_id")
+        );
     }
 }
