@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <title>Pre-purchase Agreements</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Pre-purchase Agreements</h1>
+    <p class="subtitle">See the current pre-purchase agreements</p>
+
+    <div class="card">
+        <h2>Create pre-purchase agreement</h2>
+        <a class="btn" th:href="@{/prepurchase/create}">Create New Pre-purchase Agreement</a>
+    </div>
+
+    <div class="card">
+        <h2>Pre-purchase agreement overview</h2>
+        <p class="empty" th:if="${#lists.isEmpty(prePurchases)}">No pre-purchase agreements</p>
+
+        <table th:unless="${#lists.isEmpty(prePurchases)}">
+            <thead>
+            <tr>
+                <th>Agreement ID</th>
+                <th>Car number</th>
+                <th>Customer ID</th>
+                <th>Base purchase price</th>
+                <th>Maximum kilometers</th>
+                <th>Leasing agreement ID</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="agreement : ${prePurchases}">
+                <td><a th:text="${agreement.prePurchaseId}"></a></td>
+                <td><a th:text="${agreement.carNumber}"></a></td>
+                <td><a th:text="${agreement.customerId}"></a></td>
+                <td><a th:text="${agreement.price}"></a></td>
+                <td><a th:text="${agreement.maximumKilometers}"></a></td>
+                <td><a th:text="${agreement.leasingAgreementId}"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
