@@ -27,6 +27,7 @@
 .navbar-links {
     display: flex;
     gap: 32px;
+    align-items: center;
 }
 
 .navbar-links a {
@@ -37,6 +38,27 @@
 
 .navbar-links a:hover {
     text-decoration: underline;
+}
+
+.navbar-logout {
+    margin: 0 0 0 8px; /* extra space between the links and the button */
+}
+
+.navbar-link-button {
+    background: transparent;
+    color: var(--color-text-inverse);
+    border: 1px solid var(--color-text-inverse);
+    padding: 6px 16px;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.navbar-link-button:hover,
+.navbar-link-button:focus-visible {
+    background: var(--color-text-inverse);
+    color: var(--color-primary);
 }
 
 /* Tablet og mindre: luft i siderne */
