@@ -6,6 +6,7 @@ import com.example.projekt3_gruppe_2.repository.UserRepository;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
 
 //Ava
 @Service
@@ -77,6 +78,40 @@ public class AuthenticationService {
 
     public boolean isDamageAndRepair(HttpSession session) {
         return hasAnyRole(session, Role.DAMAGE_AND_REPAIR);
+    }
+
+    public boolean canSeeCars(HttpSession session) {
+        return isLoggedIn(session);   // alle roller må se bilmenuen (liste/detaljer)
+    }
+
+    public boolean canSeeLeasing(HttpSession session) {
+        return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
+    }
+
+    public boolean canSeeCustomers(HttpSession session) {
+        return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
+    }
+
+    public boolean canSeeConditions(HttpSession session) {
+        return hasAnyRole(session, Role.DAMAGE_AND_REPAIR, Role.ADMIN);
+    }
+
+    public boolean canSeeUsers(HttpSession session) {
+        return isAdmin(session);
+    }
+
+    public boolean canSeeTrimLevels(HttpSession session) {
+        return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
+    }
+
+    public void buildNav(HttpSession session, Model model) {
+        model.addAttribute("navLoggedIn", isLoggedIn(session));
+        model.addAttribute("navCars", canSeeCars(session));
+        model.addAttribute("navLeasing", canSeeLeasing(session));
+        model.addAttribute("navCustomers", canSeeCustomers(session));
+        model.addAttribute("navConditions", canSeeConditions(session));
+        model.addAttribute("navUsers", canSeeUsers(session));
+        model.addAttribute("navTrimLevels", canSeeTrimLevels(session));
     }
 
 

@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <body>
-
-<!-- Nicklas - Dette er ikke tæt op done, men kan først komme vider efter login er done -->
-
 <nav th:fragment="navbar" class="navbar">
     <div class="navbar-inner">
         <a class="navbar-brand" th:href="@{/a}">BILABONNEMENT</a>
-        <div class="navbar-links">
-            <a th:href="@{/cars}">Biler</a>
-            <a th:href="@{/leasing}">Aftaler</a>
-            <a th:href="@{/customers}">Kunder</a>
-            <a th:href="@{/conditions}">Tilstand</a>
-            <a th:href="@{/users}">Users</a>    <!-- AVA: NEEDS TO BE HIDDEN FOR OTHER THAN ADMIN + USERCONTROLLER CONTROL-->
-            <a th:href="@{/trim-levels/create}">TrimLevel</a>
-            <li><form th:action="@{/logout}" method="post">
-                <button type="submit" class="navbar-links">Logout</button>
-            </form></li>
+
+        <div class="navbar-links" th:if="${navLoggedIn}">
+            <a th:if="${navCars}"       th:href="@{/cars}">Cars</a>
+            <a th:if="${navLeasing}"    th:href="@{/leasing}">Agreements</a>
+            <a th:if="${navCustomers}"  th:href="@{/customers}">Customers</a>
+            <a th:if="${navConditions}" th:href="@{/conditions}">Condition Reports</a>
+            <a th:if="${navTrimLevels}" th:href="@{/trim-levels/create}">TrimLevel</a>
+            <a th:if="${navUsers}"      th:href="@{/users}">Users</a>
+
+            <form th:action="@{/logout}" method="post" class="navbar-logout">
+                <button type="submit" class="navbar-link-button">Logout</button>
+            </form>
         </div>
     </div>
 </nav>
