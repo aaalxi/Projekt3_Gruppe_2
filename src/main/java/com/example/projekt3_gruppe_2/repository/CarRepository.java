@@ -5,10 +5,12 @@ import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -143,23 +145,7 @@ public class CarRepository {
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, frameNumber);
-            try (ResultSet resultSet = statement.executeQuery()) {
-                if (!resultSet.next()) {
-                    return null;
-                }
-                return new Car(
-                        resultSet.getInt("car_number"),
-                        resultSet.getString("frame_number"),
-                        resultSet.getString("brand_name"),
-                        resultSet.getString("model_name"),
-                        resultSet.getString("trim_level_name"),
-                        resultSet.getInt("trim_level_id"),
-                        resultSet.getBigDecimal("steel_price"),
-                        resultSet.getBigDecimal("registration_fee"),
-                        resultSet.getDouble("co2_emission"),
-                        CarStatus.valueOf(resultSet.getString("status"))
-                );
-            }
+            return getCar(statement);
         } catch (SQLException exception) {
             throw new IllegalStateException("Kunne ikke hente bilen med det angivne stelnummer", exception);
         }
@@ -199,16 +185,16 @@ public class CarRepository {
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
                     cars.add(new Car(
-                            resultSet.getInt("car_number"),
-                            resultSet.getString("frame_number"),
-                            resultSet.getString("brand_name"),
-                            resultSet.getString("model_name"),
-                            resultSet.getString("trim_level_name"),
-                            resultSet.getInt("trim_level_id"),
-                            resultSet.getBigDecimal("steel_price"),
-                            resultSet.getBigDecimal("registration_fee"),
-                            resultSet.getDouble("co2_emission"),
-                            CarStatus.valueOf(resultSet.getString("status")))
+                                    resultSet.getInt("car_number"),
+                                    resultSet.getString("frame_number"),
+                                    resultSet.getString("brand_name"),
+                                    resultSet.getString("model_name"),
+                                    resultSet.getString("trim_level_name"),
+                                    resultSet.getInt("trim_level_id"),
+                                    resultSet.getBigDecimal("steel_price"),
+                                    resultSet.getBigDecimal("registration_fee"),
+                                    resultSet.getDouble("co2_emission"),
+                                    CarStatus.valueOf(resultSet.getString("status")))
                             //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
                     );
                 }
@@ -229,6 +215,50 @@ public class CarRepository {
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Could not update car status", e);
+        }
+    }
+
+    //Ava,
+    public Car getCarByCarNumber(int carNumber) {
+        String sql = """
+                SELECT c.car_number, c.frame_number, c.trim_level_id,
+                       c.steel_price, c.registration_fee, c.co2_emission, c.status,
+                       tl.trim_level_name, cm.model_name, b.brand_name
+                FROM car c
+                JOIN trimlevel tl ON c.trim_level_id = tl.trim_level_id
+                JOIN carmodel cm ON tl.model_id = cm.model_id
+                JOIN brand b ON cm.brand_id = b.brand_id
+                WHERE c.car_number = ?
+                """;
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, carNumber);
+            return getCar(statement);
+        } catch (SQLException exception) {
+            throw new IllegalStateException("No car with this car number", exception);
+        }
+
+    }
+
+    //Ava, extracted method
+    @Nullable
+    private Car getCar(PreparedStatement statement) throws SQLException {
+        try (ResultSet resultSet = statement.executeQuery()) {
+            if (!resultSet.next()) {
+                return null;
+            }
+            return new Car(
+                    resultSet.getInt("car_number"),
+                    resultSet.getString("frame_number"),
+                    resultSet.getString("brand_name"),
+                    resultSet.getString("model_name"),
+                    resultSet.getString("trim_level_name"),
+                    resultSet.getInt("trim_level_id"),
+                    resultSet.getBigDecimal("steel_price"),
+                    resultSet.getBigDecimal("registration_fee"),
+                    resultSet.getDouble("co2_emission"),
+                    CarStatus.valueOf(resultSet.getString("status"))
+            );
         }
     }
 }

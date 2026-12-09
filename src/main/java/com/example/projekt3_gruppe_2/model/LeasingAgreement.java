@@ -7,7 +7,7 @@ import java.time.LocalDate;
 //Mikkel
 public class LeasingAgreement {
     private int agreementId;
-    private String frameNumber;
+    private int carNumber;
     private int customerId;
     private boolean isLimited;
     private boolean isClosed;
@@ -22,7 +22,7 @@ public class LeasingAgreement {
 
 
     public LeasingAgreement(       int agreementId,
-                                   String frameNumber,
+                                   int carNumber,
                                    int customerId,
                                    boolean isLimited,
                                    boolean isClosed,
@@ -34,7 +34,7 @@ public class LeasingAgreement {
                                    int pickupLocationId,
                                    int dropoffLocationId) {
         this.agreementId = agreementId;
-        this.frameNumber = frameNumber;
+        this.carNumber = carNumber;
         this.customerId = customerId;
         this.isLimited = isLimited;
         this.isClosed=isClosed;
@@ -56,12 +56,12 @@ public class LeasingAgreement {
         this.agreementId = agreementId;
     }
 
-    public String getFrameNumber() {
-        return frameNumber;
+    public int getCarNumber() {
+        return carNumber;
     }
 
-    public void setFrameNumber(String frameNumber) {
-        this.frameNumber = frameNumber;
+    public void setCarNumber(int carNumber) {
+        this.carNumber = carNumber;
     }
 
     public int getCustomerId() {

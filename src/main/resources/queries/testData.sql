@@ -5,8 +5,9 @@ USE projekt3_gruppe_2_db;
 INSERT INTO User(username, password_hashed, role)
 VALUES
     ( 'F26A', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
-    ( 'Benjamin', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
-    ( 'Niels', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'BUSINESS_DEVELOPER');
+    ( 'Benjamin', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'DATA_REGISTRATION'),
+    ('Niels','$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'DAMAGE_AND_REPAIR'),
+    ( 'Jannick', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'BUSINESS_DEVELOPER');
 
 
 -- BRANDS
@@ -134,6 +135,7 @@ VALUES
 -- LEASED
 (1004, 4, 'WBA8E91010K100004', 32000.00, 35000.00, 145.00, 'LEASED'),
 (1005, 5, 'JTDBR32E20J100005', 19000.00, 22000.00, 110.00, 'LEASED'),
+(1013, 2, 'WAUAAA8K9DA100004', 22000.00, 12000, 85, 'LEASED'),
 
 -- MAINTENANCE
 (1006, 6, '5YJ3E1EA7KF100006', 34000.00, 0.00, 0.00, 'MAINTENANCE'),
@@ -152,16 +154,51 @@ VALUES
 
 -- TOWNS
 INSERT INTO Town (town_id, town_name, postal_code)
-VALUES (1, 'Copenhagen', '1050'),
-       (2, 'Aarhus', '8000');
+VALUES (1, 'Copenhagen S', '2300'),
+       (2, 'Herlev', '2730'),
+       (3, 'Aarhus', '8000');
 
 -- STREET NAMES
 INSERT INTO StreetName (street_id, town_id, street_name)
-VALUES (1, 1, 'Test Street'),
-       (2, 2, 'Sample Road');
+VALUES (1, 1, 'Amagerbrogade'),
+       (2, 2, 'Herlev Hovedgade'),
+       (3,3, 'Aarhus Hovedgade'),
+       (4, 3, 'Aarhus Bymidte');
 
 -- Locations: DS and FDM have their own flags; regular locations have both flags false.
 INSERT INTO Location (location_id, street_number, isDS, isFDM, street_id)
 VALUES (1, '1', true, false, 1),
        (2, '2', false, true, 2),
-       (3, '3', false, false, 1);
+       (3, '3', false, false, 3),
+       (4, '40', false, false, 4);
+
+INSERT INTO Customer (name, email, phone_number)
+VALUES ('Jarl', 'jarl@stud.ek.dk', '10101010'),
+       ('Mo',' mo@stud.ek.dk', '20202020'),
+       ('Sara','sara@stud.ek.dk', '30303030'),
+       ('Lasse', 'matias@stud.ek.dk', '40404040'),
+       ('Mariam', 'mariam@stud.ek.dk', '50505050');
+
+
+INSERT INTO prepurchase (maximum_kilometers, price, customer_id, car_number)
+VALUES (400000, 130000, 1, 1004),
+       (300000, 400000, 2, 1005);
+
+
+INSERT INTO Leasingagreement (car_number, customer_id, is_limited, is_closed, price,
+                              maximum_kilometers, start_date, end_date, prepurchase_id,
+                              pickup_location_id, dropoff_location_id)
+VALUES (1004, 1, true, false, 8000,
+     120000, '2026-11-01', '2027-04-01', 1, 1, 2),
+
+    (1005, 2, false, false, 5000, 300000, '2026-12-09',
+     '2027-03-09', NULL, 3, 4),
+    -- LEASING AGREEMENT WITH is_closed SAT TO FALSE--
+    (1007, 5, false, true, 6000, 110000, '2025-03-01',
+     '2025-08-01', NULL, 3, 4),
+    -- LEASING AGREEMENT OVERDUE IN END DATE > 5 MONTHS--
+    (1013, 3, true, false, 9000, 130000, '2025-07-09',
+     '2025-12-09', NULL, 3, 4),
+    (1006,4, true, false, 7500, 112000, '2025-03-01',
+     '2025-08-01', NULL, 3, 4);
+

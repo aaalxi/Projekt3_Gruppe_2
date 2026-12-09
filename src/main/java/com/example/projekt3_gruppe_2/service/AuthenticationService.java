@@ -80,6 +80,10 @@ public class AuthenticationService {
         return hasAnyRole(session, Role.DAMAGE_AND_REPAIR);
     }
 
+    public boolean isDataRegistration (HttpSession session){
+        return hasAnyRole(session, Role.DATA_REGISTRATION);
+    }
+
     public boolean canSeeCars(HttpSession session) {
         return isLoggedIn(session);   // alle roller må se bilmenuen (liste/detaljer)
     }

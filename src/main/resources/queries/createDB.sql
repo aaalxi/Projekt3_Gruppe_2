@@ -128,7 +128,7 @@ CREATE TABLE Customer
     phone_number        VARCHAR(255)     NOT NULL                    -- THIS ONE NEEDS TO BE REMOVED FOR WHITESPACE --
 );
 
--- CHILD TABLE --
+-- CHILD TABLE  , REMOVED LEASINGAGREEMENT_ID--
 CREATE TABLE Prepurchase
 (
     prepurchase_id           INT AUTO_INCREMENT PRIMARY KEY,          -- PK --
@@ -136,7 +136,6 @@ CREATE TABLE Prepurchase
     price                    DECIMAL (9,2)   NOT NULL,
     customer_id              INT             NOT NULL,                -- FK --
     car_number               INT             NOT NULL,                -- FK --
-    leasing_agreement_id     INT             NULL,                    -- FK, NULLABLE --
 
     CONSTRAINT fk_prepurchase_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
@@ -146,7 +145,7 @@ CREATE TABLE Prepurchase
 CREATE TABLE LeasingAgreement
 (
     agreement_id            INT AUTO_INCREMENT PRIMARY KEY,            -- PK --
-    frame_number            VARCHAR(255) NOT NULL,                     -- FK: NOT UNIQUE?: SAME CAR CAN BE RENTED MORE THAN ONCE --
+    car_number              INT NOT NULL,                              -- FK --
     customer_id             INT NOT NULL,                              -- FK --
     is_limited              BOOLEAN NOT NULL,
     is_closed               BOOLEAN NOT NULL DEFAULT FALSE,
@@ -162,7 +161,7 @@ CREATE TABLE LeasingAgreement
     CONSTRAINT fk_leasing_prepurchase FOREIGN KEY (prepurchase_id) REFERENCES Prepurchase (prepurchase_id),
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
     CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id),
-    CONSTRAINT fk_leasing_car FOREIGN KEY (frame_number) REFERENCES Car (frame_number)
+    CONSTRAINT fk_leasing_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
 );
 
 CREATE TABLE ConditionReport

@@ -1,10 +1,6 @@
 package com.example.projekt3_gruppe_2.service;
 
-import com.example.projekt3_gruppe_2.model.Car;
-import com.example.projekt3_gruppe_2.model.CarStatus;
-import com.example.projekt3_gruppe_2.model.LeasingAgreement;
-import com.example.projekt3_gruppe_2.model.Location;
-import com.example.projekt3_gruppe_2.repository.CarRepository;
+import com.example.projekt3_gruppe_2.model.*;
 import com.example.projekt3_gruppe_2.repository.LeasingAgreementRepository;
 
 import com.example.projekt3_gruppe_2.repository.LocationRepository;
@@ -12,6 +8,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 //jdbc template throws exceptions, needs to be handled
 @Service
@@ -19,14 +19,17 @@ public class LeasingAgreementService {
     private final LeasingAgreementRepository leasingAgreementRepository;
     private final CarService carService;
     private final LocationRepository locationRepository;
+    private final CustomerService customerService;
 
 
     public LeasingAgreementService(LeasingAgreementRepository leasingAgreementRepository,
                                    CarService carService,
-                                   LocationRepository locationRepository){
+                                   LocationRepository locationRepository,
+                                   CustomerService customerService){
         this.leasingAgreementRepository=leasingAgreementRepository;
         this.carService=carService;
         this.locationRepository=locationRepository;
+        this.customerService=customerService;
     }
 
     //Ava, if
@@ -40,7 +43,8 @@ public class LeasingAgreementService {
             agreement.setEndDate(agreement.getStartDate().plusMonths(3));
         }
         //Ava, check if car is leasable
-        Car car = carService.getCarByFrameNumber(agreement.getFrameNumber());
+
+        Car car = carService.getCarByCarNumber(agreement.getCarNumber());
         if (car.getStatus() != CarStatus.LEASEABLE){
             throw new IllegalArgumentException("Car not leasable!");
         }   //Ava, the exception stops the rest from running
@@ -49,9 +53,7 @@ public class LeasingAgreementService {
         Location pickup = locationRepository.getLocationById(agreement.getPickupLocationId());
 
         if (pickup.isDS()){
-            System.out.println("s");
-            //Pickup = DS Location,
-            //Dropoff = FDM location
+            System.out.println("hej");
         }
         else{
             System.out.println();
@@ -60,7 +62,7 @@ public class LeasingAgreementService {
             //set ID's on agreement
         }
         //Ava, update carStatus and creating leasingAgreement
-        carService.updateStatus(agreement.getFrameNumber(), CarStatus.LEASED);
+        carService.updateStatus(car.getFrameNumber(), CarStatus.LEASED);
         return leasingAgreementRepository.createLeasingAgreement(agreement);
     }
 
@@ -97,9 +99,44 @@ public class LeasingAgreementService {
         if (leasingAgreementRepository.isClosed(agreementId)){
             throw new IllegalArgumentException("Agreement already closed!");
         }
-        String frameNumber = agreement.getFrameNumber();
-        carService.updateStatus(frameNumber, CarStatus.MAINTENANCE);
+        Car car = carService.getCarByCarNumber(agreement.getCarNumber());
+        carService.updateStatus(car.getFrameNumber(), CarStatus.MAINTENANCE);
         leasingAgreementRepository.endAgreement(agreementId); //this one sets isClosed to true
+    }
+    //Ava
+    public List<LeasingAgreement> getActiveAgreements(){
+        List<LeasingAgreement> activeLeasingAgreements = new ArrayList<>();
+        for (LeasingAgreement l : leasingAgreementRepository.getAll()){
+            if (!l.isClosed()){
+                activeLeasingAgreements.add(l);
+            }
+        } return activeLeasingAgreements;
+    }
+    //Ava
+    public Map<Integer, CarStatus> getCarStatusMap (){
+        List<LeasingAgreement> list = leasingAgreementRepository.getAll();
+        Map<Integer, CarStatus> carStatuses = new HashMap<>();
+        for (int i=0; i<list.size(); i++){
+            LeasingAgreement agreement = list.get(i);
+            Car car = carService.getCarByCarNumber(agreement.getCarNumber());
+            carStatuses.put(agreement.getAgreementId(), car.getStatus());
+        }
+        return carStatuses;
+    }
+    //Ava
+    public Map<Integer, String> getCustomerNameMap(){
+        List<LeasingAgreement> agreements = leasingAgreementRepository.getAll();
+        Map<Integer, String> customerNameMap = new HashMap<>();
+        for (LeasingAgreement a : agreements){
+            Customer customer = customerService.getCustomerById(a.getCustomerId());
+            customerNameMap.put(a.getAgreementId(), customer.getName());
+        }
+        return customerNameMap;
+    }
+
+    //Ava
+    public List<LeasingAgreement> getAllLeasingAgreements(){
+        return leasingAgreementRepository.getAll();
     }
 
 

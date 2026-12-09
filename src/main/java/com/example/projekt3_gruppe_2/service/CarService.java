@@ -91,4 +91,10 @@ public class CarService {
     public void updateStatus(String frameNumber, CarStatus carStatus) {
         carRepository.updateCarStatusByFrameNumber(frameNumber, carStatus);
     }
+
+    public Car getCarByCarNumber(int carNumber){
+        return carRepository.getCarByCarNumber(carNumber);
+    }
+
+
 }

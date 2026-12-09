@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Show leasing agreements</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+</head>
+
+
+<body>
+<header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+
+<div class="main">
+
+    <div class="container">
+
+        <div class="card"> <!-- Do we need canEdit check? -->
+            <h3>Create a new Leasing agreement</h3>
+            <a class="btn" th:href="@{/leasing/create}">Create a new leasing-agreement</a>
+        </div>
+
+        <p th:if="${error}" th:text="${error}"></p>
+
+        <div class="card">
+            <h1>Leasing-agreements list</h1>
+            <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
+
+            <table th:unless="${#lists.isEmpty(leasingAgreements)}">
+                <thead>
+                <tr>
+                    <th>Frame number</th>
+                    <th>Customer</th>
+                    <th>Start date</th>
+                    <th>End date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="agreement : ${leasingAgreements}"
+                    th:classappend="${agreement.endDate.isBefore(today)} ? 'overdue' : ''">
+                    <td>
+                        <a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                        th:text="${agreement.carNumber}"></a>
+                    </td>
+
+                    <td>
+                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
+                        th:text="${customerNameMap[agreement.agreementId]}"></a>
+                    </td>
+
+
+                    <td>
+                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
+                           th:text="${agreement.startDate}"></a>
+                    </td>
+
+                    <td>
+                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
+                           th:text="${agreement.endDate}"></a>
+                    </td>
+
+                    <td>
+                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
+                           th:text="${carStatusMap[agreement.agreementId]}"></a>
+                    </td>
+
+                    <td>
+                        <span th:if="${agreement.endDate.isBefore(today)}">OVERDUE</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
