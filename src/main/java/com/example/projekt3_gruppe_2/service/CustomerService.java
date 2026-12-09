@@ -4,6 +4,7 @@ import com.example.projekt3_gruppe_2.model.Customer;
 import com.example.projekt3_gruppe_2.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Locale;
 
@@ -21,12 +22,20 @@ public class CustomerService {
 
     // Jesper - Henter alle kunder gennem repositoryet.
     public List<Customer> getAllCustomers() {
-        return customerRepository.getAllCustomers();
+        try {
+            return customerRepository.getAllCustomers();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not retrieve customers", exception);
+        }
     }
 
     // Jesper - Henter en kunde med det angivne id gennem repositoryet.
     public Customer getCustomerById(int id) {
-        return customerRepository.getCustomerById(id);
+        try {
+            return customerRepository.getCustomerById(id);
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not retrieve customer", exception);
+        }
     }
 
     // Jesper - Kontrollerer at de påkrævede felter er udfyldt, før kunden gemmes.
@@ -42,6 +51,10 @@ public class CustomerService {
                 + name.substring(1).toLowerCase(Locale.ROOT));
 
         // Jesper - Sender den validerede kunde videre til repositoryet.
-        customerRepository.createCustomer(c);
+        try {
+            customerRepository.createCustomer(c);
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not save customer", exception);
+        }
     }
 }
