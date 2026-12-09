@@ -9,6 +9,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public class PrePurchaseRepository {
@@ -19,19 +22,22 @@ public class PrePurchaseRepository {
     public PrePurchaseRepository(DataSource dataSource) {this.dataSource = dataSource;}
 
     public void createPrePurchaseAgreement(PrePurchaseAgreement p) {
-        String sql = "INSERT INTO PrePurchase " +
-                "(prepurchase_id, car_number, leasing_agreement_id, price, maximum_kilometers, customer_id) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Prepurchase " +
+                "(car_number, leasing_agreement_id, price, maximum_kilometers, customer_id) " +
+                "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, p.getPrePurchaseId());
-            ps.setInt(2, p.getCarNumber());
-            ps.setInt(3, p.getLeasingAgreementId());
-            ps.setBigDecimal(4, p.getPrice());
-            ps.setInt(5, p.getMaximumKilometers());
-            ps.setInt(6, p.getCustomerId());
+            ps.setInt(1, p.getCarNumber());
+            if (p.getLeasingAgreementId() == null) {
+                ps.setNull(2, Types.INTEGER);
+            } else {
+                ps.setInt(2, p.getLeasingAgreementId());
+            }
+            ps.setBigDecimal(3, p.getPrice());
+            ps.setInt(4, p.getMaximumKilometers());
+            ps.setInt(5, p.getCustomerId());
 
             ps.executeUpdate();
 
@@ -41,7 +47,7 @@ public class PrePurchaseRepository {
     }
 
     public PrePurchaseAgreement getPrePurchaseById(int id) {
-        String sql = "SELECT * FROM PrePurchase WHERE prepurchase_id = ?";
+        String sql = "SELECT * FROM Prepurchase WHERE prepurchase_id = ?";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -61,9 +67,26 @@ public class PrePurchaseRepository {
         return null;
     }
 
+    public List<PrePurchaseAgreement> getAllPrePurchaseAgreements() {
+        String sql = "SELECT * FROM Prepurchase ORDER BY prepurchase_id";
+        List<PrePurchaseAgreement> agreements = new ArrayList<>();
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                agreements.add(mapPrePurchaseAgreement(rs));
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not retrieve pre-purchase agreements", e);
+        }
+
+        return agreements;
+    }
+
     // Jesper - Finder bilens PrePurchase-aftale, så service kan kontrollere dubletter.
     public PrePurchaseAgreement getPrePurchaseByCarNumber(int carNumber) {
-        String sql = "SELECT * FROM PrePurchase WHERE car_number = ?";
+        String sql = "SELECT * FROM Prepurchase WHERE car_number = ?";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
