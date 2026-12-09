@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class CustomerRepository {
     }
 
     // Jesper - Henter alle kunder sorteret efter deres id.
-    public List<Customer> getAllCustomers() {
+    public List<Customer> getAllCustomers() throws SQLException {
         // Jesper - Vælger kundens id og kontaktoplysninger fra kundetabellen.
         String sql = """
                 SELECT customer_id, name, email, phone_number
@@ -50,14 +51,11 @@ public class CustomerRepository {
                 ));
             }
             return customers;
-        } catch (SQLException exception) {
-            // Jesper - Giver en tydelig fejl videre, hvis kundeoplysningerne ikke kan hentes.
-            throw new IllegalStateException("Could not retrieve customers", exception);
         }
     }
 
     // Jesper - Finder og returnerer kunden med det angivne id eller null, hvis kunden mangler.
-    public Customer getCustomerById(int id) {
+    public Customer getCustomerById(int id) throws SQLException {
         // Jesper - Forespørgsel til at hente én kunde efter id.
         String sql = """
                 SELECT customer_id, name, email, phone_number
@@ -83,45 +81,30 @@ public class CustomerRepository {
                         resultSet.getString("phone_number")
                 );
             }
-        } catch (SQLException exception) {
-            // Jesper - Giver en tydelig fejl videre, hvis kunden ikke kan hentes fra databasen.
-            throw new IllegalStateException("Could not retrieve customer", exception);
         }
     }
 
-    // Jesper - Opretter en kunde i databasen; metoden synkroniseres for at beskytte id-tildelingen.
-     public synchronized void createCustomer(Customer c) {
-        // Jesper - Finder næste id, fordi tabellen ikke er defineret med automatisk id-tælling.
-        String nextIdSql = "SELECT COALESCE(MAX(customer_id), 0) + 1 FROM Customer";
-        // Jesper - Indsætter id, navn, e-mail og telefonnummer som parametre.
+    // Jesper - Opretter en kunde i databasen og bruger tabellens automatisk genererede id.
+    public void createCustomer(Customer c) throws SQLException {
         String insertSql = """
-                INSERT INTO Customer (customer_id, name, email, phone_number)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO Customer (name, email, phone_number)
+                VALUES (?, ?, ?)
                 """;
 
         // Jesper - Åbner en databaseforbindelse, som lukkes automatisk efter brug.
-        try (Connection connection = dataSource.getConnection()) {
-            int customerId;
-            // Jesper - Henter det næste ledige id fra kundetabellen.
-            try (PreparedStatement statement = connection.prepareStatement(nextIdSql);
-                 ResultSet resultSet = statement.executeQuery()) {
-                resultSet.next();
-                customerId = resultSet.getInt(1);
-            }
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+            statement.setString(1, c.getName());
+            statement.setString(2, c.getEmail());
+            statement.setString(3, c.getPhoneNumber());
+            statement.executeUpdate();
 
-            // Jesper - Indsætter kundens oplysninger i databasen.
-            try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
-                statement.setInt(1, customerId);
-                statement.setString(2, c.getName());
-                statement.setString(3, c.getEmail());
-                statement.setString(4, c.getPhoneNumber());
-                statement.executeUpdate();
+            try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
+                if (!generatedKeys.next()) {
+                    throw new SQLException("Creating customer failed; no ID was returned");
+                }
+                c.setCustomerId(generatedKeys.getInt(1));
             }
-            // Jesper - Opdaterer objektet med det id, som blev tildelt i databasen.
-            c.setCustomerId(customerId);
-        } catch (SQLException exception) {
-            // Jesper - Giver en tydelig fejl videre, hvis kunden ikke kan gemmes.
-            throw new IllegalStateException("Could not save customer", exception);
         }
     }
 }

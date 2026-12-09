@@ -8,17 +8,20 @@
     <title>Customer List</title>
 </head>
 <body>
-<header>
-    <!-- Jesper - Genbruger navigationen fra fælles fragments folder. -->
-    <div th:replace="~{fragments/navbar :: navbar}"></div>
-</header>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
 <main class="container">
     <h1>Customer List</h1>
-
-    <!-- Jesper - Åbner formularen til oprettelse af en ny kunde. -->
-    <a class="btn" th:href="@{/customers/create}">Create Customer</a>
+    <p class="subtitle">Create customers and see the current list of customers</p>
 
     <div class="card">
+        <h2>Create customer</h2>
+        <!-- Jesper - Åbner formularen til oprettelse af en ny kunde. -->
+        <a class="btn" th:href="@{/customers/create}">Create New Customer</a>
+    </div>
+
+    <div class="card">
+        <h2>Customer overview</h2>
         <!-- Jesper - Viser en besked, hvis kundelisten er tom. -->
         <p class="empty" th:if="${#lists.isEmpty(customers)}">No customers yet</p>
 
@@ -27,6 +30,7 @@
             <thead>
             <tr>
                 <!-- Jesper - Viser kolonneoverskrifterne for kundens kontaktoplysninger. -->
+                <th>Customer-id</th>
                 <th>Name</th>
                 <th>E-mail</th>
                 <th>Phone number</th>
@@ -36,9 +40,10 @@
             <!-- Jesper - Opretter en tabelrække for hver kunde i modellen. -->
             <tr th:each="customer : ${customers}">
                 <!-- Jesper - Viser kundens navn, e-mailadresse og telefonnummer. -->
-                <td th:text="${customer.name}"></td>
-                <td th:text="${customer.email}"></td>
-                <td th:text="${customer.phoneNumber}"></td>
+                <td><a th:text="${customer.customerId}"></a></td>
+                <td><a th:text="${customer.name}"></a></td>
+                <td><a th:text="${customer.email}"></a></td>
+                <td><a th:text="${customer.phoneNumber}"></a></td>
             </tr>
             </tbody>
         </table>
