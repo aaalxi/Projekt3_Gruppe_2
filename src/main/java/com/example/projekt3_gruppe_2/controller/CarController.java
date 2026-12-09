@@ -18,12 +18,12 @@ import java.util.List;
 public class CarController {
 
     private final CarService carService;
-    private final AuthenticationService authenticationService;
+    private final AuthenticationService auth;
 
     // Jesper - CarService bruges til at hente valgmuligheder og oprette biler.
-    public CarController(CarService carService, AuthenticationService authenticationService) {
+    public CarController(CarService carService, AuthenticationService auth) {
         this.carService = carService;
-        this.authenticationService = authenticationService;
+        this.auth = auth;
     }
 
     // Nicklas
@@ -33,7 +33,7 @@ public class CarController {
                            @RequestParam(name = "model", required = false) String carModel,
                            @RequestParam(required = false) CarStatus status,
                            HttpSession session, Model model) {
-        boolean canEdit = authenticationService.canEditCars(session);
+        boolean canEdit = auth.canEditCars(session);
 
         model.addAttribute("cars", carService.getAllCars(brand, carModel, status));
         model.addAttribute("brands", carService.getAllBrands());
@@ -44,24 +44,27 @@ public class CarController {
         model.addAttribute("canEdit", canEdit);
         model.addAttribute("carLinkBase", canEdit ? "/cars/edit" : "/cars/details");
 
+        auth.buildNav(session, model);
+
         return "car/CarList";
     }
 
     // Nicklas
     @GetMapping("/cars/details")
-    public String carDetails(@RequestParam String frameNumber, Model model) {
+    public String carDetails(@RequestParam String frameNumber, Model model, HttpSession session) {
         Car car = carService.getCarByFrameNumber(frameNumber);
         if (car == null) {
             return "redirect:/cars";
         }
         model.addAttribute("car", car);
+        auth.buildNav(session, model);
         return "car/CarDetails";
     }
 
     // Nicklas
     @GetMapping("/cars/edit")
     public String editCarForm(@RequestParam String frameNumber, HttpSession session, Model model) {
-        if (!authenticationService.canEditCars(session)) {
+        if (!auth.canEditCars(session)) {
             return "redirect:/cars";
         }
 
@@ -71,6 +74,7 @@ public class CarController {
         }
         model.addAttribute("car", car);
         model.addAttribute("statuses", CarStatus.values());
+        auth.buildNav(session, model);
         return "car/CarEdit";
     }
 
@@ -79,7 +83,7 @@ public class CarController {
     public String editCar(@RequestParam String frameNumber,
                           @RequestParam CarStatus status,
                           HttpSession session, Model model) {
-        if (!authenticationService.canEditCars(session)) {
+        if (!auth.canEditCars(session)) {
             return "redirect:/cars";
         }
         try {
@@ -102,7 +106,7 @@ public class CarController {
             @RequestParam(required = false) Integer modelId,
             @RequestParam(defaultValue = "false") boolean created,
             Model model, HttpSession session) {
-        if (!authenticationService.canCreateCars(session)) {
+        if (!auth.canCreateCars(session)) {
             return "redirect:/cars";
         }
 
@@ -129,6 +133,7 @@ public class CarController {
         model.addAttribute("selectedBrandId", brandId);
         model.addAttribute("selectedModelId", modelId);
         model.addAttribute("created", created);
+        auth.buildNav(session, model);
         return "createCar";
     }
 
@@ -139,7 +144,7 @@ public class CarController {
             @RequestParam int brandId,
             @RequestParam int modelId,
             Model model, HttpSession session) {
-        if (!authenticationService.canCreateCars(session)) {
+        if (!auth.canCreateCars(session)) {
             return "redirect:/cars";
         }
 
