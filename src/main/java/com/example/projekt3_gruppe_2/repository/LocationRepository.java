@@ -17,7 +17,7 @@ public class LocationRepository {
     DataSource dataSource;
 
     private static final String LOCATION_SELECT = """
-            SELECT l.location_id, l.isDS, t.postal_code, s.street_name, l.street_number
+            SELECT l.location_id, l.isDS, l.isFDM, t.postal_code, s.street_name, l.street_number
             FROM Location l
             JOIN StreetName s ON l.street_id = s.street_id
             JOIN Town t ON s.town_id = t.town_id
@@ -29,8 +29,8 @@ public class LocationRepository {
 
     public void createLocation(Location location) {
         String sql = """
-                INSERT INTO Location (location_id, street_number, isDS, street_id)
-                SELECT ?, ?, ?, s.street_id
+                INSERT INTO Location (location_id, street_number, isDS, isFDM, street_id)
+                SELECT ?, ?, ?, ?, s.street_id
                 FROM StreetName s
                 JOIN Town t ON s.town_id = t.town_id
                 WHERE s.street_name = ? AND t.postal_code = ?
@@ -41,8 +41,9 @@ public class LocationRepository {
             statement.setInt(1, location.getLocationId());
             statement.setString(2, location.getStreetNumber());
             statement.setBoolean(3, location.isDS());
-            statement.setString(4, location.getStreetName());
-            statement.setString(5, String.format("%04d", location.getPostalCode()));
+            statement.setBoolean(4, location.isFDM());
+            statement.setString(5, location.getStreetName());
+            statement.setString(6, String.format("%04d", location.getPostalCode()));
 
             int rowsInserted = statement.executeUpdate();
             if (rowsInserted != 1) {
@@ -68,23 +69,28 @@ public class LocationRepository {
     }
 
     public Location getDsLocation() {
-        return getLocationByDsFlag(true);
+        return getLocationByFlags(true, false);
     }
 
     public Location getFdmLocation() {
-        return getLocationByDsFlag(false);
+        return getLocationByFlags(false, true);
     }
 
-    private Location getLocationByDsFlag(boolean isDS) {
-        String sql = LOCATION_SELECT + " WHERE l.isDS = ? LIMIT 1";
+    public Location getRegularLocation() {
+        return getLocationByFlags(false, false);
+    }
+
+    public Location getLocationByFlags(boolean isDS, boolean isFDM) {
+        String sql = LOCATION_SELECT + " WHERE l.isDS = ? AND l.isFDM = ? LIMIT 1";
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setBoolean(1, isDS);
+            statement.setBoolean(2, isFDM);
             try (ResultSet resultSet = statement.executeQuery()) {
                 return resultSet.next() ? mapLocation(resultSet) : null;
             }
         } catch (SQLException exception) {
-            throw new IllegalStateException("Could not get location by DS flag", exception);
+            throw new IllegalStateException("Could not get location by branch flags", exception);
         }
     }
 
@@ -92,6 +98,7 @@ public class LocationRepository {
         return new Location(
                 resultSet.getInt("location_id"),
                 resultSet.getBoolean("isDS"),
+                resultSet.getBoolean("isFDM"),
                 resultSet.getInt("postal_code"),
                 resultSet.getString("street_name"),
                 resultSet.getString("street_number")
