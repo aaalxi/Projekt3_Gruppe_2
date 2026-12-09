@@ -1,5 +1,7 @@
 package com.example.projekt3_gruppe_2.controller;
 
+import com.example.projekt3_gruppe_2.service.AuthenticationService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.ui.Model;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
 import com.example.projekt3_gruppe_2.service.CarService;
@@ -22,17 +24,19 @@ public class TrimLevelController {
 
     private final CarService carService;
     private final TrimLevelService trimLevelService;
+    private final AuthenticationService auth;
 
-    public TrimLevelController(CarService carService, TrimLevelService trimLevelService) {
+    public TrimLevelController(CarService carService, TrimLevelService trimLevelService, AuthenticationService auth) {
         this.carService = carService;
         this.trimLevelService = trimLevelService;
+        this.auth = auth;
     }
 //Laver en formel til at lave trimlevelz
     @GetMapping("/create")
     public String createTrimLevelForm(
             @RequestParam(required = false) Integer brandId,
             @ModelAttribute("trimLevel") TrimLevel trimLevel,
-            Model model) {
+            Model model, HttpSession session) {
         model.addAttribute("brandList", carService.getAllBrands());
         model.addAttribute("equipmentList", trimLevelService.getAllEquipments());
 
@@ -42,6 +46,7 @@ public class TrimLevelController {
 
 
         model.addAttribute("selectedBrandId", brandId);
+        auth.buildNav(session, model);
 
         return "createTrimLevel";
     }
