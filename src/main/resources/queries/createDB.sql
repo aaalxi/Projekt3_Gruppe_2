@@ -148,6 +148,7 @@ CREATE TABLE LeasingAgreement
     frame_number            VARCHAR(255) NOT NULL,                     -- FK: NOT UNIQUE?: SAME CAR CAN BE RENTED MORE THAN ONCE --
     customer_id             INT NOT NULL,                              -- FK --
     is_limited              BOOLEAN NOT NULL,
+    is_closed               BOOLEAN NOT NULL DEFAULT FALSE,
     price                   DECIMAL(7,2) NOT NULL,
     maximum_kilometers      INT NOT NULL,
     start_date              DATE NOT NULL,
@@ -165,7 +166,7 @@ CREATE TABLE LeasingAgreement
 
 CREATE TABLE ConditionReport
 (
-    report_id           INT PRIMARY KEY,
+    report_id           INT AUTO_INCREMENT PRIMARY KEY,
     kilometers_driven   INT NOT NULL,
     excess_kilometers   INT NOT NULL,
     car_number          INT NOT NULL,                                 -- FK --
@@ -177,7 +178,7 @@ CREATE TABLE ConditionReport
 
 CREATE TABLE Damage
 (
-    damage_id           INT PRIMARY KEY,
+    damage_id           INT AUTO_INCREMENT PRIMARY KEY,
     description         VARCHAR(255) NOT NULL,
     price               DECIMAL(8,2) NOT NULL,
     report_id           INT NOT NULL,                                  -- FK --

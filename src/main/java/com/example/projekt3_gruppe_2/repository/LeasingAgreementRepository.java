@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -19,6 +20,7 @@ public class LeasingAgreementRepository {
             rs.getString("frame_number"),
             rs.getInt("customer_id"),
             rs.getBoolean("is_limited"),
+            rs.getBoolean("is_closed"),
             rs.getBigDecimal("price"),
             rs.getInt("maximum_kilometers"),
             rs.getDate("start_date").toLocalDate(),
@@ -35,13 +37,14 @@ public class LeasingAgreementRepository {
 
     //Ava, THE .UPDATE RETURNS NUMBERS OF ROWS AFFECTED
     public int createLeasingAgreement(LeasingAgreement leasingAgreement){
-        String sql ="INSERT INTO LeasingAgreement (frame_number, customer_id, is_limited, price, maximum_kilometers," +
+        String sql ="INSERT INTO LeasingAgreement (frame_number, customer_id, is_limited, is_closed, price, maximum_kilometers," +
                 "start_date, end_date, prepurchase_id, pickup_location_id, dropoff_location_id)" +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(sql,
                 leasingAgreement.getFrameNumber(),
                 leasingAgreement.getCustomerId(),
                 leasingAgreement.isLimited(),
+                leasingAgreement.isClosed(),
                 leasingAgreement.getPrice(),
                 leasingAgreement.getMaximumKilometers(),
                 leasingAgreement.getStartDate(),
@@ -52,9 +55,9 @@ public class LeasingAgreementRepository {
     }
 
     //Ava method returns one object/one row
-    public LeasingAgreement getById (int id){
+    public LeasingAgreement getById (int agreementId){
         String sql = "SELECT * FROM LeasingAgreement WHERE agreement_id = ?";
-        return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, id);
+        return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, agreementId);
     }
 
     //Ava
@@ -68,6 +71,7 @@ public class LeasingAgreementRepository {
                 "frame_number = ?, " +
                 "customer_id = ?, " +
                 "is_limited = ?, " +
+                "is_closed = ?, " +
                 "price = ?, " +
                 "maximum_kilometers = ?, " +
                 "start_date = ?, " +
@@ -77,9 +81,27 @@ public class LeasingAgreementRepository {
                 "dropoff_location_id = ? " +
                 "WHERE agreement_id = ?";
         return jdbcTemplate.update(sql, agreement.getFrameNumber(), agreement.getCustomerId(),
-                agreement.isLimited(), agreement.getPrice(), agreement.getMaximumKilometers(),
+                agreement.isLimited(), agreement.isClosed(), agreement.getPrice(), agreement.getMaximumKilometers(),
                 agreement.getStartDate(), agreement.getEndDate(), agreement.getPrepurchase_id(),
                 agreement.getPickupLocationId(), agreement.getDropoffLocationId(), agreement.getAgreementId());
+    }
+
+    public int updateEndDate(int agreementId, LocalDate endDate){
+        String sql="UPDATE Leasingagreement SET end_date = ?" +
+                "WHERE agreement_id = ?";
+        return jdbcTemplate.update(sql, endDate, agreementId);
+    }
+
+    public int endAgreement(int agreementId){
+        String sql ="UPDATE LeasingAgreement SET is_closed = TRUE " +
+                "WHERE agreementId = ?";
+        return jdbcTemplate.update(sql, agreementId);
+    }
+
+    public boolean isClosed(int agreementId){
+        String sql="SELECT is_closed FROM LeasingAgreement " +
+                "WHERE agreement_id = ?";
+        return jdbcTemplate.queryForObject(sql, Boolean.class);
     }
 
 }

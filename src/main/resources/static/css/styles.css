@@ -244,7 +244,7 @@ tbody td {
     font-size: 15px;
 }
 
-/* Nicklas - Hele cellen er clickable, så hele rækken føles som et link */
+/* Nicklas - Hele cellen er clickable, så hele rækken føles som et link med th:href */
 tbody td a {
     display: block;
     padding: 12px;

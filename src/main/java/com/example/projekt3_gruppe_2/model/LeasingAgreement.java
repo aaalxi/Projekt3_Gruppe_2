@@ -10,6 +10,7 @@ public class LeasingAgreement {
     private String frameNumber;
     private int customerId;
     private boolean isLimited;
+    private boolean isClosed;
     private BigDecimal price;
     private int maximumKilometers;
     private LocalDate startDate;
@@ -24,6 +25,7 @@ public class LeasingAgreement {
                                    String frameNumber,
                                    int customerId,
                                    boolean isLimited,
+                                   boolean isClosed,
                                    BigDecimal price,
                                    int maximumKilometers,
                                    LocalDate startDate,
@@ -35,6 +37,7 @@ public class LeasingAgreement {
         this.frameNumber = frameNumber;
         this.customerId = customerId;
         this.isLimited = isLimited;
+        this.isClosed=isClosed;
         this.price = price;
         this.maximumKilometers = maximumKilometers;
         this.startDate = startDate;
@@ -131,6 +134,14 @@ public class LeasingAgreement {
 
     public void setDropoffLocationId(int dropoffLocationId) {
         this.dropoffLocationId = dropoffLocationId;
+    }
+
+    public boolean isClosed() {
+        return isClosed;
+    }
+
+    public void setClosed(boolean closed) {
+        isClosed = closed;
     }
 }
 
