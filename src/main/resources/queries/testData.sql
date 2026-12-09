@@ -199,6 +199,7 @@ VALUES (1004, 1, true, false, 8000,
     -- LEASING AGREEMENT OVERDUE IN END DATE > 5 MONTHS--
     (1013, 3, true, false, 9000, 130000, '2025-07-09',
      '2025-12-09', NULL, 3, 4),
+    -- CAR IN MAINTENANCE--
     (1006,4, true, false, 7500, 112000, '2025-03-01',
      '2025-08-01', NULL, 3, 4);
 
