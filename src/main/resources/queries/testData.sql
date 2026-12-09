@@ -160,7 +160,8 @@ INSERT INTO StreetName (street_id, town_id, street_name)
 VALUES (1, 1, 'Test Street'),
        (2, 2, 'Sample Road');
 
--- LOCATIONS: DS has isDS = true; FDM has isDS = false
-INSERT INTO Location (location_id, street_number, isDS, street_id)
-VALUES (1, '1', true, 1),
-       (2, '2', false, 2);
+-- Locations: DS and FDM have their own flags; regular locations have both flags false.
+INSERT INTO Location (location_id, street_number, isDS, isFDM, street_id)
+VALUES (1, '1', true, false, 1),
+       (2, '2', false, true, 2),
+       (3, '3', false, false, 1);

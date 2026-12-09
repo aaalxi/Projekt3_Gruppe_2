@@ -112,6 +112,7 @@ CREATE TABLE Location
     location_id         INT AUTO_INCREMENT PRIMARY KEY,                -- PK --
     street_number       VARCHAR(255)     NOT NULL,
     isDS                BOOLEAN          NOT NULL,
+    isFDM               BOOLEAN          NOT NULL,
     street_id           INT              NOT NULL,                     -- FK--
 
     CONSTRAINT fk_location_streetname FOREIGN KEY (street_id) REFERENCES StreetName (street_id)
