@@ -48,10 +48,10 @@ class CarController_ShowCar_UnitTest {
         HttpSession session = mock(HttpSession.class);
         List<Car> cars = List.of(new Car());
         given(authenticationService.canEditCars(session)).willReturn(true);
-        given(carRepository.getAllCars()).willReturn(cars);
+        given(carRepository.getAllCars(null, null, null)).willReturn(cars);
 
         // Execution
-        String result = carController.showCars(session, model);
+        String result = carController.showCars(null, null, null, session, model);
 
         // Postconditions
         assertEquals("car/CarList", result);
