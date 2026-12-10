@@ -14,19 +14,27 @@
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 </header>
 
-<div class="main">
+<main class="container">
+    <h1>Leasing agreements</h1>
+    <p class="subtitle">Overview of registered leasing agreements </p>
 
-    <div class="container">
 
-        <div class="card"> <!-- Do we need canEdit check? -->
-            <h3>Create a new Leasing agreement</h3>
-            <a class="btn" th:href="@{/leasing/create}">Create a new leasing-agreement</a>
-        </div>
+    <div class="card">  <!-- Do we need canEdit check? -->
+        <h2>Register a new Leasing agreement</h2>
+        <a class="btn" th:href="@{/leasing/create}">New &plus;</a>
+    </div>
+
+    <div class="card">
+        <h2>Search filter</h2>
+
+
+
+    </div>
 
         <p th:if="${error}" th:text="${error}"></p>
 
         <div class="card">
-            <h1>Leasing-agreements list</h1>
+            <h1>Overview of agreements</h1>
             <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
 
             <table th:unless="${#lists.isEmpty(leasingAgreements)}">
@@ -34,8 +42,8 @@
                 <tr>
                     <th>Frame number</th>
                     <th>Customer</th>
-                    <th>Start date</th>
-                    <th>End date</th>
+                    <th>Start date &#xf073;</th>
+                    <th>End date &#128197;</th>
                     <th>Status</th>
                 </tr>
                 </thead>
@@ -77,6 +85,6 @@
             </table>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>
