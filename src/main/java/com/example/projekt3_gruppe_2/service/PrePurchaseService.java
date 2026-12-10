@@ -43,7 +43,7 @@ public class PrePurchaseService {
         }
 
         prePurchaseRepository.createPrePurchaseAgreement(
-                new PrePurchaseAgreement(0, car.getCarNumber(), null, price, maximumKilometers, customerId)
+                new PrePurchaseAgreement(0, car.getCarNumber(), price, maximumKilometers, customerId)
         );
     }
 

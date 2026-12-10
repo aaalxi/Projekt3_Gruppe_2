@@ -23,18 +23,13 @@ public class PrePurchaseRepository {
 
     public void createPrePurchaseAgreement(PrePurchaseAgreement p) {
         String sql = "INSERT INTO Prepurchase " +
-                "(car_number, leasing_agreement_id, price, maximum_kilometers, customer_id) " +
-                "VALUES (?, ?, ?, ?, ?)";
+                "(car_number, price, maximum_kilometers, customer_id) " +
+                "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, p.getCarNumber());
-            if (p.getLeasingAgreementId() == null) {
-                ps.setNull(2, Types.INTEGER);
-            } else {
-                ps.setInt(2, p.getLeasingAgreementId());
-            }
             ps.setBigDecimal(3, p.getPrice());
             ps.setInt(4, p.getMaximumKilometers());
             ps.setInt(5, p.getCustomerId());
@@ -111,7 +106,6 @@ public class PrePurchaseRepository {
         return new PrePurchaseAgreement(
                 rs.getInt("prepurchase_id"),
                 rs.getInt("car_number"),
-                nullableLeasingAgreementId,
                 rs.getBigDecimal("price"),
                 rs.getInt("maximum_kilometers"),
                 rs.getInt("customer_id")
