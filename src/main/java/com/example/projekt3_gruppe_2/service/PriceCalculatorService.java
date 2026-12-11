@@ -7,29 +7,29 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 
 @Service
+//WILLIAM ConditionReport findes ikke endnu, så udkommenteret
 public class PriceCalculatorService {
-
-    //WILLIAM ConditionReport findes ikke endnu, så udkommenteret
-    public BigDecimal calculateFinalPricePrePurchase (PrePurchaseAgreement agreement,
+    public BigDecimal calculateFinalPrePurchasePrice (PrePurchaseAgreement agreement,
                                                      ConditionReport report) {
+        return agreement.getPrice().subtract(calculateFinalAdditionalFee(report));
+    }
 
+    public BigDecimal calculateFinalAdditionalFee(ConditionReport report) {
         //WILLIAM sørger for at excessKilometers aldrig er negativ
         int excessKilometers = report.getExcessKilometers();
         if (excessKilometers < 0) {
             excessKilometers = 0;
         }
 
-        //WILLIAM kilometerDiscount = excessKilometers * 0.75
-        BigDecimal kilometerDiscount = BigDecimal.valueOf(excessKilometers).multiply(new BigDecimal("0.75"));
+        //WILLIAM kilometerFee = excessKilometers * 0.75 og det er nu BigDecimal
+        BigDecimal kilometerFee = BigDecimal.valueOf(excessKilometers).multiply(new BigDecimal("0.75"));
 
-        //WILLIAM damageDiscount = sum af damage.getPrice
-        BigDecimal damageDiscount = BigDecimal.ZERO;
+        //WILLIAM damageFee = sum af damage.getPrice
+        BigDecimal damageFee = BigDecimal.ZERO;
         for (Damage damage : report.getDamages()) {
-            damageDiscount = damageDiscount.add(damage.getPrice());
+            damageFee = damageFee.add(damage.getPrice());
         }
-
-        return agreement.getPrice().subtract(kilometerDiscount).subtract(damageDiscount);
-
+        return damageFee.add(kilometerFee);
     }
 }
 */
