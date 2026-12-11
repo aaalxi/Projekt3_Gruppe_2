@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <title>Find bil til tilstandsrapport</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Find car for Condition report</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <div class="card">
+        <form method="get" th:action="@{/conditions/new}">
+            <label for="frameNumber">Frame number</label>
+            <input id="frameNumber" type="text" name="frameNumber" th:value="${frameNumber}">
+            <button class="btn" type="submit">Find car</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Cars, that are missing a Condition report</h2>
+        <p class="empty" th:if="${#lists.isEmpty(maintenanceCars)}">No car is missing a Condition report</p>
+        <table th:unless="${#lists.isEmpty(maintenanceCars)}">
+            <thead>
+            <tr>
+                <th>Frame number</th>
+                <th>Brand</th>
+                <th>Model</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="car : ${maintenanceCars}">
+                <td><a th:href="@{/conditions/new(frameNumber=${car.frameNumber})}" th:text="${car.frameNumber}"></a></td>
+                <td><a th:href="@{/conditions/new(frameNumber=${car.frameNumber})}" th:text="${car.brand}"></a></td>
+                <td><a th:href="@{/conditions/new(frameNumber=${car.frameNumber})}" th:text="${car.model}"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
