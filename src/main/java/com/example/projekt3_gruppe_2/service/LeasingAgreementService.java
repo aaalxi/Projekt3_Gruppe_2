@@ -91,6 +91,10 @@ public class LeasingAgreementService {
         leasingAgreementRepository.updateEndDate(agreementId, newEndDate);
     }
 
+    public LeasingAgreement getLeasingByPrepurchaseId(int id){
+        return leasingAgreementRepository.getByPrepurchaseId(id);
+    }
+
     //Ava
     @Transactional
     public void endAgreement(int agreementId){

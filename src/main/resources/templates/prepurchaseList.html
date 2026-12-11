@@ -31,17 +31,15 @@
                 <th>Customer ID</th>
                 <th>Base purchase price</th>
                 <th>Maximum kilometers</th>
-                <th>Leasing agreement ID</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="agreement : ${prePurchases}">
-                <td><a th:text="${agreement.prePurchaseId}"></a></td>
-                <td><a th:text="${agreement.carNumber}"></a></td>
-                <td><a th:text="${agreement.customerId}"></a></td>
-                <td><a th:text="${agreement.price}"></a></td>
-                <td><a th:text="${agreement.maximumKilometers}"></a></td>
-                <td><a th:text="${agreement.leasingAgreementId}"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.prePurchaseId}"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.carNumber}"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.customerId}"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.price}"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.maximumKilometers}"></a></td>
             </tr>
             </tbody>
         </table>

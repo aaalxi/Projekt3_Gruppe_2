@@ -51,6 +51,10 @@ public class PrePurchaseService {
         return prePurchaseRepository.getAllPrePurchaseAgreements();
     }
 
+    public PrePurchaseAgreement getPrePurchaseById(int id) {
+        return prePurchaseRepository.getPrePurchaseById(id);
+    }
+
     public void createPrePurchaseAgreement(PrePurchaseAgreement agreement) {
         if (agreement == null) {
             throw new IllegalArgumentException("Pre-purchase agreement is required");

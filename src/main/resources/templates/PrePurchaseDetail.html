@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/Details.css}">
+  <link rel="stylesheet" th:href="@{/css/CarEdit.css}">
+  <link rel="stylesheet" th:href="@{/css/User.css}">
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <title>Pre-purchase Agreement</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+
+  <!-- Header -->
+  <div class="card">
+    <div class="car-header car-header-flush">
+      <div>
+        <h1 class="car-title">
+          Pre-purchase agreement #<span th:text="${agreement.prePurchaseId}"></span>
+        </h1>
+        <p class="car-trim">
+          <span th:if="${car != null}" th:text="${car.brand + ' ' + car.model}"></span>
+          <span th:if="${car == null}">Car no. <span th:text="${agreement.carNumber}"></span></span>
+          ·
+          <span th:text="${customer != null} ? ${customer.name} : 'Customer ' + ${agreement.customerId}"></span>
+        </p>
+      </div>
+      <span th:if="${leasing != null}" class="badge badge-LEASED">LINKED TO LEASE</span>
+      <span th:if="${leasing == null}" class="badge">NOT LINKED</span>
+    </div>
+  </div>
+
+  <!-- Key figures -->
+  <div class="card">
+    <h2>Key figures</h2>
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <span class="stat-label">Base purchase price</span>
+        <span class="stat-value">
+          <span th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')}"></span>
+          <span class="stat-unit">DKK</span>
+        </span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Maximum kilometers</span>
+        <span class="stat-value">
+          <span th:text="${#numbers.formatInteger(agreement.maximumKilometers, 1, 'POINT')}"></span>
+          <span class="stat-unit">km</span>
+        </span>
+      </div>
+      <div class="stat-tile" th:if="${leasing != null}">
+        <span class="stat-label">Lease price</span>
+        <span class="stat-value">
+          <span th:text="${#numbers.formatDecimal(leasing.price, 1, 'POINT', 2, 'COMMA')}"></span>
+          <span class="stat-unit">DKK</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer + Car -->
+  <div class="edit-layout">
+    <div class="card">
+      <h2>Customer</h2>
+      <div class="user-identity">
+        <div class="avatar"
+             th:text="${customer != null} ? ${#strings.substring(customer.name, 0, 1)} : '?'">C</div>
+        <div>
+          <strong th:text="${customer != null} ? ${customer.name} : 'Unknown customer'"></strong>
+          <div th:if="${customer != null}" th:text="${customer.email}"></div>
+        </div>
+      </div>
+      <dl class="info-grid info-grid-single">
+        <div class="info-item">
+          <dt>Customer ID</dt>
+          <dd th:text="${agreement.customerId}"></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>Agreement details</h2>
+      <dl class="info-grid info-grid-single">
+        <div class="info-item">
+          <dt>Agreement ID</dt>
+          <dd th:text="${agreement.prePurchaseId}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Base purchase price</dt>
+          <dd th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' DKK'"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Maximum kilometers</dt>
+          <dd th:text="${#numbers.formatInteger(agreement.maximumKilometers, 1, 'POINT')} + ' km'"></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Agreement + linked lease -->
+  <div class="edit-layout">
+    <div class="card">
+      <h2>Car</h2>
+      <p class="empty" th:if="${car == null}">Car information not available.</p>
+      <dl class="info-grid info-grid-single" th:if="${car != null}">
+        <div class="info-item">
+          <dt>Car number</dt>
+          <dd th:text="${agreement.carNumber}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Frame number</dt>
+          <dd th:text="${car.frameNumber}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Brand</dt>
+          <dd th:text="${car.brand}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Model</dt>
+          <dd th:text="${car.model}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Status</dt>
+          <dd><span class="badge" th:classappend="'badge-' + ${car.status}" th:text="${car.status}"></span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>Linked leasing agreement</h2>
+      <p class="empty" th:if="${leasing == null}">No leasing agreement is linked to this pre-purchase.</p>
+      <dl class="info-grid info-grid-single" th:if="${leasing != null}">
+        <div class="info-item">
+          <dt>Leasing agreement ID</dt>
+          <dd><a th:href="@{/leasing/{id}/edit(id=${leasing.agreementId})}"
+                 th:text="${leasing.agreementId}"></a></dd>
+        </div>
+        <div class="info-item">
+          <dt>Type</dt>
+          <dd th:text="${leasing.limited} ? 'Limited' : 'Unlimited'"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Start date</dt>
+          <dd th:text="${#temporals.format(leasing.startDate, 'dd-MM-yyyy')}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>End date</dt>
+          <dd th:text="${#temporals.format(leasing.endDate, 'dd-MM-yyyy')}"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Maximum kilometers</dt>
+          <dd th:text="${#numbers.formatInteger(leasing.maximumKilometers, 1, 'POINT')} + ' km'"></dd>
+        </div>
+        <div class="info-item">
+          <dt>Status</dt>
+          <dd th:text="${leasing.closed} ? 'Closed' : 'Active'"></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <a class="btn" th:href="@{/prepurchase}">Back to list</a>
+</main>
+</body>
+</html>
