@@ -103,14 +103,10 @@ public class LeasingAgreementService {
         carService.updateStatus(car.getFrameNumber(), CarStatus.MAINTENANCE);
         leasingAgreementRepository.endAgreement(agreementId); //this one sets isClosed to true
     }
-    //Ava
+
+    //Nicklas
     public List<LeasingAgreement> getActiveAgreements(){
-        List<LeasingAgreement> activeLeasingAgreements = new ArrayList<>();
-        for (LeasingAgreement l : leasingAgreementRepository.getAll()){
-            if (!l.isClosed()){
-                activeLeasingAgreements.add(l);
-            }
-        } return activeLeasingAgreements;
+        return leasingAgreementRepository.getActiveAgreements();
     }
     //Ava
     public Map<Integer, CarStatus> getCarStatusMap (){
