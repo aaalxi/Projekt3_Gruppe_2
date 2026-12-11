@@ -81,12 +81,10 @@ public class PrePurchaseController {
             return "redirect:/prepurchase";
         }
 
-        // ADJUST: use your real getter, e.g. getCustomerId() or getId()
         Customer customer = customerService.getAllCustomers().stream()
                 .filter(c -> c.getCustomerId() == agreement.getCustomerId())
                 .findFirst().orElse(null);
 
-        // ADJUST: use your real lookup by car number
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
 
         model.addAttribute("agreement", agreement);
