@@ -62,10 +62,10 @@ public class UserController {
    //NICKLAS
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable int userId, HttpSession session, Model model) {
-        int sessionUserId = (Integer) session.getAttribute("currentUserId");
         if (!auth.isAdmin(session)) {
             return "redirect:/a";
         }
+        int sessionUserId = (Integer) session.getAttribute("currentUserId");
 
         try {
             service.deleteUser(userId, sessionUserId);
@@ -73,6 +73,7 @@ public class UserController {
         } catch (IllegalArgumentException e) {
             model.addAttribute("user", service.findByUserId(userId));
             model.addAttribute("error", e.getMessage());
+            auth.buildNav(session, model);
             return "userEdit";      //KAN VI RYKKE DENNE IND I admin PAKKEN
         }
     }
