@@ -30,9 +30,9 @@ public class PrePurchaseRepository {
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, p.getCarNumber());
-            ps.setBigDecimal(3, p.getPrice());
-            ps.setInt(4, p.getMaximumKilometers());
-            ps.setInt(5, p.getCustomerId());
+            ps.setBigDecimal(2, p.getPrice());
+            ps.setInt(3, p.getMaximumKilometers());
+            ps.setInt(4, p.getCustomerId());
 
             ps.executeUpdate();
 

@@ -1,6 +1,7 @@
 package com.example.projekt3_gruppe_2.repository;
 
 import com.example.projekt3_gruppe_2.model.LeasingAgreement;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -64,6 +65,16 @@ public class LeasingAgreementRepository {
         String sql = "SELECT * FROM LeasingAgreement";
         return jdbcTemplate.query(sql, leasingAgreementRowMapper);
     }
+
+    public LeasingAgreement getByPrepurchaseId(int prepurchaseId) {
+        String sql = "SELECT * FROM LeasingAgreement WHERE prepurchase_id = ?";
+        try {
+            return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, prepurchaseId);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
     //Ava
     public int updateAgreement (LeasingAgreement agreement){
         String sql ="UPDATE LeasingAgreement SET " +
