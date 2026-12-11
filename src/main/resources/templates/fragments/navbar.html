@@ -7,7 +7,14 @@
 
         <div class="navbar-links" th:if="${navLoggedIn}">
             <a th:if="${navCars}"       th:href="@{/cars}">Cars</a>
-            <a th:if="${navLeasing}"    th:href="@{/leasing}">Agreements</a>
+            <div class="nav-dropdown" th:if="${navLeasing}">
+                <input type="checkbox" id="agreements-toggle" class="nav-dropdown-toggle">
+                <label for="agreements-toggle" class="nav-dropdown-label">Agreements ▾</label>
+                <div class="nav-dropdown-menu">
+                    <a th:href="@{/leasing}">LeasingAgreement</a>
+                    <a th:href="@{/prepurchase}">PrePurchaseAgreement</a>
+                </div>
+            </div>
             <a th:if="${navCustomers}"  th:href="@{/customers}">Customers</a>
             <a th:if="${navConditions}" th:href="@{/conditions}">Condition Reports</a>
             <a th:if="${navTrimLevels}" th:href="@{/trim-levels/create}">TrimLevel</a>
