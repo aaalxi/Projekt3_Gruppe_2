@@ -7,6 +7,7 @@ import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -20,13 +21,13 @@ import java.util.List;
 
 @Repository
 public class CarRepository {
-
-    @Autowired
-    DataSource dataSource;
+    private final DataSource dataSource;
+    private final JdbcTemplate jdbcTemplate;
 
     // Jesper - DataSource opretter en databaseforbindelse til hver repository-operation.
-    public CarRepository(DataSource dataSource) {
+    public CarRepository(DataSource dataSource, JdbcTemplate jdbcTemplate) {
         this.dataSource = dataSource;
+        this.jdbcTemplate=jdbcTemplate;
     }
 
     // Jesper - Gemmer bilens trimniveau-id; brand og model gemmes ikke direkte på bilen.
@@ -205,17 +206,11 @@ public class CarRepository {
         }
     }
 
+    //Ava: this method need to use same JdbcTemplate as LeasingAgreement,
+    // to avoid locking (transactional (jdbc) / connection (datasource))
     public void updateCarStatusByFrameNumber(String frameNumber, CarStatus status) {
         String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
-
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, status.name());   // enum -> text, e.g. "MAINTENANCE"
-            ps.setString(2, frameNumber);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Could not update car status", e);
-        }
+        jdbcTemplate.update(sql,  status.name(), frameNumber);
     }
 
     //Ava,

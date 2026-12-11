@@ -39,7 +39,7 @@ public class LeasingAgreementRepository {
     public int createLeasingAgreement(LeasingAgreement leasingAgreement){
         String sql ="INSERT INTO LeasingAgreement (car_number, customer_id, is_limited, is_closed, price, maximum_kilometers," +
                 "start_date, end_date, prepurchase_id, pickup_location_id, dropoff_location_id)" +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)";
         return jdbcTemplate.update(sql,
                 leasingAgreement.getCarNumber(),
                 leasingAgreement.getCustomerId(),
@@ -49,7 +49,6 @@ public class LeasingAgreementRepository {
                 leasingAgreement.getMaximumKilometers(),
                 leasingAgreement.getStartDate(),
                 leasingAgreement.getEndDate(),
-                leasingAgreement.getPrepurchase_id(),
                 leasingAgreement.getPickupLocationId(),
                 leasingAgreement.getDropoffLocationId());
     }
@@ -104,7 +103,7 @@ public class LeasingAgreementRepository {
 
     public int endAgreement(int agreementId){
         String sql ="UPDATE LeasingAgreement SET is_closed = TRUE " +
-                "WHERE agreementId = ?";
+                "WHERE agreement_id = ?";
         return jdbcTemplate.update(sql, agreementId);
     }
 

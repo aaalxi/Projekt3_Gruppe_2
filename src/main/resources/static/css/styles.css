@@ -224,6 +224,11 @@ button:disabled {
     cursor: not-allowed;
 }
 
+small {
+    color: #fda769 !important;
+    font-weight: bold !important;
+}
+
 /* Tabel */
 table {
     width: 100%;

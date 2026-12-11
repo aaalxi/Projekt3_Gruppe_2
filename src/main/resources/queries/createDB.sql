@@ -149,7 +149,7 @@ CREATE TABLE LeasingAgreement
     customer_id             INT NOT NULL,                              -- FK --
     is_limited              BOOLEAN NOT NULL,
     is_closed               BOOLEAN NOT NULL DEFAULT FALSE,
-    price                   DECIMAL(7,2) NOT NULL,
+    price                   DECIMAL(12,2) NOT NULL,
     maximum_kilometers      INT NOT NULL,
     start_date              DATE NOT NULL,
     end_date                DATE NOT NULL,
