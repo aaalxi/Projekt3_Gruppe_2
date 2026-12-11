@@ -61,6 +61,57 @@
     color: var(--color-primary);
 }
 
+.nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 50px;               /* same as .navbar, so the menu opens flush under the bar */
+}
+
+.nav-dropdown-toggle {
+    display: none;
+}
+
+/* Same look as the other navbar links */
+.nav-dropdown-label {
+    color: var(--color-text-inverse);
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav-dropdown-label:hover {
+    text-decoration: underline;
+}
+
+/* Menu looks like an extension of the navbar */
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 100%;
+    background: var(--color-primary);
+    border-radius: 0 0 6px 6px;
+    z-index: 100;
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 10px 16px;
+    color: var(--color-text-inverse);
+    white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+.nav-dropdown-toggle:checked ~ .nav-dropdown-menu {
+    display: block;
+}
+
 /* Tablet og mindre: luft i siderne */
 @media (max-width: 1200px) {
     .navbar-inner {
