@@ -4,6 +4,7 @@ import com.example.projekt3_gruppe_2.model.*;
 import com.example.projekt3_gruppe_2.repository.LeasingAgreementRepository;
 
 import com.example.projekt3_gruppe_2.repository.LocationRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,36 +35,46 @@ public class LeasingAgreementService {
 
     //Ava, if
     @Transactional
-    public int createLeasingAgreement(LeasingAgreement agreement){
-        //Ava, finding agreement type and setEndDate
-        if (agreement.isLimited()){          //Ava, limited is fixed and should not be changed
-            agreement.setEndDate(agreement.getStartDate().plusMonths(5));
-        }
-        else {                              //Ava, 120 is the minimum for unlimited can be extended
-            agreement.setEndDate(agreement.getStartDate().plusMonths(3));
-        }
-        //Ava, check if car is leasable
+    public void createLeasingAgreement(LeasingAgreement agreement, Integer agreementDays){
 
+        //Limited always 150 days
+        if (agreement.isLimited()){          //Ava, limited is fixed and should not be changed
+            agreement.setEndDate(agreement.getStartDate().plusDays(150));
+        }
+        else {                              //Ava, 90 is the minimum for unlimited can be extended
+            if (agreementDays == null || agreementDays < 90 || agreementDays > 1095){
+                throw new IllegalArgumentException("Agreement must be between 90 and 1095 days (36months)");
+            }
+            agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
+        }
+
+        //Check if car is leasable
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
-        if (car.getStatus() != CarStatus.LEASEABLE){
+        if (car == null|| car.getStatus() != CarStatus.LEASEABLE){
             throw new IllegalArgumentException("Car not leasable!");
         }   //Ava, the exception stops the rest from running
 
-        //Ava, check locations
+        //Check locations
         Location pickup = locationRepository.getLocationById(agreement.getPickupLocationId());
-
+        Location dropoff = locationRepository.getLocationById(agreement.getDropoffLocationId());
+        if(pickup == null || dropoff == null){
+            throw new IllegalArgumentException("Location does not exist");
+        }
         if (pickup.isDS()){
-            System.out.println("hej");
+            if(!dropoff.isFDM()){
+                throw new IllegalArgumentException("DS pickup requires FDM dropoff");
+            }
+        } else if (!pickup.isDS() && !pickup.isFDM()){
+            if(dropoff.isDS() || dropoff.isFDM()){
+                throw new IllegalArgumentException("Own adress requires Bilabonnement adress for pickup and dropoff");
+            }
+        } else {
+            throw new IllegalArgumentException("Invalid pickup location");
         }
-        else{
-            System.out.println();
-            // Validate both adresses
-            //create and save both locations
-            //set ID's on agreement
-        }
-        //Ava, update carStatus and creating leasingAgreement
+        //Create first, update after
+        leasingAgreementRepository.createLeasingAgreement(agreement);
         carService.updateStatus(car.getFrameNumber(), CarStatus.LEASED);
-        return leasingAgreementRepository.createLeasingAgreement(agreement);
+
     }
 
     //Ava
@@ -123,7 +134,7 @@ public class LeasingAgreementService {
         }
         return carStatuses;
     }
-    //Ava
+
     //HashMap of (key, value)
     public Map<Integer, String> getCustomerNameMap(){
         List<LeasingAgreement> agreements = leasingAgreementRepository.getAll();
@@ -135,15 +146,9 @@ public class LeasingAgreementService {
         return customerNameMap;
     }
 
-    public List<Customer> getAllCustomers(){
-        return customerService.getAllCustomers();
-    }
-
     //Ava
     public List<LeasingAgreement> getAllLeasingAgreements(){
         return leasingAgreementRepository.getAll();
     }
-
-
 
 }

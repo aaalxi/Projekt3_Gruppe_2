@@ -19,7 +19,8 @@ public class LeasingAgreement {
     private int pickupLocationId;
     private int dropoffLocationId;
 
-
+    public LeasingAgreement(){
+    }
 
     public LeasingAgreement(       int agreementId,
                                    int carNumber,
