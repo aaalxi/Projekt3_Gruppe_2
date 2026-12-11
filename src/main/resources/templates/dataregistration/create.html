@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -41,12 +41,12 @@
                             th:text="${customer.name + ' - ' + customer.email}">
                     </option>
                 </select>
-            </div>
+
 
             <!-- SHOWING CARS -->
             <div class="form-group">
                 <label for="frameNumber">Car</label>
-
+                </div>
                 <select id="frameNumber" name="frameNumber" required>
                     <option value="">Choose car</option>
                     <option th:each="car : ${cars}"
@@ -137,8 +137,10 @@
                 <label for="startDate">Start date</label>
                 <input type="date" id="startDate" th:field="*{startDate}" required>
             </div>
-
+            <div class="form-actions">
             <button class="btn" type="submit">Create</button>
+            </div>
+
         </form>
     </div>
 </main>

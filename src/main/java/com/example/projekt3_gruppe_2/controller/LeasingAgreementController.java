@@ -84,7 +84,6 @@ public class LeasingAgreementController {
             return "a";
 
         }
-
         //Check if Customer exists
         Customer customer = customerService.getCustomerById(customerId);
 

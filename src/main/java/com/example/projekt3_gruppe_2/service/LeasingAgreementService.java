@@ -74,7 +74,6 @@ public class LeasingAgreementService {
         //Create first, update after
         leasingAgreementRepository.createLeasingAgreement(agreement);
         carService.updateStatus(car.getFrameNumber(), CarStatus.LEASED);
-
     }
 
     //Ava
