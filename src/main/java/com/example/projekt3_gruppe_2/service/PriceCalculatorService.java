@@ -1,6 +1,8 @@
-/*
+
 package com.example.projekt3_gruppe_2.service;
 
+import com.example.projekt3_gruppe_2.model.ConditionReport;
+import com.example.projekt3_gruppe_2.model.Damage;
 import com.example.projekt3_gruppe_2.model.PrePurchaseAgreement;
 import org.springframework.stereotype.Service;
 
@@ -32,4 +34,3 @@ public class PriceCalculatorService {
         return damageFee.add(kilometerFee);
     }
 }
-*/
