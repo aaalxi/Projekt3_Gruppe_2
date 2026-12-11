@@ -7,7 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
-
+<!--Ava -->
 
 <body>
 <header>
@@ -26,16 +26,16 @@
 
     <div class="card">
         <h2>Search filter</h2>
-
-
-
+        <!-- SEARCH IS MISSING IF WE WANT THAT IN THIS SPRINT -->
     </div>
 
-        <p th:if="${error}" th:text="${error}"></p>
+    <p th:if="${error}" th:text="${error}"></p>
 
+    <div class="card">
+        <h1>Overview of agreements</h1>
+        <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
         <div class="card">
             <h1>Overview of agreements</h1>
-            <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
 
             <table th:unless="${#lists.isEmpty(leasingAgreements)}">
                 <thead>
@@ -53,12 +53,12 @@
                     th:classappend="${agreement.endDate.isBefore(today)} ? 'overdue' : ''">
                     <td>
                         <a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
-                        th:text="${agreement.carNumber}"></a>
+                           th:text="${agreement.carNumber}"></a>
                     </td>
 
                     <td>
                         <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                        th:text="${customerNameMap[agreement.agreementId]}"></a>
+                           th:text="${customerNameMap[agreement.agreementId]}"></a>
                     </td>
 
 

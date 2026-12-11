@@ -7,11 +7,76 @@
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
 </head>
+<!--Ava -->
 
-</body>
-
-
+<body>
 <header>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 </header>
+
+<main class="container">
+    <h1>Create Leasing Agreement</h1>
+
+    <!-- IF THERE'S NO CUSTOMERS -->
+    <div th:if="${noCustomers}">
+        <p>There's no Customers created yet.</p>
+        <a th:href="@{/customer/create}">Register Customer</a>
+    </div>
+
+    <!--IF THERE ARE CUSTOMERS -->
+    <form th:unless="${noCustomers}"
+          th:action="@{/leasing/create}"
+          th:object="${leasingAgreement}"
+          method="post">
+        <!-- SHOWING CUSTOMER NAME AND EMAIL: SELECT -->
+        <div class="form-group">
+            <label for="customerId">Customer</label>
+            <select id="customerId" name="customerId" required>
+                <option th:each="customer : ${customers}"
+                        th:value="${customer.customerId}"
+                        th:text="${customer.name + ' - ' + customer.email}">
+                </option>
+            </select>
+        </div>
+    </form>
+    <div class="form-group">
+        <label for="frameNumber">Car</label>
+
+        <select id="frameNumber" th:field="*{frameNumber}" required>
+            <option value="">Choose car</option>
+            <option th:each="car : ${cars}"
+                    th:value="${car.frameNumber}"
+                    th:text="${car.frameNumber + ' - ' + car.brand + ' - ' + car.model}">
+            </option>
+        </select>
+    </div>
+
+    <!--LEASING AGREEMENT TYPE -->
+    <div class="form-group">
+        <label>Agreement type</label>
+        <div>
+            <input type="radio" id="limited" name="limited" value="true" required>
+            <label for="limited">Limited</label>
+        </div>
+
+        <div>
+            <input type="radio" id="unlimited" name="unlimited" value="true" required>
+            <label for="unlimited">Unlimited</label>
+        </div>
+    </div>
+
+    <!-- PICK DURATION -->
+    <div class="form-group">
+        <label for="agreementDays">Duration in days</label>
+        <input type= number id="agreementDays" name="agreementDays" min="90"
+        placeholder="Minimum 90 days">
+        <small>Only used for unlimited agreements.</small>
+    </div>
+
+    <!-- LOCATION, LOCATION, LOCATION -->
+    <div class="form-group">
+        <label>Pickup and dropoff type</label>
+    </div>
+</main>
+</body>
 </html>

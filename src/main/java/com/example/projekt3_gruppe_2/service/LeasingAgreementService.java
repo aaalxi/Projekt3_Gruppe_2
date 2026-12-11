@@ -124,6 +124,7 @@ public class LeasingAgreementService {
         return carStatuses;
     }
     //Ava
+    //HashMap of (key, value)
     public Map<Integer, String> getCustomerNameMap(){
         List<LeasingAgreement> agreements = leasingAgreementRepository.getAll();
         Map<Integer, String> customerNameMap = new HashMap<>();
@@ -134,10 +135,15 @@ public class LeasingAgreementService {
         return customerNameMap;
     }
 
+    public List<Customer> getAllCustomers(){
+        return customerService.getAllCustomers();
+    }
+
     //Ava
     public List<LeasingAgreement> getAllLeasingAgreements(){
         return leasingAgreementRepository.getAll();
     }
+
 
 
 }
