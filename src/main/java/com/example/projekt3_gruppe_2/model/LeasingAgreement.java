@@ -15,9 +15,9 @@ public class LeasingAgreement {
     private int maximumKilometers;
     private LocalDate startDate;
     private LocalDate endDate;
-    private int prepurchase_id;
+    private Integer prepurchaseId;
     private int pickupLocationId;
-    private int dropoffLocationId;
+    private Integer dropoffLocationId;
 
     public LeasingAgreement(){
     }
@@ -31,9 +31,9 @@ public class LeasingAgreement {
                                    int maximumKilometers,
                                    LocalDate startDate,
                                    LocalDate endDate,
-                                   int prepurchase_id,
+                                   Integer prepurchaseId,
                                    int pickupLocationId,
-                                   int dropoffLocationId) {
+                                   Integer dropoffLocationId) {
         this.agreementId = agreementId;
         this.carNumber = carNumber;
         this.customerId = customerId;
@@ -43,7 +43,7 @@ public class LeasingAgreement {
         this.maximumKilometers = maximumKilometers;
         this.startDate = startDate;
         this.endDate = endDate;
-        this.prepurchase_id = prepurchase_id;
+        this.prepurchaseId = prepurchaseId;
         this.pickupLocationId = pickupLocationId;
         this.dropoffLocationId = dropoffLocationId;
     }
@@ -113,12 +113,12 @@ public class LeasingAgreement {
         this.endDate = endDate;
     }
 
-    public int getPrepurchase_id() {
-        return prepurchase_id;
+    public Integer getPrepurchaseId() {
+        return prepurchaseId;
     }
 
-    public void setPrepurchase_id(int prepurchase_id) {
-        this.prepurchase_id = prepurchase_id;
+    public void setPrepurchaseId(Integer prepurchaseId) {
+        this.prepurchaseId = prepurchaseId;
     }
 
     public int getPickupLocationId() {

@@ -34,7 +34,7 @@
             <div class="form-group">
                 <label for="customerId">Customer</label>
 
-                <select id="customerId" name="customerId" required>
+                <select id="customerId" th:field="*{customerId}" required>
                     <option value="">Choose customer</option>
                     <option th:each="customer : ${customers}"
                             th:value="${customer.customerId}"
@@ -96,7 +96,7 @@
             <!--PICK UP LOCATION-->
             <div class="form-group">
                 <label for="pickupLocationId">Pickup adress</label>
-                <select id="pickupLocationId" name="pickupLocationId" required>
+                <select id="pickupLocationId" th:field="*{pickupLocationId}" required>
                     <option value="">Choose pickup adress</option>
                     <option th:each="location : ${locations}"
                             th:value="${location.locationId}"
@@ -109,7 +109,7 @@
             <div class="form-group">
                 <label for="dropoffLocationId">Dropoff adress</label>
 
-                <select id="dropoffLocationId" name="dropoffLocationId" required>
+                <select id="dropoffLocationId" th:field="*{dropoffLocationId}" required>
                     <option value="">Choose dropoff adress</option>
                     <option th:each="location : ${locations}"
                             th:value="${location.locationId}"

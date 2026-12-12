@@ -4,7 +4,7 @@ USE projekt3_gruppe_2_db;
 
 INSERT INTO User(username, password_hashed, role)
 VALUES
-    ( 'F26A', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
+    ( 'demo', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
     ( 'Benjamin', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'DATA_REGISTRATION'),
     ('Niels','$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'DAMAGE_AND_REPAIR'),
     ( 'Jannick', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'BUSINESS_DEVELOPER');
@@ -135,7 +135,7 @@ VALUES
 -- LEASED
 (1004, 4, 'WBA8E91010K100004', 32000.00, 35000.00, 145.00, 'LEASED'),
 (1005, 5, 'JTDBR32E20J100005', 19000.00, 22000.00, 110.00, 'LEASED'),
-(1013, 2, 'WAUAAA8K9DA100004', 22000.00, 12000, 85, 'LEASED'),
+(1013, 2, 'WAUAAA8K9DA100013', 22000.00, 12000, 85, 'LEASED'),
 
 -- MAINTENANCE
 (1006, 6, '5YJ3E1EA7KF100006', 34000.00, 0.00, 0.00, 'MAINTENANCE'),
@@ -193,13 +193,13 @@ VALUES (1004, 1, true, false, 8000,
 
     (1005, 2, false, false, 5000, 300000, '2026-12-09',
      '2027-03-09', NULL, 3, 4),
-    -- LEASING AGREEMENT WITH is_closed SAT TO FALSE--
+    -- LEASING AGREEMENT WITH is_closed SAT TO FALSE, NOT SHOWING IN LIST OVERVIEW--
     (1007, 5, false, true, 6000, 110000, '2025-03-01',
      '2025-08-01', NULL, 3, 4),
     -- LEASING AGREEMENT OVERDUE IN END DATE > 5 MONTHS--
     (1013, 3, true, false, 9000, 130000, '2025-07-09',
      '2025-12-09', NULL, 3, 4),
-    -- CAR IN MAINTENANCE--
+    -- CAR IN MAINTENANCE, OVERDUE TO BE CLOSED--
     (1006,4, true, false, 7500, 112000, '2025-03-01',
      '2025-08-01', NULL, 3, 4);
 
