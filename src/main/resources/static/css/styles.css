@@ -76,10 +76,10 @@ body {
 
 /* - -/\- Messages -/\- */
 .error   {
-    color: var(--color-error);   margin: 0 0 16px;
+    color: var(--color-error);   margin-bottom: 16px;
 }
 .success {
-    color: var(--color-success); margin: 0 0 16px;
+    color: var(--color-success); margin-bottom: 16px;
 }
 .empty   {
     margin: 0;
@@ -106,7 +106,6 @@ body {
 /* Danger zone */
 .card-danger {
     border-color: var(--color-error);
-    border-left-width: 4px;
 }
 
 .card-danger h2 {

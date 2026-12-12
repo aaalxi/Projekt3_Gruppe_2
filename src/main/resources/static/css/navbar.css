@@ -41,7 +41,7 @@
 }
 
 .navbar-logout {
-    margin: 0 0 0 8px; /* extra space between the links and the button */
+    margin-left: 8px;
 }
 
 .navbar-link-button {
@@ -65,7 +65,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    height: 50px;               /* same as .navbar, so the menu opens flush under the bar */
+    height: 50px;
 }
 
 .nav-dropdown-toggle {
