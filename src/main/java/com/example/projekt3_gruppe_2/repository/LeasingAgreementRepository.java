@@ -18,7 +18,7 @@ public class LeasingAgreementRepository {
     private final RowMapper<LeasingAgreement> leasingAgreementRowMapper = (rs, rowNum) ->
     new LeasingAgreement(rs.getInt("agreement_id"),
             rs.getInt("car_number"),
-            rs.getInt("customer_id"),
+            rs.getObject("customer_id", Integer.class),
             rs.getBoolean("is_limited"),
             rs.getBoolean("is_closed"),
             rs.getBigDecimal("price"),
@@ -26,7 +26,7 @@ public class LeasingAgreementRepository {
             rs.getDate("start_date").toLocalDate(),
             rs.getDate("end_date").toLocalDate(),
             rs.getObject("prepurchase_id", Integer.class),
-            rs.getInt("pickup_location_id"),
+            rs.getObject("pickup_location_id", Integer.class),
             rs.getObject("dropoff_location_id", Integer.class)
     );
 

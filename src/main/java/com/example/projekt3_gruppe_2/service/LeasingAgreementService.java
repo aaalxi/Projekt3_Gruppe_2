@@ -65,7 +65,6 @@ public class LeasingAgreementService {
             agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
         }
 
-
         //Check locations
         Location pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
         Location dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
@@ -93,6 +92,7 @@ public class LeasingAgreementService {
         if (rowsUpdate == 0){
             return "Car is not available";
         }
+        System.out.println("Rows updated: " + rowsUpdate);
         leasingAgreementRepository.createLeasingAgreement(agreement);
         return null;
     }

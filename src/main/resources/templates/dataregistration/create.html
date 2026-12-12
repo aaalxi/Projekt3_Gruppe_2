@@ -41,12 +41,12 @@
                             th:text="${customer.name + ' - ' + customer.email}">
                     </option>
                 </select>
-
+            </div>
 
             <!-- SHOWING CARS -->
             <div class="form-group">
                 <label for="frameNumber">Car</label>
-                </div>
+
                 <select id="frameNumber" name="frameNumber" required>
                     <option value="">Choose car</option>
                     <option th:each="car : ${cars}"
@@ -58,6 +58,7 @@
 
             <!--LEASING AGREEMENT TYPE -->
             <div class="form-group">
+                <small>If agreement type is: Limited the duration will be 150 days</small>
                 <label>Agreement type</label>
 
                 <div>
@@ -109,7 +110,7 @@
             <div class="form-group">
                 <label for="dropoffLocationId">Dropoff adress</label>
 
-                <select id="dropoffLocationId" th:field="*{dropoffLocationId}" required>
+                <select id="dropoffLocationId" th:field="*{dropoffLocationId}">
                     <option value="">Choose dropoff adress</option>
                     <option th:each="location : ${locations}"
                             th:value="${location.locationId}"

@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public class LeasingAgreement {
     private int agreementId;
     private int carNumber;
-    private int customerId;
+    private Integer customerId;
     private boolean isLimited;
     private boolean isClosed;
     private BigDecimal price;
@@ -16,7 +16,7 @@ public class LeasingAgreement {
     private LocalDate startDate;
     private LocalDate endDate;
     private Integer prepurchaseId;
-    private int pickupLocationId;
+    private Integer pickupLocationId;
     private Integer dropoffLocationId;
 
     public LeasingAgreement(){
@@ -24,7 +24,7 @@ public class LeasingAgreement {
 
     public LeasingAgreement(       int agreementId,
                                    int carNumber,
-                                   int customerId,
+                                   Integer customerId,
                                    boolean isLimited,
                                    boolean isClosed,
                                    BigDecimal price,
@@ -32,7 +32,7 @@ public class LeasingAgreement {
                                    LocalDate startDate,
                                    LocalDate endDate,
                                    Integer prepurchaseId,
-                                   int pickupLocationId,
+                                   Integer pickupLocationId,
                                    Integer dropoffLocationId) {
         this.agreementId = agreementId;
         this.carNumber = carNumber;
@@ -65,11 +65,11 @@ public class LeasingAgreement {
         this.carNumber = carNumber;
     }
 
-    public int getCustomerId() {
+    public Integer getCustomerId() {
         return customerId;
     }
 
-    public void setCustomerId(int customerId) {
+    public void setCustomerId(Integer customerId) {
         this.customerId = customerId;
     }
 
@@ -121,19 +121,19 @@ public class LeasingAgreement {
         this.prepurchaseId = prepurchaseId;
     }
 
-    public int getPickupLocationId() {
+    public Integer getPickupLocationId() {
         return pickupLocationId;
     }
 
-    public void setPickupLocationId(int pickupLocationId) {
+    public void setPickupLocationId(Integer pickupLocationId) {
         this.pickupLocationId = pickupLocationId;
     }
 
-    public int getDropoffLocationId() {
+    public Integer getDropoffLocationId() {
         return dropoffLocationId;
     }
 
-    public void setDropoffLocationId(int dropoffLocationId) {
+    public void setDropoffLocationId(Integer dropoffLocationId) {
         this.dropoffLocationId = dropoffLocationId;
     }
 

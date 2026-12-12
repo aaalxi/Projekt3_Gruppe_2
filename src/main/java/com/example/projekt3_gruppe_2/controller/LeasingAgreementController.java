@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 
 
 @Controller
@@ -58,18 +57,12 @@ public class LeasingAgreementController {
 
     //Ava
     @GetMapping("leasing/create")
-    public String getCreateLeasingAgreement(HttpSession session,
-                                            Model model){
+    public String showCreateLeasingAgreement(HttpSession session,
+                                             Model model){
         if (!authenticationService.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "a";
         }
-
-        //If there aren't any customers
-        /*if(customers.isEmpty()){
-            model.addAttribute("noCustomers", true);
-            return "CreateCustomer";
-        }*/
         return showCreateAgreement(session, model, new LeasingAgreement(), null);
     }
 
@@ -85,7 +78,8 @@ public class LeasingAgreementController {
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "a";
         }
-        String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber, agreementDays, locationType);
+        String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber,
+                agreementDays, locationType);
 
         if(error!=null){
             return showCreateAgreement(session, model, agreement, error);
@@ -99,16 +93,20 @@ public class LeasingAgreementController {
                                       LeasingAgreement agreement,
                                       String error){
 
-        List<LeasingAgreement> leasingAgreements = leasingAgreementService.getActiveAgreements();
-        Map <Integer, String> customersByIdMap = leasingAgreementService.getCustomerNameMap(leasingAgreements);
+        List<Customer> customers = customerService.getAllCustomers();
+        if(customers.isEmpty()){
+            model.addAttribute("noCustomers", true);
+            return "CreateCustomer";
+        }
         List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
         List<Location> locations = locationService.getAll();
 
+
         model.addAttribute("leasingAgreement", agreement);
-        model.addAttribute("customers", customersByIdMap);
+        model.addAttribute("customers", customers);
         model.addAttribute("cars", cars);
         model.addAttribute("locations", locations);
-        model.addAttribute("noCustomers", customersByIdMap.isEmpty());
+        model.addAttribute("noCustomers", customers.isEmpty());
 
         if(error!=null){
             model.addAttribute("error", error);

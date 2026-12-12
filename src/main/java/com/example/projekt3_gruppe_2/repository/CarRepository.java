@@ -6,12 +6,10 @@ import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
 import org.jspecify.annotations.Nullable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -213,9 +211,9 @@ public class CarRepository {
         jdbcTemplate.update(sql,  status.name(), frameNumber);
     }
     //Transactions won't solve it alone, this method: only one user can successfully change status
-    public int updateStatusIfLeasble(String frameNumber, CarStatus newStatus){
+    public int updateStatusIfLeaseable(String frameNumber, CarStatus newStatus){
         String sql = "UPDATE CAR SET status = ? " +
-                "WHERE frame_number = ? AND status = 'LEASABLE'";
+                "WHERE frame_number = ? AND status = 'LEASEABLE'";
         return jdbcTemplate.update(sql, newStatus.name(), frameNumber);
     }
 
