@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <link rel="stylesheet" th:href="@{/css/Details.css}">
-  <link rel="stylesheet" th:href="@{/css/CarEdit.css}">
-  <link rel="stylesheet" th:href="@{/css/User.css}">
-  <link rel="stylesheet" th:href="@{/css/navbar.css}">
-  <title>Pre-purchase Agreement</title>
+  <th:block th:replace="~{fragments/head :: common('Pre-purchase Details')}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/components/badge.css}">
+  <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
+  <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
+  <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+  <link rel="stylesheet" th:href="@{/css/components/avatar.css}">
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -17,12 +15,12 @@
 
   <!-- Header -->
   <div class="card">
-    <div class="car-header car-header-flush">
+    <div class="entity-header entity-header-flush">
       <div>
-        <h1 class="car-title">
+        <h1 class="entity-title">
           Pre-purchase agreement #<span th:text="${agreement.prePurchaseId}"></span>
         </h1>
-        <p class="car-trim">
+        <p class="entity-trim">
           <span th:if="${car != null}" th:text="${car.brand + ' ' + car.model}"></span>
           <span th:if="${car == null}">Car no. <span th:text="${agreement.carNumber}"></span></span>
           ·
@@ -63,7 +61,7 @@
   </div>
 
   <!-- Customer + Car -->
-  <div class="edit-layout">
+  <div class="card-grid">
     <div class="card">
       <h2>Customer</h2>
       <div class="user-identity">
@@ -102,7 +100,7 @@
   </div>
 
   <!-- Agreement + linked lease -->
-  <div class="edit-layout">
+  <div class="card-grid">
     <div class="card">
       <h2>Car</h2>
       <p class="empty" th:if="${car == null}">Car information not available.</p>

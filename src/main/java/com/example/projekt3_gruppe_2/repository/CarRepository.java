@@ -11,7 +11,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -211,6 +210,21 @@ public class CarRepository {
     public void updateCarStatusByFrameNumber(String frameNumber, CarStatus status) {
         String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
         jdbcTemplate.update(sql,  status.name(), frameNumber);
+    }
+
+    // Jesper - Skifter kun status, hvis bilen stadig har den forventede nuværende status.
+    public int transitionCarStatusByFrameNumber(String frameNumber, CarStatus currentStatus, CarStatus newStatus) {
+        String sql = "UPDATE Car SET status = ? WHERE frame_number = ? AND status = ?";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, newStatus.name());
+            statement.setString(2, frameNumber);
+            statement.setString(3, currentStatus.name());
+            return statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not transition car status", exception);
+        }
     }
 
     //Ava,

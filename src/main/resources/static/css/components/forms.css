@@ -1,0 +1,97 @@
+/* All the form css */
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Fields below each other instead of side by side */
+.form-row-stacked {
+    flex-direction: column;
+}
+
+.form-row-stacked > .form-group {
+    flex: none;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-group > label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Text-like controls (not radio/checkbox or hidden) */
+:is(input, select):not([type="radio"], [type="checkbox"], [type="hidden"]) {
+    height: 40px;
+    padding: 0 8px;
+    border: 1px solid var(--color-input-border);
+    background: var(--color-input-bg);
+    font: inherit;
+}
+
+.form-group :is(input, select):not([type="radio"], [type="checkbox"]) {
+    width: 100%;
+}
+
+/* Dropdown with secondary button */
+.select-action {
+    display: flex;
+    gap: 8px;
+}
+
+.select-action select {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 24px;
+}
+
+/* Cancel on the left, button on the right */
+.form-actions-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Diming the controls, if disabled */
+:is(input, select, button):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-group {
+        min-width: 0;
+    }
+
+    .form-actions .btn,
+    .card form .btn {
+        width: 100%;
+    }
+
+    .form-actions-split {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 12px;
+    }
+}
