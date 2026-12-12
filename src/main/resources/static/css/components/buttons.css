@@ -10,7 +10,7 @@
     text-decoration: none;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
     background: var(--color-primary-hover);
 }
 
@@ -33,7 +33,7 @@
     cursor: pointer;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
     background: var(--color-row-hover);
 }
 

@@ -74,6 +74,16 @@
     cursor: not-allowed;
 }
 
+/* Label of a disabled field */
+.form-group:has(:is(input, select):disabled) > label {
+    opacity: 0.5;
+}
+
+/* Heading inside a disabled fieldset ("2. Car details") */
+fieldset:disabled h2 {
+    opacity: 0.5;
+}
+
 @media (max-width: 700px) {
     .form-row {
         flex-direction: column;
