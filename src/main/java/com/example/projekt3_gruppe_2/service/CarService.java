@@ -101,5 +101,7 @@ public class CarService {
         return carRepository.getCarByCarNumber(carNumber);
     }
 
-
+    public int updateStatusIfLeasable(String frameNumber, CarStatus newStatus){
+        return carRepository.updateStatusIfLeaseable(frameNumber, newStatus);
+    }
 }

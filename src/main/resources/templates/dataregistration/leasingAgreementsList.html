@@ -34,16 +34,15 @@
     <div class="card">
         <h1>Overview of agreements</h1>
         <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
-        <div class="card">
-            <h1>Overview of agreements</h1>
 
+        <div class="card">
             <table th:unless="${#lists.isEmpty(leasingAgreements)}">
                 <thead>
                 <tr>
                     <th>Frame number</th>
                     <th>Customer</th>
-                    <th>Start date &#xf073;</th>
-                    <th>End date &#128197;</th>
+                    <th>Start date</th>
+                    <th>End date</th>
                     <th>Status</th>
                 </tr>
                 </thead>
@@ -51,34 +50,39 @@
                 <tbody>
                 <tr th:each="agreement : ${leasingAgreements}"
                     th:classappend="${agreement.endDate.isBefore(today)} ? 'overdue' : ''">
-                    <td>
-                        <a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${agreement.carNumber}"></a>
+
+                <!-- FIND FRAME NUMBER -->
+                    <td><a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}">
+                        <span th:each="car : ${cars}"
+                        th:if="${car.carNumber == agreement.carNumber}"
+                        th:text="${car.frameNumber}">
+                        </span></a>
                     </td>
 
                     <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${customerNameMap[agreement.agreementId]}"></a>
-                    </td>
-
-
-                    <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${agreement.startDate}"></a>
+                       <span th:each="customer : ${customers}"
+                       th:if="${customer.customerId == agreement.customerId}"
+                       th:text="${customer.name}">
+                       </span>
                     </td>
 
                     <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${agreement.endDate}"></a>
+                        <span th:text="${agreement.startDate}"></span>
                     </td>
 
                     <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${carStatusMap[agreement.agreementId]}"></a>
+                        <span th:text="${agreement.endDate}"></span>
+                    </td>
+
+                    <td>
+                        <span th:each="car : ${cars}"
+                        th:if="${car.carNumber == agreement.carNumber}"
+                        th:text="${car.status}"></span>
                     </td>
 
                     <td>
                         <span th:if="${agreement.endDate.isBefore(today)}">OVERDUE</span>
+                        <span th:unless="${agreement.endDate.isBefore(today)}">ACTIVE</span>
                     </td>
                 </tr>
                 </tbody>

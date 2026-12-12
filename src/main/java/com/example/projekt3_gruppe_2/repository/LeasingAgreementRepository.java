@@ -18,16 +18,16 @@ public class LeasingAgreementRepository {
     private final RowMapper<LeasingAgreement> leasingAgreementRowMapper = (rs, rowNum) ->
     new LeasingAgreement(rs.getInt("agreement_id"),
             rs.getInt("car_number"),
-            rs.getInt("customer_id"),
+            rs.getObject("customer_id", Integer.class),
             rs.getBoolean("is_limited"),
             rs.getBoolean("is_closed"),
             rs.getBigDecimal("price"),
             rs.getInt("maximum_kilometers"),
             rs.getDate("start_date").toLocalDate(),
             rs.getDate("end_date").toLocalDate(),
-            rs.getInt("prepurchase_id"),
-            rs.getInt("pickup_location_id"),
-            rs.getInt("dropoff_location_id")
+            rs.getObject("prepurchase_id", Integer.class),
+            rs.getObject("pickup_location_id", Integer.class),
+            rs.getObject("dropoff_location_id", Integer.class)
     );
 
     //Ava, constructor injection
@@ -36,11 +36,11 @@ public class LeasingAgreementRepository {
     }
 
     //Ava, THE .UPDATE RETURNS NUMBERS OF ROWS AFFECTED
-    public int createLeasingAgreement(LeasingAgreement leasingAgreement){
+    public void createLeasingAgreement(LeasingAgreement leasingAgreement){
         String sql ="INSERT INTO LeasingAgreement (car_number, customer_id, is_limited, is_closed, price, maximum_kilometers," +
                 "start_date, end_date, prepurchase_id, pickup_location_id, dropoff_location_id)" +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)";
-        return jdbcTemplate.update(sql,
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+         jdbcTemplate.update(sql,
                 leasingAgreement.getCarNumber(),
                 leasingAgreement.getCustomerId(),
                 leasingAgreement.isLimited(),
@@ -49,6 +49,7 @@ public class LeasingAgreementRepository {
                 leasingAgreement.getMaximumKilometers(),
                 leasingAgreement.getStartDate(),
                 leasingAgreement.getEndDate(),
+                leasingAgreement.getPrepurchaseId(),
                 leasingAgreement.getPickupLocationId(),
                 leasingAgreement.getDropoffLocationId());
     }
@@ -56,9 +57,13 @@ public class LeasingAgreementRepository {
     //Ava method returns one object/one row
     public LeasingAgreement getById (int agreementId){
         String sql = "SELECT * FROM LeasingAgreement WHERE agreement_id = ?";
-        return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, agreementId);
-    }
+        try{
+            return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, agreementId);
+        }catch (EmptyResultDataAccessException e){
+            return null;
+        }
 
+    }
     //Ava
     public List<LeasingAgreement> getAll(){
         String sql = "SELECT * FROM LeasingAgreement";
@@ -91,28 +96,21 @@ public class LeasingAgreementRepository {
                 "WHERE agreement_id = ?";
         return jdbcTemplate.update(sql, agreement.getCarNumber(), agreement.getCustomerId(),
                 agreement.isLimited(), agreement.isClosed(), agreement.getPrice(), agreement.getMaximumKilometers(),
-                agreement.getStartDate(), agreement.getEndDate(), agreement.getPrepurchase_id(),
+                agreement.getStartDate(), agreement.getEndDate(), agreement.getPrepurchaseId(),
                 agreement.getPickupLocationId(), agreement.getDropoffLocationId(), agreement.getAgreementId());
     }
 
-    public int updateEndDate(int agreementId, LocalDate endDate){
-        String sql="UPDATE Leasingagreement SET end_date = ?" +
+    public void updateEndDate(int agreementId, LocalDate endDate){
+        String sql="UPDATE Leasingagreement SET end_date = ? " +
                 "WHERE agreement_id = ?";
-        return jdbcTemplate.update(sql, endDate, agreementId);
+        jdbcTemplate.update(sql, endDate, agreementId);
     }
 
-    public int endAgreement(int agreementId){
+    public void endAgreement(int agreementId){
         String sql ="UPDATE LeasingAgreement SET is_closed = TRUE " +
                 "WHERE agreement_id = ?";
-        return jdbcTemplate.update(sql, agreementId);
+        jdbcTemplate.update(sql, agreementId);
     }
-
-    public boolean isClosed(int agreementId){
-        String sql="SELECT is_closed FROM LeasingAgreement " +
-                "WHERE agreement_id = ?";
-        return jdbcTemplate.queryForObject(sql, Boolean.class);
-    }
-
 
     // Nicklas
     public List<LeasingAgreement> getActiveAgreements(){
