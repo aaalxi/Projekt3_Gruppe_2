@@ -48,7 +48,6 @@ public class LeasingAgreement {
         this.dropoffLocationId = dropoffLocationId;
     }
 
-
     public int getAgreementId() {
         return agreementId;
     }

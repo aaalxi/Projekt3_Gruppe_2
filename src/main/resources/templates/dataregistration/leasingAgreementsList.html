@@ -51,7 +51,7 @@
                 <tr th:each="agreement : ${leasingAgreements}"
                     th:classappend="${agreement.endDate.isBefore(today)} ? 'overdue' : ''">
 
-                <!-- FIND FRAME NUMBER -->
+                <!-- FIND FRAME NUMBER, CLICK-LINK HERE TO EDIT AGREEMENT -->
                     <td><a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}">
                         <span th:each="car : ${cars}"
                         th:if="${car.carNumber == agreement.carNumber}"

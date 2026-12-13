@@ -210,7 +210,7 @@ public class CarRepository {
         String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
         jdbcTemplate.update(sql,  status.name(), frameNumber);
     }
-    //Transactions won't solve it alone, this method: only one user can successfully change status
+    //Ava: transactions won't solve it alone, this method: only one user can successfully change status
     public int updateStatusIfLeaseable(String frameNumber, CarStatus newStatus){
         String sql = "UPDATE CAR SET status = ? " +
                 "WHERE frame_number = ? AND status = 'LEASEABLE'";
