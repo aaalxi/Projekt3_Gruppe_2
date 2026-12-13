@@ -232,6 +232,21 @@ public class CarRepository {
         }
     }
 
+    // Jesper - Skifter kun status, hvis bilen stadig har den forventede nuværende status.
+    public int transitionCarStatusByFrameNumber(String frameNumber, CarStatus currentStatus, CarStatus newStatus) {
+        String sql = "UPDATE Car SET status = ? WHERE frame_number = ? AND status = ?";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, newStatus.name());
+            statement.setString(2, frameNumber);
+            statement.setString(3, currentStatus.name());
+            return statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not transition car status", exception);
+        }
+    }
+
     //Ava,
     public Car getCarByCarNumber(int carNumber) {
         String sql = """

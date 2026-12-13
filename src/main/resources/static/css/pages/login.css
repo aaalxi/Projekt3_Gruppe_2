@@ -1,0 +1,5 @@
+/* Narrow, centred column with extra space at the top */
+.container-narrow {
+    --container-width: 480px;
+    margin-top: 40px;
+}
