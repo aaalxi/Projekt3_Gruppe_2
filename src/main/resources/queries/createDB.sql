@@ -6,30 +6,22 @@ CREATE DATABASE Projekt3_Gruppe_2_db;
         USE Projekt3_Gruppe_2_db;
                                 -- DO NOT AUTO FORMAT THIS, I'VE USED TIME FORMATTING ;'D --
 -- JUST DROPPING TO SHOW THE SEQUENCE --
+DROP TABLE IF EXISTS Damage;
+DROP TABLE IF EXISTS ConditionReport;
+DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS LeasingAgreement;
 DROP TABLE IF EXISTS Prepurchase;
 DROP TABLE IF EXISTS Customer;
 DROP TABLE IF EXISTS Location;
 DROP TABLE IF EXISTS StreetName;
 DROP TABLE IF EXISTS Town;
-DROP TABLE IF EXISTS Car;
 DROP TABLE IF EXISTS TrimLevelEquipment;
 DROP TABLE IF EXISTS Equipment;
 DROP TABLE IF EXISTS TrimLevel;
 DROP TABLE IF EXISTS CarModel;
 DROP TABLE IF EXISTS Brand;
-DROP TABLE IF EXISTS User;
 
 
--- STANDALONE TABLE --
-CREATE TABLE User
-(
-    user_id              INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
-    username             VARCHAR(50)  NOT NULL UNIQUE,
-    password_hashed      VARCHAR(255) NOT NULL,
-    role                 ENUM ('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
-);
--- WILLIAM --
 CREATE TABLE Brand
 (
     brand_id             INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
@@ -166,6 +158,14 @@ CREATE TABLE LeasingAgreement
         REFERENCES Prepurchase(prepurchase_id, customer_id, car_number),
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
     CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id)
+);
+
+CREATE TABLE User
+(
+    user_id              INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
+    username             VARCHAR(50)  NOT NULL UNIQUE,
+    password_hashed      VARCHAR(255) NOT NULL,
+    role                 ENUM ('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
 );
 
 CREATE TABLE ConditionReport
