@@ -1,0 +1,24 @@
+/* the class suffix is the enum value (Thymeleaf: 'badge-' + status) */
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    color: var(--color-text-inverse);
+    background: var(--color-text-muted);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* Car status */
+.badge-LEASEABLE   { background: var(--color-status-leaseable); }
+.badge-LEASED      { background: var(--color-status-leased); }
+.badge-MAINTENANCE { background: var(--color-status-maintenance); }
+.badge-SELLABLE    { background: var(--color-status-sellable); }
+.badge-SOLD        { background: var(--color-status-sold); }
+
+/* User role */
+.badge-ADMIN              { background: var(--color-role-admin); }
+.badge-DATA_REGISTRATION  { background: var(--color-role-data); }
+.badge-DAMAGE_AND_REPAIR  { background: var(--color-role-repair); }
+.badge-BUISNESS_DEVELOPER { background: var(--color-role-business); }

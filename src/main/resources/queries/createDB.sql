@@ -6,30 +6,22 @@ CREATE DATABASE Projekt3_Gruppe_2_db;
         USE Projekt3_Gruppe_2_db;
                                 -- DO NOT AUTO FORMAT THIS, I'VE USED TIME FORMATTING ;'D --
 -- JUST DROPPING TO SHOW THE SEQUENCE --
+DROP TABLE IF EXISTS Damage;
+DROP TABLE IF EXISTS ConditionReport;
+DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS LeasingAgreement;
 DROP TABLE IF EXISTS Prepurchase;
 DROP TABLE IF EXISTS Customer;
 DROP TABLE IF EXISTS Location;
 DROP TABLE IF EXISTS StreetName;
 DROP TABLE IF EXISTS Town;
-DROP TABLE IF EXISTS Car;
 DROP TABLE IF EXISTS TrimLevelEquipment;
 DROP TABLE IF EXISTS Equipment;
 DROP TABLE IF EXISTS TrimLevel;
 DROP TABLE IF EXISTS CarModel;
 DROP TABLE IF EXISTS Brand;
-DROP TABLE IF EXISTS User;
 
 
--- STANDALONE TABLE --
-CREATE TABLE User
-(
-    user_id              INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
-    username             VARCHAR(50)  NOT NULL UNIQUE,
-    password_hashed      VARCHAR(255) NOT NULL,
-    role                 ENUM ('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
-);
--- WILLIAM --
 CREATE TABLE Brand
 (
     brand_id             INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
@@ -128,7 +120,7 @@ CREATE TABLE Customer
     phone_number        VARCHAR(255)     NOT NULL                    -- THIS ONE NEEDS TO BE REMOVED FOR WHITESPACE --
 );
 
--- CHILD TABLE  , REMOVED LEASINGAGREEMENT_ID--
+-- CHILD TABLE --
 CREATE TABLE Prepurchase
 (
     prepurchase_id           INT AUTO_INCREMENT PRIMARY KEY,          -- PK --
@@ -138,7 +130,9 @@ CREATE TABLE Prepurchase
     car_number               INT             NOT NULL,                -- FK --
 
     CONSTRAINT fk_prepurchase_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
-    CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
+    CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number),
+    -- COMPOSITE FK --
+    CONSTRAINT uq_prepurchase_match UNIQUE (prepurchase_id, customer_id, car_number)
 );
 
 -- CHILD TABLE --
@@ -149,19 +143,29 @@ CREATE TABLE LeasingAgreement
     customer_id             INT NOT NULL,                              -- FK --
     is_limited              BOOLEAN NOT NULL,
     is_closed               BOOLEAN NOT NULL DEFAULT FALSE,
-    price                   DECIMAL(7,2) NOT NULL,
+    price                   DECIMAL(12,2) NOT NULL,
     maximum_kilometers      INT NOT NULL,
     start_date              DATE NOT NULL,
     end_date                DATE NOT NULL,
-    prepurchase_id          INT NULL,                                  -- FK --
+    prepurchase_id          INT NULL UNIQUE,             -- FK NULLABLE --
     pickup_location_id      INT NOT NULL,                              -- FK --
-    dropoff_location_id     INT NULL,                                  -- FK, CONSIDER HAVE THIS NULL --
+    dropoff_location_id     INT NULL,                                  -- FK NULLABLE --
 
+    CONSTRAINT fk_leasing_car FOREIGN KEY (car_number) REFERENCES Car (car_number),
     CONSTRAINT fk_leasing_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
-    CONSTRAINT fk_leasing_prepurchase FOREIGN KEY (prepurchase_id) REFERENCES Prepurchase (prepurchase_id),
+    -- COMPOSITE FK --
+    CONSTRAINT fk_leasing_prepurchase_match FOREIGN KEY (prepurchase_id, customer_id, car_number)
+        REFERENCES Prepurchase(prepurchase_id, customer_id, car_number),
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
-    CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id),
-    CONSTRAINT fk_leasing_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
+    CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id)
+);
+
+CREATE TABLE User
+(
+    user_id              INT AUTO_INCREMENT PRIMARY KEY,             -- PK --
+    username             VARCHAR(50)  NOT NULL UNIQUE,
+    password_hashed      VARCHAR(255) NOT NULL,
+    role                 ENUM ('ADMIN', 'DATA_REGISTRATION','DAMAGE_AND_REPAIR', 'BUSINESS_DEVELOPER') NOT NULL
 );
 
 CREATE TABLE ConditionReport

@@ -81,9 +81,7 @@ public class PrePurchaseController {
             return "redirect:/prepurchase";
         }
 
-        Customer customer = customerService.getAllCustomers().stream()
-                .filter(c -> c.getCustomerId() == agreement.getCustomerId())
-                .findFirst().orElse(null);
+        Customer customer = customerService.getCustomerById(agreement.getCustomerId());
 
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
 

@@ -1,9 +1,4 @@
-/* Header uden streg og ekstra luft, når den står alene i et kort */
-.car-header-flush {
-    margin-bottom: 0;
-}
-
-/* Statusflow: de fem trin ved siden af hinanden */
+/* Status flow: the steps side by side, current one highlighted */
 .status-flow {
     display: flex;
     flex-wrap: wrap;
@@ -23,7 +18,7 @@
     letter-spacing: 0.05em;
 }
 
-/* Pil mellem trinene */
+/* Arrow between the steps */
 .status-step:not(:last-child)::after {
     content: "→";
     position: absolute;
@@ -37,12 +32,4 @@
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-text-inverse);
-}
-
-/* To kort ved siden af hinanden, under hinanden på små skærme */
-.edit-layout {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-    gap: 20px;
-    align-items: start;
 }

@@ -1,55 +1,114 @@
 package com.example.projekt3_gruppe_2.controller;
 
-import com.example.projekt3_gruppe_2.model.CarStatus;
-import com.example.projekt3_gruppe_2.model.LeasingAgreement;
-import com.example.projekt3_gruppe_2.service.AuthenticationService;
-import com.example.projekt3_gruppe_2.service.CarService;
-import com.example.projekt3_gruppe_2.service.LeasingAgreementService;
+import com.example.projekt3_gruppe_2.model.*;
+import com.example.projekt3_gruppe_2.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
+
 
 @Controller
 public class LeasingAgreementController {
-
     private final LeasingAgreementService leasingAgreementService;
     private final AuthenticationService authenticationService;
     private final CarService carService;
-
-
-
+    private final CustomerService customerService;
+    private final LocationService locationService;
+    //Autowired, dependency / constructor injection Spring
     public LeasingAgreementController(LeasingAgreementService leasingAgreementService,
                                       AuthenticationService authenticationService,
-                                      CarService carService){
+                                      CarService carService,
+                                      CustomerService customerService,
+                                      LocationService locationService){
         this.leasingAgreementService=leasingAgreementService;
         this.authenticationService=authenticationService;
         this.carService=carService;
+        this.customerService=customerService;
+        this.locationService=locationService;
     }
-
+    //Ava
     @GetMapping("/leasing")
-    public String getLeasingAgreements (HttpSession session,
-                           Model model){
+    public String showLeasingAgreementsList(HttpSession session,
+                                            Model model){
         if (!authenticationService.canSeeLeasing(session)){
-            model.addAttribute("Not allowed access to: Can see leasing");
+            model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "a";
         }
-        List<LeasingAgreement> leasingAgreements = leasingAgreementService.getActiveAgreements();
-
-        model.addAttribute("leasingAgreements" , leasingAgreements);
-        model.addAttribute("carStatusMap", leasingAgreementService.getCarStatusMap());
-        model.addAttribute("customerNameMap", leasingAgreementService.getCustomerNameMap());
+        List<Car> cars = carService.getAllCars(null, null, null);
+        model.addAttribute("leasingAgreements" , leasingAgreementService.getActiveAgreements());
+        model.addAttribute("customers", customerService.getAllCustomers());
+        model.addAttribute("cars", cars);
+        model.addAttribute("locations", locationService.getAll());
         model.addAttribute("today", LocalDate.now());
         authenticationService.buildNav(session, model);
         return "dataregistration/leasingAgreementsList";
     }
 
+    //Ava
     @GetMapping("leasing/create")
-    public String getCreateLeasingAgreement(){
+    public String showCreateLeasingAgreement(HttpSession session,
+                                             Model model){
+        if (!authenticationService.canSeeLeasing(session)){
+            model.addAttribute("error", "Not allowed access to: Leasing-agreements");
+            return "a";
+        }
+        return showCreateAgreement(session, model, new LeasingAgreement(), null);
+    }
+
+    //Ava
+    @PostMapping("leasing/create")
+    public String postCreateLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
+                                             @RequestParam String frameNumber,
+                                             @RequestParam(required = false) Integer agreementDays,
+                                             @RequestParam String locationType,
+                                             HttpSession session,
+                                             Model model){
+        if(!authenticationService.canSeeLeasing(session)){
+            model.addAttribute("error", "Not allowed access to: Leasing-agreements");
+            return "a";
+        }
+        String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber,
+                agreementDays, locationType);
+
+        if(error!=null){
+            return showCreateAgreement(session, model, agreement, error);
+        }
+        return "redirect:/leasing";
+    }
+
+    //Helper method to PostMapping("leasing/create")
+    public String showCreateAgreement(HttpSession session,
+                                      Model model,
+                                      LeasingAgreement agreement,
+                                      String error){
+
+        List<Customer> customers = customerService.getAllCustomers();
+        if(customers.isEmpty()){
+            model.addAttribute("noCustomers", true);
+            return "CreateCustomer";
+        }
+        List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
+        List<Location> locations = locationService.getAll();
+
+
+        model.addAttribute("leasingAgreement", agreement);
+        model.addAttribute("customers", customers);
+        model.addAttribute("cars", cars);
+        model.addAttribute("locations", locations);
+        model.addAttribute("noCustomers", customers.isEmpty());
+
+        if(error!=null){
+            model.addAttribute("error", error);
+            return "dataregistration/create";
+        }
+        authenticationService.buildNav(session, model);
         return "dataregistration/create";
     }
 

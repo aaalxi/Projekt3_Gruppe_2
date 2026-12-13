@@ -1,0 +1,5 @@
+/* Row whose end date has passed (class set by th:classappend) */
+tbody tr.overdue td,
+tbody tr.overdue td > a {
+    color: var(--color-error);
+}

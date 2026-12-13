@@ -9,6 +9,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public class LocationRepository {
@@ -68,30 +70,37 @@ public class LocationRepository {
         }
     }
 
-    public Location getDsLocation() {
-        return getLocationByFlags(true, false);
-    }
+    public List<Location> getAllLocationByFlags(boolean isDS, boolean isFDM) {
+        String sql = LOCATION_SELECT + " WHERE l.isDS = ? AND l.isFDM = ?";
+        List<Location> locations = new ArrayList<>();
 
-    public Location getFdmLocation() {
-        return getLocationByFlags(false, true);
-    }
-
-    public Location getRegularLocation() {
-        return getLocationByFlags(false, false);
-    }
-
-    public Location getLocationByFlags(boolean isDS, boolean isFDM) {
-        String sql = LOCATION_SELECT + " WHERE l.isDS = ? AND l.isFDM = ? LIMIT 1";
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setBoolean(1, isDS);
             statement.setBoolean(2, isFDM);
             try (ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next() ? mapLocation(resultSet) : null;
+
+               while(resultSet.next()){
+                   locations.add(mapLocation(resultSet));
+               }
             }
+            return locations;
         } catch (SQLException exception) {
             throw new IllegalStateException("Could not get location by branch flags", exception);
         }
+    }
+
+
+    public List<Location> getAllDsLocation() {
+        return getAllLocationByFlags(true, false);
+    }
+
+    public List<Location> getFdmAllLocation() {
+        return getAllLocationByFlags(false, true);
+    }
+
+    public List<Location> getAllRegularLocation() {
+        return getAllLocationByFlags(false, false);
     }
 
     private Location mapLocation(ResultSet resultSet) throws SQLException {
@@ -104,4 +113,21 @@ public class LocationRepository {
                 resultSet.getString("street_number")
         );
     }
+    public List<Location> getAll(){
+        String sql=LOCATION_SELECT;
+        List<Location> locations = new ArrayList<>();
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement stmt = connection.prepareStatement(sql)){
+            try(ResultSet rs = stmt.executeQuery()){
+                while(rs.next()){
+                    locations.add(mapLocation(rs));
+                }
+            }
+            return locations;
+        } catch (SQLException e){
+            throw new IllegalArgumentException("Could not get all locations", e);
+        }
+    }
+
+
 }

@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Delete User</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="stylesheet" th:href="@{/css/Details.css}">
-    <link rel="stylesheet" th:href="@{/css/User.css}">
-    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <th:block th:replace="~{fragments/head :: common('User Delete')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/badge.css}">
+    <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+    <link rel="stylesheet" th:href="@{/css/components/avatar.css}">
 </head>
 <body>
 
@@ -20,13 +19,13 @@
 
     <!-- Header card: avatar, username and role -->
     <div class="card">
-        <div class="car-header car-header-flush">
+        <div class="entity-header entity-header-flush">
             <div class="user-identity">
                 <span class="avatar"
                       th:text="${#strings.toUpperCase(#strings.substring(user.username, 0, 1))}">U</span>
                 <div>
-                    <h2 class="car-title" th:text="${user.username}">Username</h2>
-                    <p class="car-trim" th:text="'User id ' + ${user.userId}">User id</p>
+                    <h2 class="entity-title" th:text="${user.username}">Username</h2>
+                    <p class="entity-trim" th:text="'User id ' + ${user.userId}">User id</p>
                 </div>
             </div>
             <span class="badge"
@@ -36,7 +35,7 @@
     </div>
 
     <!-- Two columns: details and danger zone -->
-    <div class="edit-layout">
+    <div class="card-grid">
         <div class="card">
             <h2>User information</h2>
             <dl class="info-grid info-grid-single">

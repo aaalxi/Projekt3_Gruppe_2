@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Show leasing agreements</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <th:block th:replace="~{fragments/head :: common('Leasing List')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/table.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/leasing-list.css}">
 </head>
-
+<!--Ava -->
 
 <body>
 <header>
@@ -26,24 +24,24 @@
 
     <div class="card">
         <h2>Search filter</h2>
-
-
-
+        <!-- SEARCH IS MISSING IF WE WANT THAT IN THIS SPRINT -->
     </div>
 
-        <p th:if="${error}" th:text="${error}"></p>
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <div class="card">
+        <h1>Overview of agreements</h1>
+        <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
 
         <div class="card">
-            <h1>Overview of agreements</h1>
-            <p class="empty" th:if="${#lists.isEmpty(leasingAgreements)}">No leasing agreements in DB</p>
-
             <table th:unless="${#lists.isEmpty(leasingAgreements)}">
                 <thead>
                 <tr>
                     <th>Frame number</th>
                     <th>Customer</th>
-                    <th>Start date &#xf073;</th>
-                    <th>End date &#128197;</th>
+                    <th>Limited</th>
+                    <th>Start date</th>
+                    <th>End date</th>
                     <th>Status</th>
                 </tr>
                 </thead>
@@ -51,34 +49,46 @@
                 <tbody>
                 <tr th:each="agreement : ${leasingAgreements}"
                     th:classappend="${agreement.endDate.isBefore(today)} ? 'overdue' : ''">
-                    <td>
-                        <a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
-                        th:text="${agreement.carNumber}"></a>
+
+                <!-- FIND FRAME NUMBER, CLICK-LINK HERE TO EDIT AGREEMENT -->
+                    <td><a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}">
+                        <span th:each="car : ${cars}"
+                        th:if="${car.carNumber == agreement.carNumber}"
+                        th:text="${car.frameNumber}">
+                        </span></a>
                     </td>
 
                     <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                        th:text="${customerNameMap[agreement.agreementId]}"></a>
-                    </td>
-
-
-                    <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${agreement.startDate}"></a>
+                       <span th:each="customer : ${customers}"
+                       th:if="${customer.customerId == agreement.customerId}"
+                       th:text="${customer.name}">
+                       </span>
                     </td>
 
                     <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${agreement.endDate}"></a>
+                        <span th:if="${agreement.limited}"
+                                th:text="Yes"></span>
+                        <span th:unless="${agreement.limited}"
+                        th:text="No"></span>
                     </td>
 
                     <td>
-                        <a th:href="@{leasing/{id}/edit(id=${agreement.agreementId})}"
-                           th:text="${carStatusMap[agreement.agreementId]}"></a>
+                        <span th:text="${agreement.startDate}"></span>
+                    </td>
+
+                    <td>
+                        <span th:text="${agreement.endDate}"></span>
+                    </td>
+
+                    <td>
+                        <span th:each="car : ${cars}"
+                        th:if="${car.carNumber == agreement.carNumber}"
+                        th:text="${car.status}"></span>
                     </td>
 
                     <td>
                         <span th:if="${agreement.endDate.isBefore(today)}">OVERDUE</span>
+                        <span th:unless="${agreement.endDate.isBefore(today)}">ACTIVE</span>
                     </td>
                 </tr>
                 </tbody>

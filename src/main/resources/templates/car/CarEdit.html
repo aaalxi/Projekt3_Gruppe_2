@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <link rel="stylesheet" th:href="@{/css/Details.css}">
-  <link rel="stylesheet" th:href="@{/css/CarEdit.css}">
-  <link rel="stylesheet" th:href="@{/css/navbar.css}">
-  <title>Edit Car</title>
+  <th:block th:replace="~{fragments/head :: common('Car Edit')}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/components/badge.css}">
+  <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
+  <link rel="stylesheet" th:href="@{/css/components/forms.css}">
+  <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+  <link rel="stylesheet" th:href="@{/css/pages/car-edit.css}">
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -20,10 +19,10 @@
 
   <!-- Header card: name, trim level and current status -->
   <div class="card">
-    <div class="car-header car-header-flush">
+    <div class="entity-header entity-header-flush">
       <div>
-        <h2 class="car-title" th:text="${car.brand + ' ' + car.model}">Brand Model</h2>
-        <p class="car-trim" th:text="${car.trimLevel}">Trim level</p>
+        <h2 class="entity-title" th:text="${car.brand + ' ' + car.model}">Brand Model</h2>
+        <p class="entity-trim" th:text="${car.trimLevel}">Trim level</p>
       </div>
       <span class="badge"
             th:classappend="'badge-' + ${car.status}"
@@ -41,7 +40,7 @@
   </div>
 
   <!-- Two columns: summary and form -->
-  <div class="edit-layout">
+  <div class="card-grid">
     <div class="card">
       <h2>Car information</h2>
       <dl class="info-grid info-grid-single">

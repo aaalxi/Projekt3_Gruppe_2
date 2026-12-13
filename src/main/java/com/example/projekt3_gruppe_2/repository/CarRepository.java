@@ -6,11 +6,10 @@ import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
 import org.jspecify.annotations.Nullable;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -20,13 +19,13 @@ import java.util.List;
 
 @Repository
 public class CarRepository {
-
-    @Autowired
-    DataSource dataSource;
+    private final DataSource dataSource;
+    private final JdbcTemplate jdbcTemplate;
 
     // Jesper - DataSource opretter en databaseforbindelse til hver repository-operation.
-    public CarRepository(DataSource dataSource) {
+    public CarRepository(DataSource dataSource, JdbcTemplate jdbcTemplate) {
         this.dataSource = dataSource;
+        this.jdbcTemplate=jdbcTemplate;
     }
 
     // Jesper - Gemmer bilens trimniveau-id; brand og model gemmes ikke direkte på bilen.
@@ -205,16 +204,46 @@ public class CarRepository {
         }
     }
 
+    //Ava: this method need to use same JdbcTemplate as LeasingAgreement,
+    // to avoid locking (transactional (jdbc) / connection (datasource))
     public void updateCarStatusByFrameNumber(String frameNumber, CarStatus status) {
         String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
+        jdbcTemplate.update(sql,  status.name(), frameNumber);
+    }
+    //Ava: transactions won't solve it alone, this method: only one user can successfully change status
+    public int updateStatusIfLeaseable(String frameNumber, CarStatus newStatus){
+        String sql = "UPDATE CAR SET status = ? " +
+                "WHERE frame_number = ? AND status = 'LEASEABLE'";
+        return jdbcTemplate.update(sql, newStatus.name(), frameNumber);
+    }
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, status.name());   // enum -> text, e.g. "MAINTENANCE"
-            ps.setString(2, frameNumber);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Could not update car status", e);
+    // Jesper - Skifter kun status, hvis bilen stadig har den forventede nuværende status.
+    public int transitionCarStatusByFrameNumber(String frameNumber, CarStatus currentStatus, CarStatus newStatus) {
+        String sql = "UPDATE Car SET status = ? WHERE frame_number = ? AND status = ?";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, newStatus.name());
+            statement.setString(2, frameNumber);
+            statement.setString(3, currentStatus.name());
+            return statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not transition car status", exception);
+        }
+    }
+
+    // Jesper - Skifter kun status, hvis bilen stadig har den forventede nuværende status.
+    public int transitionCarStatusByFrameNumber(String frameNumber, CarStatus currentStatus, CarStatus newStatus) {
+        String sql = "UPDATE Car SET status = ? WHERE frame_number = ? AND status = ?";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, newStatus.name());
+            statement.setString(2, frameNumber);
+            statement.setString(3, currentStatus.name());
+            return statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not transition car status", exception);
         }
     }
 

@@ -8,31 +8,32 @@ import java.time.LocalDate;
 public class LeasingAgreement {
     private int agreementId;
     private int carNumber;
-    private int customerId;
+    private Integer customerId;
     private boolean isLimited;
     private boolean isClosed;
     private BigDecimal price;
     private int maximumKilometers;
     private LocalDate startDate;
     private LocalDate endDate;
-    private int prepurchase_id;
-    private int pickupLocationId;
-    private int dropoffLocationId;
+    private Integer prepurchaseId;
+    private Integer pickupLocationId;
+    private Integer dropoffLocationId;
 
-
+    public LeasingAgreement(){
+    }
 
     public LeasingAgreement(       int agreementId,
                                    int carNumber,
-                                   int customerId,
+                                   Integer customerId,
                                    boolean isLimited,
                                    boolean isClosed,
                                    BigDecimal price,
                                    int maximumKilometers,
                                    LocalDate startDate,
                                    LocalDate endDate,
-                                   int prepurchase_id,
-                                   int pickupLocationId,
-                                   int dropoffLocationId) {
+                                   Integer prepurchaseId,
+                                   Integer pickupLocationId,
+                                   Integer dropoffLocationId) {
         this.agreementId = agreementId;
         this.carNumber = carNumber;
         this.customerId = customerId;
@@ -42,11 +43,10 @@ public class LeasingAgreement {
         this.maximumKilometers = maximumKilometers;
         this.startDate = startDate;
         this.endDate = endDate;
-        this.prepurchase_id = prepurchase_id;
+        this.prepurchaseId = prepurchaseId;
         this.pickupLocationId = pickupLocationId;
         this.dropoffLocationId = dropoffLocationId;
     }
-
 
     public int getAgreementId() {
         return agreementId;
@@ -64,11 +64,11 @@ public class LeasingAgreement {
         this.carNumber = carNumber;
     }
 
-    public int getCustomerId() {
+    public Integer getCustomerId() {
         return customerId;
     }
 
-    public void setCustomerId(int customerId) {
+    public void setCustomerId(Integer customerId) {
         this.customerId = customerId;
     }
 
@@ -112,27 +112,27 @@ public class LeasingAgreement {
         this.endDate = endDate;
     }
 
-    public int getPrepurchase_id() {
-        return prepurchase_id;
+    public Integer getPrepurchaseId() {
+        return prepurchaseId;
     }
 
-    public void setPrepurchase_id(int prepurchase_id) {
-        this.prepurchase_id = prepurchase_id;
+    public void setPrepurchaseId(Integer prepurchaseId) {
+        this.prepurchaseId = prepurchaseId;
     }
 
-    public int getPickupLocationId() {
+    public Integer getPickupLocationId() {
         return pickupLocationId;
     }
 
-    public void setPickupLocationId(int pickupLocationId) {
+    public void setPickupLocationId(Integer pickupLocationId) {
         this.pickupLocationId = pickupLocationId;
     }
 
-    public int getDropoffLocationId() {
+    public Integer getDropoffLocationId() {
         return dropoffLocationId;
     }
 
-    public void setDropoffLocationId(int dropoffLocationId) {
+    public void setDropoffLocationId(Integer dropoffLocationId) {
         this.dropoffLocationId = dropoffLocationId;
     }
 
