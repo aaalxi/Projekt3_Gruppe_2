@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Leasing Overview')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/table.css}">
+    <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Leasing Overview</h1>
+    <p class="subtitle">Cars currently under leasing and the monthly income</p>
+
+    <!-- Top shows all the keydata for active agreements-->
+    <div class="card">
+        <div class="stat-grid">
+            <div class="stat-tile">
+                <span class="stat-label">Cars under leasing</span>
+                <span class="stat-value" th:text="${count}">0</span>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">Total monthly income</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatDecimal(totalMonthlyIncome, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table for active agreements -->
+    <div class="card">
+        <h2>Active agreements</h2>
+
+        <p class="empty" th:if="${#lists.isEmpty(agreements)}">Ingen biler under leasing</p>
+
+        <table th:unless="${#lists.isEmpty(agreements)}">
+            <thead>
+            <tr>
+                <th>Frame number</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Trim Level</th>
+                <th>Customer</th>
+                <th>Monthly Price</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="agreement : ${agreements}">
+                <td><a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                       th:text="${carMap[agreement.agreementId].frameNumber}"></a></td>
+                <td><a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                       th:text="${carMap[agreement.agreementId].brand}"></a></td>
+                <td><a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                       th:text="${carMap[agreement.agreementId].model}"></a></td>
+                <td><a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                       th:text="${carMap[agreement.agreementId].trimLevel}"></a></td>
+                <td><a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                       th:text="${customerNameMap[agreement.agreementId]}"></a></td>
+                <td><a th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}"
+                       th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' kr.'"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -17,18 +17,18 @@ import java.util.List;
 @Controller
 public class LeasingAgreementController {
     private final LeasingAgreementService leasingAgreementService;
-    private final AuthenticationService authenticationService;
+    private final AuthenticationService auth;
     private final CarService carService;
     private final CustomerService customerService;
     private final LocationService locationService;
     //Autowired, dependency / constructor injection Spring
     public LeasingAgreementController(LeasingAgreementService leasingAgreementService,
-                                      AuthenticationService authenticationService,
+                                      AuthenticationService auth,
                                       CarService carService,
                                       CustomerService customerService,
                                       LocationService locationService){
         this.leasingAgreementService=leasingAgreementService;
-        this.authenticationService=authenticationService;
+        this.auth=auth;
         this.carService=carService;
         this.customerService=customerService;
         this.locationService=locationService;
@@ -37,9 +37,9 @@ public class LeasingAgreementController {
     @GetMapping("/leasing")
     public String showLeasingAgreementsList(HttpSession session,
                                             Model model){
-        if (!authenticationService.canSeeLeasing(session)){
+        if (!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
-            return "a";
+            return "Dashboard";
         }
         List<LeasingAgreement> leasingAgreements = leasingAgreementService.getActiveAgreements();
         List<Customer> customers = customerService.getAllCustomers();
@@ -51,18 +51,19 @@ public class LeasingAgreementController {
         model.addAttribute("cars", cars);
         model.addAttribute("locations", locations);
         model.addAttribute("today", LocalDate.now());
-        authenticationService.buildNav(session, model);
+        auth.buildNav(session, model);
         return "dataregistration/leasingAgreementsList";
     }
 
     //Ava
     @GetMapping("leasing/create")
-    public String showCreateLeasingAgreement(HttpSession session,
-                                             Model model){
-        if (!authenticationService.canSeeLeasing(session)){
+    public String showCreateLeasingAgreement(HttpSession session, Model model){
+        if (!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
-            return "a";
+            return "Dashboard";
         }
+
+        auth.buildNav(session, model);
         return showCreateAgreement(session, model, new LeasingAgreement(), null);
     }
 
@@ -74,9 +75,9 @@ public class LeasingAgreementController {
                                              @RequestParam String locationType,
                                              HttpSession session,
                                              Model model){
-        if(!authenticationService.canSeeLeasing(session)){
+        if(!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
-            return "a";
+            return "Dashboard";
         }
         String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber,
                 agreementDays, locationType);
@@ -112,8 +113,24 @@ public class LeasingAgreementController {
             model.addAttribute("error", error);
             return "dataregistration/create";
         }
-        authenticationService.buildNav(session, model);
+        auth.buildNav(session, model);
         return "dataregistration/create";
+    }
+
+    @GetMapping("/overview/leasing")
+    public String showLeasingOverview(Model model, HttpSession session) {
+        LeasedCarsOverview overview = leasingAgreementService.getLeasedCarsOverview();
+        List<LeasingAgreement> agreements = overview.getAgreements();
+
+        model.addAttribute("agreements", agreements);
+        model.addAttribute("count", overview.getCount());
+        model.addAttribute("totalMonthlyIncome", overview.getTotalMonthlyIncome());
+
+        model.addAttribute("carMap", leasingAgreementService.getCarMap(agreements));
+        model.addAttribute("customerNameMap", leasingAgreementService.getCustomerNameMap(agreements));
+
+        auth.buildNav(session, model);
+        return "businessdeveloper/LeasingOverview";
     }
 
 }

@@ -37,7 +37,7 @@ public class LoginController {
         } //logic for handling for role and pages is missing
         session.setAttribute("userId", user.getUserId());
         session.setAttribute("userRole", user.getRole()); //AVA: ENUM SAVED IN SESSION
-        return "redirect:/a";
+        return "redirect:/dashboard";
     }
 
     @PostMapping("/logout")

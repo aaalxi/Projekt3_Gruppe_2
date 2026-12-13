@@ -22,7 +22,7 @@ public class UserController {
     @GetMapping("/users")
     public String showUsers(Model model, HttpSession session) {
         if (!auth.isAdmin(session)) {
-            return "redirect:/a";
+            return "redirect:/dashboard";
         }
         model.addAttribute("users", service.getAllUsers());
         auth.buildNav(session, model);
@@ -33,7 +33,7 @@ public class UserController {
     public String editUser(@PathVariable int userId, Model model, HttpSession session,
                            @RequestParam(defaultValue = "false") boolean confirm) {
         if (!auth.isAdmin(session)) {
-            return "redirect:/a";
+            return "redirect:/dashboard";
         }
 
         User user = service.findByUserId(userId);
@@ -46,7 +46,7 @@ public class UserController {
         return "userEdit";
     }
 
-    @GetMapping("/a")
+    @GetMapping("/dashboard")
     public String frontpage(HttpSession session,
                             Model model){
         if(!auth.isLoggedIn(session)) {
@@ -56,14 +56,14 @@ public class UserController {
         User user = service.findByUserId(userId);
         model.addAttribute("user", user);
         auth.buildNav(session, model);
-        return "a";
+        return "Dashboard";
     }
 
    //NICKLAS
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable int userId, HttpSession session, Model model) {
         if (!auth.isAdmin(session)) {
-            return "redirect:/a";
+            return "redirect:/dashboard";
         }
         int sessionUserId = (Integer) session.getAttribute("currentUserId");
 
@@ -83,7 +83,7 @@ public class UserController {
     public String createUser(HttpSession session,
                              Model model){
         if (!auth.isAdmin(session)) {
-            return "redirect:/a";
+            return "redirect:/dashboard";
         }
         model.addAttribute("user", new User());
         model.addAttribute("roles", Role.values());
@@ -97,7 +97,7 @@ public class UserController {
                                  @ModelAttribute User user,
                                  Model model){
         if(!auth.isAdmin(session)) {
-            return "redirect:/a";
+            return "redirect:/dashboard";
         }
         if(service.findByUsername(user.getUsername()) !=null){
             model.addAttribute("error", "Username already exists");
