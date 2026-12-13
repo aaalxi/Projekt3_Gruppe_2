@@ -33,7 +33,7 @@ public class LeasingAgreementController {
         this.customerService=customerService;
         this.locationService=locationService;
     }
-    //Ava
+    //localhost:8080/leasing
     @GetMapping("/leasing")
     public String showLeasingAgreementsList(HttpSession session,
                                             Model model){
@@ -58,25 +58,23 @@ public class LeasingAgreementController {
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "Dashboard";
         }
-
         auth.buildNav(session, model);
         return showCreateAgreement(session, model, new LeasingAgreement(), null);
     }
 
     //Ava
     @PostMapping("leasing/create")
-    public String postCreateLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
-                                             @RequestParam String frameNumber,
-                                             @RequestParam(required = false) Integer agreementDays,
-                                             @RequestParam String locationType,
-                                             HttpSession session,
-                                             Model model){
+    public String createLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
+                                         @RequestParam String frameNumber,
+                                         @RequestParam(required = false) Integer agreementDays,
+                                         HttpSession session,
+                                         Model model){
         if(!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "Dashboard";
         }
         String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber,
-                agreementDays, locationType);
+                agreementDays);
 
         if(error!=null){
             return showCreateAgreement(session, model, agreement, error);
@@ -84,7 +82,7 @@ public class LeasingAgreementController {
         return "redirect:/leasing";
     }
 
-    //Helper method to PostMapping("leasing/create")
+    //Helper method to POST("leasing/create") and GET("leasing/create")
     public String showCreateAgreement(HttpSession session,
                                       Model model,
                                       LeasingAgreement agreement,
@@ -96,13 +94,11 @@ public class LeasingAgreementController {
             return "CreateCustomer";
         }
         List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
-        List<Location> locations = locationService.getAll();
-
 
         model.addAttribute("leasingAgreement", agreement);
         model.addAttribute("customers", customers);
         model.addAttribute("cars", cars);
-        model.addAttribute("locations", locations);
+        model.addAttribute("locations", locationService.getAll());
         model.addAttribute("noCustomers", customers.isEmpty());
 
         if(error!=null){

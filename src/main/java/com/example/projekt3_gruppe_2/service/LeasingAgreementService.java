@@ -35,8 +35,7 @@ public class LeasingAgreementService {
     @Transactional
     public String createLeasingAgreement(LeasingAgreement agreement,
                                        String frameNumber,
-                                       Integer agreementDays,
-                                       String locationType){
+                                       Integer agreementDays){
 
         //Check if customer exist, sending error to controller if not
         Customer customer = customerService.getCustomerById(agreement.getCustomerId());
@@ -74,18 +73,16 @@ public class LeasingAgreementService {
             return "Location does not exist";
         }
 
-        if("DS".equals(locationType)){
-            if(!pickupLocation.isDS() || !dropoffLocation.isFDM()){
-                return "DS pickup requires FDM dropoff";
+        if(pickupLocation.isDS()){
+            if(!dropoffLocation.isFDM()){
+                return "DS Pickup requires FDM Dropoff adress";
             }
 
-        } else if ("OWN_ADRESS".equals(locationType)){
-            if(pickupLocation.isDS()|| pickupLocation.isFDM() ||
-                    dropoffLocation.isDS() || dropoffLocation.isFDM()){
-                return "Own adress requires Bilabonnement adress for pickup and dropoff";
-            }
         } else {
-            return "Invalid pickup location";
+            if(pickupLocation.isFDM()|| dropoffLocation.isDS() ||
+                    dropoffLocation.isFDM()){
+                return "Bilabonnement Pickup adress requires Bilabonnement Dropoff adress";
+            }
         }
 
         //If this fails with runtimeE transactions rolls back
