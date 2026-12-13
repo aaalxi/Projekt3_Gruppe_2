@@ -14,7 +14,7 @@
 
     <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
 
-    <form method="post" th:action="@{/conditions/new}" th:object="${conditionReport}">
+    <form method="post" th:action="@{/conditions/create/new}" th:object="${conditionReport}">
 
         <!-- Hidden field: tells the POST which car the report is for -->
         <input type="hidden" th:field="*{carNumber}">
@@ -80,7 +80,7 @@
         </div>
 
         <div class="form-actions form-actions-split">
-            <a class="link-secondary" th:href="@{/conditions}">Back</a>
+            <a class="link-secondary" th:href="@{/conditions/create}">Back</a>
             <button class="btn" type="submit" name="action" value="save">Opret rapport</button>
         </div>
     </form>

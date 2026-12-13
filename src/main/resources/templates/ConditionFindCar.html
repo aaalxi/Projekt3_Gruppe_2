@@ -13,7 +13,7 @@
     <p class="error" th:if="${error}" th:text="${error}"></p>
 
     <div class="card">
-        <form method="get" th:action="@{/conditions/new}">
+        <form method="get" th:action="@{/conditions/create/new}">
             <label for="carNumber">Car Number</label>
             <input id="carNumber" type="text" name="carNumber" th:value="${carNumber}">
             <button class="btn" type="submit">Find car</button>
@@ -33,9 +33,9 @@
             </thead>
             <tbody>
             <tr th:each="car : ${maintenanceCars}">
-                <td><a th:href="@{/conditions/new(carNumber=${car.carNumber})}" th:text="${car.carNumber}"></a></td>
-                <td><a th:href="@{/conditions/new(carNumber=${car.carNumber})}" th:text="${car.brand}"></a></td>
-                <td><a th:href="@{/conditions/new(carNumber=${car.carNumber})}" th:text="${car.model}"></a></td>
+                <td><a th:href="@{/conditions/create/new(carNumber=${car.carNumber})}" th:text="${car.carNumber}"></a></td>
+                <td><a th:href="@{/conditions/create/new(carNumber=${car.carNumber})}" th:text="${car.brand}"></a></td>
+                <td><a th:href="@{/conditions/create/new(carNumber=${car.carNumber})}" th:text="${car.model}"></a></td>
             </tr>
             </tbody>
         </table>

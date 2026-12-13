@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Condition Report')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
+    <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+    <link rel="stylesheet" th:href="@{/css/components/table.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+
+    <!-- Header: report title and which car it belongs to -->
+    <div class="card">
+        <div class="entity-header entity-header-flush">
+            <div>
+                <h1 class="entity-title">Condition report</h1>
+                <p class="entity-subtitle">
+                    <span th:if="${car != null}" th:text="${car.brand + ' ' + car.model}"></span>
+                    <span th:if="${car == null}">Car no. <span th:text="${conditionReport.carNumber}"></span></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key figures -->
+    <div class="card">
+        <h2>Key figures</h2>
+        <div class="stat-grid">
+            <!-- Kilometers driven -->
+            <div class="stat-tile">
+                <span class="stat-label">Kilometers driven</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatInteger(conditionReport.kilometersDriven, 1, 'POINT')}">0</span>
+                <span class="stat-unit">km</span>
+            </div>
+            <!-- Total damagee fine -->
+            <div class="stat-tile" th:unless="${#lists.isEmpty(conditionReport.damages)}">
+                <span class="stat-label">Total damage fine</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatDecimal(totalDamageCost, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+            <!-- Kilometer fine -->
+            <div class="stat-tile">
+                <span class="stat-label">Excess kilometer fine</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatDecimal(kilometerFee, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+
+            <!-- Total cost -->
+            <div class="stat-tile">
+                <span class="stat-label">Total fine cost</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatDecimal(totalCost, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Car + damages -->
+    <div class="card-grid">
+        <div class="card">
+            <h2>Car</h2>
+            <p class="empty" th:if="${car == null}">Car information not available.</p>
+            <dl class="info-grid info-grid-single" th:if="${car != null}">
+                <div class="info-item">
+                    <dt>Car number</dt>
+                    <dd th:text="${conditionReport.carNumber}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Frame number</dt>
+                    <dd th:text="${car.frameNumber}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Brand</dt>
+                    <dd th:text="${car.brand}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Model</dt>
+                    <dd th:text="${car.model}"></dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="card">
+            <h2>Damages</h2>
+
+            <p class="empty" th:if="${#lists.isEmpty(conditionReport.damages)}">No damages registered</p>
+
+            <table th:unless="${#lists.isEmpty(conditionReport.damages)}">
+                <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="damage : ${conditionReport.damages}">
+                    <td th:text="${damage.description}"></td>
+                    <td th:text="${#numbers.formatDecimal(damage.price, 1, 'POINT', 2, 'COMMA')} + ' kr.'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="page-actions">
+        <a class="btn" th:href="@{/conditions}">Back to list</a>
+    </div>
+</main>
+</body>
+</html>
