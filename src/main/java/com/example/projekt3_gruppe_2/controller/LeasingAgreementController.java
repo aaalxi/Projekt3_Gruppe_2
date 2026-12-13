@@ -129,4 +129,39 @@ public class LeasingAgreementController {
         return "businessdeveloper/LeasingOverview";
     }
 
+    // Nicklas GET for leasing agreement details for Buisness manager
+    @GetMapping("/leasing/detail")
+    public String showLeasingDetail(@RequestParam int id, Model model, HttpSession session) {
+        LeasingAgreement agreement = leasingAgreementService.getLeasingAgreementById(id);
+        if (agreement == null) {
+            return "redirect:/leasing";
+        }
+
+        Car car = carService.getCarByCarNumber(agreement.getCarNumber());
+
+        Customer customer = null;
+        if (agreement.getCustomerId() != null) {
+            customer = customerService.getCustomerById(agreement.getCustomerId());
+        }
+
+        Location pickupLocation = null;
+        if (agreement.getPickupLocationId() != null) {
+            pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
+        }
+
+        Location dropoffLocation = null;
+        if (agreement.getDropoffLocationId() != null) {
+            dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
+        }
+
+        model.addAttribute("agreement", agreement);
+        model.addAttribute("car", car);
+        model.addAttribute("customer", customer);
+        model.addAttribute("pickupLocation", pickupLocation);
+        model.addAttribute("dropoffLocation", dropoffLocation);
+        auth.buildNav(session, model);
+
+        return "LeasingDetails";
+    }
+
 }
