@@ -6,6 +6,7 @@ import com.example.projekt3_gruppe_2.repository.LeasingAgreementRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -151,6 +152,18 @@ public class LeasingAgreementService {
         return leasingAgreementRepository.getActiveAgreements();
     }
 
+    // Nicklas
+    public LeasedCarsOverview getLeasedCarsOverview() {
+        List<LeasingAgreement> leased = leasingAgreementRepository.getActiveAgreements();
+
+        BigDecimal totalMonthlyIncome = BigDecimal.ZERO;
+        for (LeasingAgreement agreement : leased) {
+            totalMonthlyIncome = totalMonthlyIncome.add(agreement.getPrice());
+        }
+
+        return new LeasedCarsOverview(leased, leased.size(), totalMonthlyIncome);
+    }
+
     //HashMap of (key, value)
     public Map<Integer, String> getCustomerNameMap(List <LeasingAgreement> agreements){
         Map<Integer, String> customerNameMap = new HashMap<>();
@@ -160,6 +173,16 @@ public class LeasingAgreementService {
             customerNameMap.put(agreement.getAgreementId(), customer.getName());
         }
         return customerNameMap;
+    }
+
+    public Map<Integer, Car> getCarMap(List<LeasingAgreement> agreements) {
+        Map<Integer, Car> carMap = new HashMap<>();
+
+        for (LeasingAgreement agreement : agreements) {
+            Car car = carService.getCarByCarNumber(agreement.getCarNumber());
+            carMap.put(agreement.getAgreementId(), car);
+        }
+        return carMap;
     }
 
     //Ava
