@@ -32,19 +32,19 @@
             <div class="form-group">
                 <label for="customerId">Customer</label>
 
-                <select id="customerId" name="customerId" required>
+                <select id="customerId" th:field="*{customerId}" required>
                     <option value="">Choose customer</option>
                     <option th:each="customer : ${customers}"
                             th:value="${customer.customerId}"
                             th:text="${customer.name + ' - ' + customer.email}">
                     </option>
                 </select>
-
+            </div>
 
             <!-- SHOWING CARS -->
             <div class="form-group">
                 <label for="frameNumber">Car</label>
-                </div>
+
                 <select id="frameNumber" name="frameNumber" required>
                     <option value="">Choose car</option>
                     <option th:each="car : ${cars}"
@@ -56,6 +56,7 @@
 
             <!--LEASING AGREEMENT TYPE -->
             <div class="form-group">
+                <small>If agreement type is: Limited the duration will be 150 days</small>
                 <label>Agreement type</label>
 
                 <div>
@@ -94,7 +95,7 @@
             <!--PICK UP LOCATION-->
             <div class="form-group">
                 <label for="pickupLocationId">Pickup adress</label>
-                <select id="pickupLocationId" name="pickupLocationId" required>
+                <select id="pickupLocationId" th:field="*{pickupLocationId}" required>
                     <option value="">Choose pickup adress</option>
                     <option th:each="location : ${locations}"
                             th:value="${location.locationId}"
@@ -107,7 +108,7 @@
             <div class="form-group">
                 <label for="dropoffLocationId">Dropoff adress</label>
 
-                <select id="dropoffLocationId" name="dropoffLocationId" required>
+                <select id="dropoffLocationId" th:field="*{dropoffLocationId}">
                     <option value="">Choose dropoff adress</option>
                     <option th:each="location : ${locations}"
                             th:value="${location.locationId}"

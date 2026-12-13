@@ -6,7 +6,6 @@ import com.example.projekt3_gruppe_2.model.CarModel;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.TrimLevel;
 import org.jspecify.annotations.Nullable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -210,6 +209,27 @@ public class CarRepository {
     public void updateCarStatusByFrameNumber(String frameNumber, CarStatus status) {
         String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
         jdbcTemplate.update(sql,  status.name(), frameNumber);
+    }
+    //Ava: transactions won't solve it alone, this method: only one user can successfully change status
+    public int updateStatusIfLeaseable(String frameNumber, CarStatus newStatus){
+        String sql = "UPDATE CAR SET status = ? " +
+                "WHERE frame_number = ? AND status = 'LEASEABLE'";
+        return jdbcTemplate.update(sql, newStatus.name(), frameNumber);
+    }
+
+    // Jesper - Skifter kun status, hvis bilen stadig har den forventede nuværende status.
+    public int transitionCarStatusByFrameNumber(String frameNumber, CarStatus currentStatus, CarStatus newStatus) {
+        String sql = "UPDATE Car SET status = ? WHERE frame_number = ? AND status = ?";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, newStatus.name());
+            statement.setString(2, frameNumber);
+            statement.setString(3, currentStatus.name());
+            return statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not transition car status", exception);
+        }
     }
 
     // Jesper - Skifter kun status, hvis bilen stadig har den forventede nuværende status.

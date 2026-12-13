@@ -128,7 +128,7 @@ CREATE TABLE Customer
     phone_number        VARCHAR(255)     NOT NULL                    -- THIS ONE NEEDS TO BE REMOVED FOR WHITESPACE --
 );
 
--- CHILD TABLE  , REMOVED LEASINGAGREEMENT_ID--
+-- CHILD TABLE --
 CREATE TABLE Prepurchase
 (
     prepurchase_id           INT AUTO_INCREMENT PRIMARY KEY,          -- PK --
@@ -138,7 +138,9 @@ CREATE TABLE Prepurchase
     car_number               INT             NOT NULL,                -- FK --
 
     CONSTRAINT fk_prepurchase_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
-    CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
+    CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number),
+    -- COMPOSITE FK --
+    CONSTRAINT uq_prepurchase_match UNIQUE (prepurchase_id, customer_id, car_number)
 );
 
 -- CHILD TABLE --
@@ -153,15 +155,17 @@ CREATE TABLE LeasingAgreement
     maximum_kilometers      INT NOT NULL,
     start_date              DATE NOT NULL,
     end_date                DATE NOT NULL,
-    prepurchase_id          INT NULL,                                  -- FK --
+    prepurchase_id          INT NULL UNIQUE,             -- FK NULLABLE --
     pickup_location_id      INT NOT NULL,                              -- FK --
-    dropoff_location_id     INT NULL,                                  -- FK, CONSIDER HAVE THIS NULL --
+    dropoff_location_id     INT NULL,                                  -- FK NULLABLE --
 
+    CONSTRAINT fk_leasing_car FOREIGN KEY (car_number) REFERENCES Car (car_number),
     CONSTRAINT fk_leasing_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
-    CONSTRAINT fk_leasing_prepurchase FOREIGN KEY (prepurchase_id) REFERENCES Prepurchase (prepurchase_id),
+    -- COMPOSITE FK --
+    CONSTRAINT fk_leasing_prepurchase_match FOREIGN KEY (prepurchase_id, customer_id, car_number)
+        REFERENCES Prepurchase(prepurchase_id, customer_id, car_number),
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
-    CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id),
-    CONSTRAINT fk_leasing_car FOREIGN KEY (car_number) REFERENCES Car (car_number)
+    CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id)
 );
 
 CREATE TABLE ConditionReport
