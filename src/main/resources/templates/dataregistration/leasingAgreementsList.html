@@ -41,6 +41,7 @@
                 <tr>
                     <th>Frame number</th>
                     <th>Customer</th>
+                    <th>Limited</th>
                     <th>Start date</th>
                     <th>End date</th>
                     <th>Status</th>
@@ -64,6 +65,13 @@
                        th:if="${customer.customerId == agreement.customerId}"
                        th:text="${customer.name}">
                        </span>
+                    </td>
+
+                    <td>
+                        <span th:if="${agreement.limited}"
+                                th:text="Yes"></span>
+                        <span th:unless="${agreement.limited}"
+                        th:text="No"></span>
                     </td>
 
                     <td>

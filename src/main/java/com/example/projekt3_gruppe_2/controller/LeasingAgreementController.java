@@ -41,15 +41,11 @@ public class LeasingAgreementController {
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "a";
         }
-        List<LeasingAgreement> leasingAgreements = leasingAgreementService.getActiveAgreements();
-        List<Customer> customers = customerService.getAllCustomers();
         List<Car> cars = carService.getAllCars(null, null, null);
-        List<Location> locations = locationService.getAll();
-
-        model.addAttribute("leasingAgreements" , leasingAgreements);
-        model.addAttribute("customers", customers);
+        model.addAttribute("leasingAgreements" , leasingAgreementService.getActiveAgreements());
+        model.addAttribute("customers", customerService.getAllCustomers());
         model.addAttribute("cars", cars);
-        model.addAttribute("locations", locations);
+        model.addAttribute("locations", locationService.getAll());
         model.addAttribute("today", LocalDate.now());
         authenticationService.buildNav(session, model);
         return "dataregistration/leasingAgreementsList";
