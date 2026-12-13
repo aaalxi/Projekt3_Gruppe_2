@@ -68,7 +68,6 @@ public class LeasingAgreementController {
     public String postCreateLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
                                              @RequestParam String frameNumber,
                                              @RequestParam(required = false) Integer agreementDays,
-                                             @RequestParam String locationType,
                                              HttpSession session,
                                              Model model){
         if(!auth.canSeeLeasing(session)){
@@ -76,7 +75,7 @@ public class LeasingAgreementController {
             return "Dashboard";
         }
         String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber,
-                agreementDays, locationType);
+                agreementDays);
 
         if(error!=null){
             return showCreateAgreement(session, model, agreement, error);
@@ -97,7 +96,6 @@ public class LeasingAgreementController {
         }
         List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
         List<Location> locations = locationService.getAll();
-
 
         model.addAttribute("leasingAgreement", agreement);
         model.addAttribute("customers", customers);
