@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <th:block th:replace="~{fragments/head :: common('Dash board')}"></th:block>
+    <th:block th:replace="~{fragments/head :: common('Dashboard')}"></th:block>
 </head>
 <body>
 <header>
@@ -10,6 +10,7 @@
 <main class="card">
     <h3>THIS IS A PLACEHOLDER FOR A STARTPAGE ? </h3>
     <h4></h4>       <!--AVA: th:text SHOWS TEXT-VALUE IF NOT EMPTY  -->
+    <a th:href="@{/overview/leasing}">Customers</a>
 
 </main>
 </body>
