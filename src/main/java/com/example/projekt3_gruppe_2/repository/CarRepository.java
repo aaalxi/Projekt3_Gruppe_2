@@ -205,12 +205,13 @@ public class CarRepository {
     }
 
     //Ava: this method need to use same JdbcTemplate as LeasingAgreement,
-    // to avoid locking (transactional (jdbc) / connection (datasource))
+    // to avoid locking (transactional (jdbc) / connection (datasource)) in createAgreement (service)
     public void updateCarStatusByFrameNumber(String frameNumber, CarStatus status) {
         String sql = "UPDATE Car SET status = ? WHERE frame_number = ?";
         jdbcTemplate.update(sql,  status.name(), frameNumber);
     }
-    //Ava: transactions won't solve it alone, this method: only one user can successfully change status
+    //Ava: transactions won't solve it alone, two users can change CarStatus at the same time
+    // this method: returns int, if above method return can be changed I can use that
     public int updateStatusIfLeaseable(String frameNumber, CarStatus newStatus){
         String sql = "UPDATE CAR SET status = ? " +
                 "WHERE frame_number = ? AND status = 'LEASEABLE'";
