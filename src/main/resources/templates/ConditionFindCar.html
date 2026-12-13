@@ -14,8 +14,8 @@
 
     <div class="card">
         <form method="get" th:action="@{/conditions/new}">
-            <label for="frameNumber">Frame number</label>
-            <input id="frameNumber" type="text" name="frameNumber" th:value="${frameNumber}">
+            <label for="carNumber">Car Number</label>
+            <input id="carNumber" type="text" name="carNumber" th:value="${carNumber}">
             <button class="btn" type="submit">Find car</button>
         </form>
     </div>
@@ -26,16 +26,16 @@
         <table th:unless="${#lists.isEmpty(maintenanceCars)}">
             <thead>
             <tr>
-                <th>Frame number</th>
+                <th>Car number</th>
                 <th>Brand</th>
                 <th>Model</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="car : ${maintenanceCars}">
-                <td><a th:href="@{/conditions/new(frameNumber=${car.frameNumber})}" th:text="${car.frameNumber}"></a></td>
-                <td><a th:href="@{/conditions/new(frameNumber=${car.frameNumber})}" th:text="${car.brand}"></a></td>
-                <td><a th:href="@{/conditions/new(frameNumber=${car.frameNumber})}" th:text="${car.model}"></a></td>
+                <td><a th:href="@{/conditions/new(carNumber=${car.carNumber})}" th:text="${car.carNumber}"></a></td>
+                <td><a th:href="@{/conditions/new(carNumber=${car.carNumber})}" th:text="${car.brand}"></a></td>
+                <td><a th:href="@{/conditions/new(carNumber=${car.carNumber})}" th:text="${car.model}"></a></td>
             </tr>
             </tbody>
         </table>

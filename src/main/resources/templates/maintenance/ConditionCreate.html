@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Create Condition Report')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/forms.css}">
+    <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Create Condition Report</h1>
+    <p class="subtitle">Register kilometers driven and any damages for the car</p>
+
+    <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <form method="post" th:action="@{/conditions/new}" th:object="${conditionReport}">
+
+        <!-- Hidden field: tells the POST which car the report is for -->
+        <input type="hidden" th:field="*{carNumber}">
+
+        <!-- Car as text -->
+        <div class="card">
+            <h2>Car</h2>
+            <dl class="info-grid">
+                <div class="info-item">
+                    <dt>Frame number</dt>
+                    <dd th:text="*{carNumber}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Brand</dt>
+                    <dd th:text="${car != null} ? ${car.brand} : '-'"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Model</dt>
+                    <dd th:text="${car != null} ? ${car.model} : '-'"></dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Kilometers -->
+        <div class="card">
+            <h2>Kilometers</h2>
+            <div class="form-group">
+                <label for="kilometersDriven">Kilometers driven</label>
+                <input id="kilometersDriven" type="number" min="0" th:field="*{kilometersDriven}" required>
+            </div>
+        </div>
+
+        <!-- Damages: one block per Damage in the list, bound by index -->
+        <div class="card">
+            <h2>Damages</h2>
+
+            <p class="empty" th:if="${#lists.isEmpty(conditionReport.damages)}">No damages added</p>
+
+            <div th:each="damage, stat : *{damages}">
+                <h3 class="section-title">Damage <span th:text="${stat.count}"></span></h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label th:for="'damageDescription' + ${stat.index}">Description</label>
+                        <input type="text" maxlength="255"
+                               th:id="'damageDescription' + ${stat.index}"
+                               th:field="*{damages[__${stat.index}__].description}">
+                    </div>
+                    <div class="form-group">
+                        <label th:for="'damagePrice' + ${stat.index}">Price (kr.)</label>
+                        <input type="number" min="0" step="0.01"
+                               th:id="'damagePrice' + ${stat.index}"
+                               th:field="*{damages[__${stat.index}__].price}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nicklas - formnovalidate: adding a row must not require the other fields to be filled in -->
+            <div class="form-actions form-actions-split">
+                <button class="btn btn-danger" type="submit" name="action" value="removeLastDamage"
+                        formnovalidate th:disabled="${#lists.isEmpty(conditionReport.damages)}">Fjern skade</button>
+                <button class="btn" type="submit" name="action" value="addDamage" formnovalidate>Tilføj skade</button>
+            </div>
+        </div>
+
+        <div class="form-actions form-actions-split">
+            <a class="link-secondary" th:href="@{/conditions}">Back</a>
+            <button class="btn" type="submit" name="action" value="save">Opret rapport</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
