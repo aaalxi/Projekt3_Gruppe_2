@@ -1,0 +1,22 @@
+/* Radio buttons: <label class="choice"><input type="radio"> Text</label> */
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+.choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* Small note under a field */
+.field-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-warning);
+}
