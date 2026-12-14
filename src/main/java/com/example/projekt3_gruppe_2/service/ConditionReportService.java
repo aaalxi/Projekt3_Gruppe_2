@@ -3,11 +3,9 @@ package com.example.projekt3_gruppe_2.service;
 import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.ConditionReport;
-import com.example.projekt3_gruppe_2.model.Customer;
 import com.example.projekt3_gruppe_2.repository.CarRepository;
 import com.example.projekt3_gruppe_2.repository.ConditionReportRepository;
 import jakarta.servlet.http.HttpSession;
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -67,5 +65,9 @@ public class ConditionReportService {
 
     public ConditionReport getReportById(int id) {
         return conditionReportRepository.getConditionReportById(id);
+    }
+
+    public ConditionReport getReportByCarNumber(int carNumber) {
+        return conditionReportRepository.getConditionReportByCarNumber(carNumber);
     }
 }

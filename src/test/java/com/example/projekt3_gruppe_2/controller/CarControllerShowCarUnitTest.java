@@ -4,6 +4,9 @@ import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.repository.CarRepository;
 import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import com.example.projekt3_gruppe_2.service.CarService;
+import com.example.projekt3_gruppe_2.service.ConditionReportService;
+import com.example.projekt3_gruppe_2.service.LeasingAgreementService;
+import com.example.projekt3_gruppe_2.service.PrePurchaseService;
 import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -22,7 +25,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 @ExtendWith(MockitoExtension.class)
-class CarController_ShowCar_UnitTest {
+class CarControllerShowCarUnitTest {
 
     private CarController carController;
 
@@ -35,10 +38,20 @@ class CarController_ShowCar_UnitTest {
     @Mock
     private AuthenticationService authenticationService;
 
+    @Mock
+    private LeasingAgreementService leasingAgreementService;
+
+    @Mock
+    private PrePurchaseService prePurchaseService;
+
+    @Mock
+    private ConditionReportService conditionReportService;
+
     @BeforeEach
     void setUp() {
         CarService carService = new CarService(carRepository);
-        carController = new CarController(carService, authenticationService);
+        carController = new CarController(carService, authenticationService, leasingAgreementService,
+                prePurchaseService, conditionReportService);
     }
 
     @Test
@@ -66,14 +79,19 @@ class CarController_ShowCar_UnitTest {
         // Preconditions
         String frameNumber = "FRAME-1";
         Car car = new Car();
+        car.setCarNumber(1);
+        HttpSession session = mock(HttpSession.class);
         given(carRepository.getCarByFrameNumber(frameNumber)).willReturn(car);
 
         // Execution
-        String result = carController.carDetails(frameNumber, model);
+        String result = carController.carDetails(frameNumber, model, session);
 
         // Postconditions
         assertEquals("car/CarDetails", result);
         verify(model).addAttribute("car", car);
+        verify(leasingAgreementService).getLeasingByCarNumber(1);
+        verify(prePurchaseService).getPrePurchaseByCarNumber(1);
+        verify(conditionReportService).getReportByCarNumber(1);
     }
 
     @Test
@@ -81,10 +99,11 @@ class CarController_ShowCar_UnitTest {
     void showCarDetailsExceptionFlow() {
         // Preconditions
         String frameNumber = "missing";
+        HttpSession session = mock(HttpSession.class);
         given(carRepository.getCarByFrameNumber(frameNumber)).willReturn(null);
 
         // Execution
-        String result = carController.carDetails(frameNumber, model);
+        String result = carController.carDetails(frameNumber, model, session);
 
         // Postconditions
         assertEquals("redirect:/cars", result);

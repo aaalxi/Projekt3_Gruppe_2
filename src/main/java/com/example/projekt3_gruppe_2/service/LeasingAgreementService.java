@@ -125,6 +125,10 @@ public class LeasingAgreementService {
         return leasingAgreementRepository.getByPrepurchaseId(id);
     }
 
+    public LeasingAgreement getLeasingByCarNumber(int carNumber) {
+        return leasingAgreementRepository.getLatestByCarNumber(carNumber);
+    }
+
     //Ava
     @Transactional
     public void endAgreement(int agreementId){

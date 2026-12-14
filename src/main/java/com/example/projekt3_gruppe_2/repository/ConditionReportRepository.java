@@ -47,6 +47,28 @@ public class ConditionReportRepository {
         }
     }
 
+    public ConditionReport getConditionReportByCarNumber(int carNumber) {
+        String sql = """
+                SELECT cr.report_id, cr.car_number, cr.kilometers_driven, cr.excess_kilometers,
+                       d.damage_id, d.description, d.price
+                FROM ConditionReport cr
+                LEFT JOIN Damage d ON d.report_id = cr.report_id
+                WHERE cr.car_number = ?
+                ORDER BY d.damage_id
+                """;
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, carNumber);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? mapConditionReport(resultSet) : null;
+            }
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not retrieve condition report for car", exception);
+        }
+    }
+
     // Jesper - Samler resultatets rapport- og skaderækker til ét ConditionReport-objekt.
     private ConditionReport mapConditionReport(ResultSet resultSet) throws SQLException {
         ConditionReport report = new ConditionReport(
