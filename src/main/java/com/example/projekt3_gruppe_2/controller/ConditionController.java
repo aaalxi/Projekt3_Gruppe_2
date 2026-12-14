@@ -6,21 +6,28 @@ import com.example.projekt3_gruppe_2.model.ConditionReport;
 import com.example.projekt3_gruppe_2.model.Damage;
 import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import com.example.projekt3_gruppe_2.service.CarService;
+import com.example.projekt3_gruppe_2.service.ConditionReportService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 public class ConditionController {
 
     private final CarService carService;
     private final AuthenticationService auth;
+    private final ConditionReportService conditionReportService;
 
-    public ConditionController(CarService carService, AuthenticationService auth) {
+    public ConditionController(CarService carService, AuthenticationService auth, ConditionReportService conditionReportService) {
         this.carService = carService;
         this.auth = auth;
+        this.conditionReportService = conditionReportService;
     }
 
     @GetMapping("/conditions")
@@ -34,31 +41,58 @@ public class ConditionController {
         return "ConditionFindCar";
     }
 
+    // Nicklas -  Opens the empty report form for one car
     @GetMapping("/conditions/new")
-    public String findCarForConditionReport(
-            @RequestParam(required = false) String frameNumber,
-            HttpSession session,
-            Model model) {
-        if (!auth.canSeeConditions(session)) {
-            return "redirect:/a";
-        }
-
-        Car car = frameNumber == null || frameNumber.isBlank()
-                ? null
-                : carService.getCarByFrameNumber(frameNumber);
-        if (car == null) {
-            return showFindCarError(frameNumber, "Car does not exist.", session, model);
-        }
-        if (car.getStatus() != CarStatus.MAINTENANCE) {
-            return showFindCarError(frameNumber, "The car is not in maintenance.", session, model);
-        }
-
+    public String showForm(@RequestParam int carNumber, Model model, HttpSession session) {
         ConditionReport report = new ConditionReport();
-        report.getDamages().add(new Damage());
-        model.addAttribute("car", car);
+        report.setCarNumber(carNumber);
+
         model.addAttribute("conditionReport", report);
+        addCar(model, carNumber);
         auth.buildNav(session, model);
-        return "ConditionReport";
+        return "maintenance/ConditionCreate";
+    }
+
+    // Nicklas - Spring binds every input to "report", so nothing the user typed is lost
+    @PostMapping("/conditions/new")
+    public String handleForm(@ModelAttribute ConditionReport report,
+                             @RequestParam String action,
+                             Model model, HttpSession session) {
+
+        if ("addDamage".equals(action)) {
+            report.getDamages().add(new Damage());
+            addCar(model, report.getCarNumber());
+            auth.buildNav(session, model);
+            return "maintenance/ConditionCreate"; // report is already in the model with all data
+        }
+
+        if ("removeLastDamage".equals(action)) {
+            List<Damage> damages = report.getDamages();
+
+            if (!damages.isEmpty()) {
+                damages.removeLast();
+            }
+
+            addCar(model, report.getCarNumber());
+            auth.buildNav(session, model);
+            return "maintenance/ConditionCreate"; // report is already in the model with all data
+        }
+
+        try {
+            conditionReportService.saveReport(report);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            addCar(model, report.getCarNumber());
+            auth.buildNav(session, model);
+            return "maintenance/ConditionCreate";
+        }
+
+        return "redirect:/conditions";
+    }
+
+    // Nicklas - The car is not part of the form data, so it must be loaded again on every render
+    private void addCar(Model model, int carNumber) {
+        model.addAttribute("car", carService.getCarByCarNumber(carNumber));
     }
 
     private String showFindCarError(String frameNumber, String error, HttpSession session, Model model) {
