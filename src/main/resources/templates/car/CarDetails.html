@@ -6,6 +6,7 @@
     <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
     <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
     <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+    <link rel="stylesheet" th:href="@{/css/components/disabled-button.css}">
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -73,9 +74,20 @@
                 <dd th:text="${car.status}"></dd>
             </div>
         </dl>
-
-
+        <br>
         <div class="form-actions">
+            <a class="btn" th:if="${leasingAgreement != null}"
+               th:href="@{/leasing/detail(id=${leasingAgreement.agreementId})}">Leasing agreement</a>
+            <span class="btn btn-disabled" th:unless="${leasingAgreement != null}" aria-disabled="true">Leasing agreement</span>
+
+            <a class="btn" th:if="${prePurchaseAgreement != null}"
+               th:href="@{/prepurchase/details(id=${prePurchaseAgreement.prePurchaseId})}">Pre-purchase agreement</a>
+            <span class="btn btn-disabled" th:unless="${prePurchaseAgreement != null}" aria-disabled="true">Pre-purchase agreement</span>
+
+            <a class="btn" th:if="${conditionReport != null}"
+               th:href="@{/conditions/view(id=${conditionReport.reportId})}">Condition report</a>
+            <span class="btn btn-disabled" th:unless="${conditionReport != null}" aria-disabled="true">Condition report</span>
+
             <a class="btn" th:href="@{/cars}">Back to list</a>
         </div>
     </div>

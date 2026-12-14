@@ -79,6 +79,15 @@ public class LeasingAgreementRepository {
         }
     }
 
+    public LeasingAgreement getLatestByCarNumber(int carNumber) {
+        String sql = "SELECT * FROM LeasingAgreement WHERE car_number = ? ORDER BY agreement_id DESC LIMIT 1";
+        try {
+            return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, carNumber);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
     //Ava
     public int updateAgreement (LeasingAgreement agreement){
         String sql ="UPDATE LeasingAgreement SET " +

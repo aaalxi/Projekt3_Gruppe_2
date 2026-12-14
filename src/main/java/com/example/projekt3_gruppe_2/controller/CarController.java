@@ -3,6 +3,9 @@ package com.example.projekt3_gruppe_2.controller;
 import com.example.projekt3_gruppe_2.model.*;
 import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import com.example.projekt3_gruppe_2.service.CarService;
+import com.example.projekt3_gruppe_2.service.ConditionReportService;
+import com.example.projekt3_gruppe_2.service.LeasingAgreementService;
+import com.example.projekt3_gruppe_2.service.PrePurchaseService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,11 +22,20 @@ public class CarController {
 
     private final CarService carService;
     private final AuthenticationService auth;
+    private final LeasingAgreementService leasingAgreementService;
+    private final PrePurchaseService prePurchaseService;
+    private final ConditionReportService conditionReportService;
 
     // Jesper - CarService bruges til at hente valgmuligheder og oprette biler.
-    public CarController(CarService carService, AuthenticationService auth) {
+    public CarController(CarService carService, AuthenticationService auth,
+                         LeasingAgreementService leasingAgreementService,
+                         PrePurchaseService prePurchaseService,
+                         ConditionReportService conditionReportService) {
         this.carService = carService;
         this.auth = auth;
+        this.leasingAgreementService = leasingAgreementService;
+        this.prePurchaseService = prePurchaseService;
+        this.conditionReportService = conditionReportService;
     }
 
     // Nicklas
@@ -57,6 +69,9 @@ public class CarController {
             return "redirect:/cars";
         }
         model.addAttribute("car", car);
+        model.addAttribute("leasingAgreement", leasingAgreementService.getLeasingByCarNumber(car.getCarNumber()));
+        model.addAttribute("prePurchaseAgreement", prePurchaseService.getPrePurchaseByCarNumber(car.getCarNumber()));
+        model.addAttribute("conditionReport", conditionReportService.getReportByCarNumber(car.getCarNumber()));
         auth.buildNav(session, model);
         return "car/CarDetails";
     }
