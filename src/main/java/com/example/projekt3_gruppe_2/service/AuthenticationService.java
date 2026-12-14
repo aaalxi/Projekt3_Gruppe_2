@@ -104,6 +104,10 @@ public class AuthenticationService {
         return isAdmin(session);
     }
 
+    public boolean canSeeLocations(HttpSession session) {
+        return isAdmin(session);
+    }
+
     public boolean canSeeTrimLevels(HttpSession session) {
         return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
     }
@@ -115,6 +119,7 @@ public class AuthenticationService {
         model.addAttribute("navCustomers", canSeeCustomers(session));
         model.addAttribute("navConditions", canSeeConditions(session));
         model.addAttribute("navUsers", canSeeUsers(session));
+        model.addAttribute("navLocations", canSeeLocations(session));
         model.addAttribute("navTrimLevels", canSeeTrimLevels(session));
     }
 

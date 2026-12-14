@@ -32,4 +32,8 @@ public class LocationService {
     public List<Location> getAll(){
         return locationRepository.getAll();
     }
+
+    public void createLocation(Location location) {
+        locationRepository.createLocation(location);
+    }
 }

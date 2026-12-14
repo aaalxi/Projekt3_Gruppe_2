@@ -30,6 +30,7 @@
 
             <a th:if="${navTrimLevels}" th:href="@{/trim-levels/create}">TrimLevel</a>
             <a th:if="${navUsers}"      th:href="@{/users}">Users</a>
+            <a th:if="${navLocations}"  th:href="@{/locations}">Locations</a>
 
             <form th:action="@{/logout}" method="post" class="navbar-logout">
                 <button type="submit" class="navbar-link-button">Logout</button>

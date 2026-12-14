@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Location List')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/table.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>Locations</h1>
+    <p class="subtitle">Create locations and see the current list of locations</p>
+
+    <div class="card">
+        <h2>Create location</h2>
+        <a class="btn" th:href="@{/admin/createLocation}">Create New Location</a>
+    </div>
+
+    <div class="card">
+        <h2>Location overview</h2>
+
+        <p class="empty" th:if="${#lists.isEmpty(locations)}">No locations</p>
+
+        <table th:unless="${#lists.isEmpty(locations)}">
+            <thead>
+            <tr>
+                <th>Location ID</th>
+                <th>Address</th>
+                <th>Postal code</th>
+                <th>Town</th>
+                <th>DS</th>
+                <th>FDM</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="location : ${locations}">
+                <td th:text="${location.locationId}"></td>
+                <td th:text="${location.streetName + ' ' + location.streetNumber}"></td>
+                <td th:text="${#numbers.formatInteger(location.postalCode, 4)}"></td>
+                <td th:text="${location.townName}"></td>
+                <td th:text="${location.DS ? 'Yes' : 'No'}"></td>
+                <td th:text="${location.FDM ? 'Yes' : 'No'}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
