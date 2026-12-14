@@ -187,4 +187,7 @@ public class LeasingAgreementService {
         return leasingAgreementRepository.getAll();
     }
 
+    public LeasingAgreement getLeasingAgreementById(int id) {
+        return leasingAgreementRepository.getById(id);
+    }
 }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Leasing Details')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/badge.css}">
+    <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
+    <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
+    <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+
+    <!-- Header: agreement, car + customer, status -->
+    <div class="card">
+        <div class="entity-header entity-header-flush">
+            <div>
+                <h1 class="entity-title">Leasing agreement #<span th:text="${agreement.agreementId}"></span></h1>
+                <p class="entity-subtitle">
+                    <span th:if="${car != null}" th:text="${car.brand + ' ' + car.model}"></span>
+                    <span th:if="${car == null}">Car no. <span th:text="${agreement.carNumber}"></span></span>
+                    ·
+                    <span th:text="${customer != null} ? ${customer.name} : 'Unknown customer'"></span>
+                </p>
+            </div>
+            <span th:if="${!agreement.closed}" class="badge badge-LEASED">ACTIVE</span>
+            <span th:if="${agreement.closed}" class="badge">CLOSED</span>
+        </div>
+    </div>
+
+    <!-- Key figures -->
+    <div class="card">
+        <h2>Key figures</h2>
+        <div class="stat-grid">
+            <div class="stat-tile">
+                <span class="stat-label">Price</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">Maximum kilometers</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatInteger(agreement.maximumKilometers, 1, 'POINT')}">0</span>
+                <span class="stat-unit">km</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agreement + car -->
+    <div class="card-grid">
+        <div class="card">
+            <h2>Agreement</h2>
+            <dl class="info-grid info-grid-single">
+                <div class="info-item">
+                    <dt>Agreement ID</dt>
+                    <dd th:text="${agreement.agreementId}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Type</dt>
+                    <dd th:text="${agreement.limited} ? 'Limited' : 'Unlimited'"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Start date</dt>
+                    <dd th:text="${#temporals.format(agreement.startDate, 'dd-MM-yyyy')}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>End date</dt>
+                    <dd th:text="${#temporals.format(agreement.endDate, 'dd-MM-yyyy')}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Pre-purchase</dt>
+                    <dd>
+                        <a th:if="${agreement.prepurchaseId != null}"
+                           th:href="@{/prepurchase/details(id=${agreement.prepurchaseId})}"
+                           th:text="'#' + ${agreement.prepurchaseId}"></a>
+                        <span th:if="${agreement.prepurchaseId == null}">None</span>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="card">
+            <h2>Car</h2>
+            <p class="empty" th:if="${car == null}">Car information not available.</p>
+            <dl class="info-grid info-grid-single" th:if="${car != null}">
+                <div class="info-item">
+                    <dt>Car number</dt>
+                    <dd th:text="${agreement.carNumber}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Frame number</dt>
+                    <dd th:text="${car.frameNumber}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Brand</dt>
+                    <dd th:text="${car.brand}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Model</dt>
+                    <dd th:text="${car.model}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Status</dt>
+                    <dd><span class="badge" th:classappend="'badge-' + ${car.status}" th:text="${car.status}"></span></dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Customer + locations -->
+    <div class="card-grid">
+        <div class="card">
+            <h2>Customer</h2>
+            <p class="empty" th:if="${customer == null}">Customer information not available.</p>
+            <dl class="info-grid info-grid-single" th:if="${customer != null}">
+                <div class="info-item">
+                    <dt>Customer ID</dt>
+                    <dd th:text="${customer.customerId}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Name</dt>
+                    <dd th:text="${customer.name}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>E-mail</dt>
+                    <dd th:text="${customer.email}"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Phone number</dt>
+                    <dd th:text="${customer.phoneNumber}"></dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="card">
+            <h2>Pickup and dropoff</h2>
+            <dl class="info-grid info-grid-single">
+                <div class="info-item">
+                    <dt>Pickup address</dt>
+                    <dd th:text="${pickupLocation != null} ? ${pickupLocation.postalCode + ' ' + pickupLocation.streetName + ' ' + pickupLocation.streetNumber} : 'Not set'"></dd>
+                </div>
+                <div class="info-item">
+                    <dt>Dropoff address</dt>
+                    <dd th:text="${dropoffLocation != null} ? ${dropoffLocation.postalCode + ' ' + dropoffLocation.streetName + ' ' + dropoffLocation.streetNumber} : 'Not set'"></dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <div class="page-actions">
+        <a class="btn" th:href="@{/overview/leasing}">Back to list</a>
+    </div>
+</main>
+</body>
+</html>

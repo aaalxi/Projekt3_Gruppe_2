@@ -3,7 +3,7 @@
 <body>
 <nav th:fragment="navbar" class="navbar">
     <div class="navbar-inner">
-        <a class="navbar-brand" th:href="@{/a}">BILABONNEMENT</a>
+        <a class="navbar-brand" th:href="@{/dashboard}">BILABONNEMENT</a>
 
         <div class="navbar-links" th:if="${navLoggedIn}">
             <a th:if="${navCars}"       th:href="@{/cars}">Cars</a>

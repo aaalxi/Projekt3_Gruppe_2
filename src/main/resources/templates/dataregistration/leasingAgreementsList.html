@@ -55,41 +55,26 @@
                         <span th:each="car : ${cars}"
                         th:if="${car.carNumber == agreement.carNumber}"
                         th:text="${car.frameNumber}">
-                        </span></a>
-                    </td>
+                        </span></a></td>
 
-                    <td>
-                       <span th:each="customer : ${customers}"
+                    <td><span th:each="customer : ${customers}"
                        th:if="${customer.customerId == agreement.customerId}"
                        th:text="${customer.name}">
-                       </span>
-                    </td>
+                       </span></td>
 
-                    <td>
-                        <span th:if="${agreement.limited}"
+                    <td><span th:if="${agreement.limited}"
                                 th:text="Yes"></span>
                         <span th:unless="${agreement.limited}"
-                        th:text="No"></span>
-                    </td>
+                        th:text="No"></span></td>
+                    <td><span th:text="${agreement.startDate}"></span></td>
+                    <td><span th:text="${agreement.endDate}"></span></td>
 
-                    <td>
-                        <span th:text="${agreement.startDate}"></span>
-                    </td>
-
-                    <td>
-                        <span th:text="${agreement.endDate}"></span>
-                    </td>
-
-                    <td>
-                        <span th:each="car : ${cars}"
+                    <td><span th:each="car : ${cars}"
                         th:if="${car.carNumber == agreement.carNumber}"
-                        th:text="${car.status}"></span>
-                    </td>
+                        th:text="${car.status}"></span></td>
 
-                    <td>
-                        <span th:if="${agreement.endDate.isBefore(today)}">OVERDUE</span>
-                        <span th:unless="${agreement.endDate.isBefore(today)}">ACTIVE</span>
-                    </td>
+                    <td><span th:if="${agreement.endDate.isBefore(today)}">OVERDUE</span>
+                        <span th:unless="${agreement.endDate.isBefore(today)}">ACTIVE</span></td>
                 </tr>
                 </tbody>
             </table>
