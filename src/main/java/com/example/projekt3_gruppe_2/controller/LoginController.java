@@ -34,7 +34,7 @@ public class LoginController {
         User user = service.login(trimmedUsername, password);
         if (user==null){
             model.addAttribute("error", "Wrong password or username");
-            return "index";     //Ava, not using redirect here to not lose error
+            return "index";     //Not using redirect to not lose error
         } //logic for handling for role and pages is missing
         session.setAttribute("userId", user.getUserId());
         session.setAttribute("userRole", user.getRole()); //AVA: ENUM SAVED IN SESSION

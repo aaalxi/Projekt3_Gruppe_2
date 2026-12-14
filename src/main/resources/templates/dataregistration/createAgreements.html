@@ -6,19 +6,17 @@
     <link rel="stylesheet" th:href="@{/css/pages/leasing-create.css}">
 </head>
 <!--Ava -->
-
 <body>
 <header>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 </header>
-
+<!-- HEADER -->
 <main class="container">
-        <h1>Create Leasing Agreement</h1>
-        <p class="subtitle">When registering a new agreement, be aware it is possible to set start date in the past</p>
-
+        <h1>Create leasing Agreement</h1>
+        <p class="subtitle">When registering new agreement be aware it is possible to set start date in the past</p>
 
     <div class="card">
-        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
 
         <!-- IF THERE'S NO CUSTOMERS -->
         <div th:if="${noCustomers}">
@@ -69,14 +67,6 @@
                 </div>
             </div>
 
-            <!-- AGREEMENT DURATION -->
-            <div class="form-group">
-                <label for="agreementDays">Duration in days:</label> <!-- standard 3 years, 36 months = 1095 -->
-                <input type="number" id="agreementDays" name="agreementDays" min="90" max="1095"
-                       placeholder="Minimum 90 days" th:value="${param.agreementDays}">
-                <small>Only used for unlimited agreements</small>
-            </div>
-
             <!--PICK UP LOCATION-->
             <div class="form-group">
                 <label for="pickupLocationId">Pickup adress:</label>
@@ -89,7 +79,7 @@
                 </select>
             </div>
 
-            <!-- DROPOFF LOCATION -->
+            <!-- DROP OFF LOCATION -->
             <div class="form-group">
                 <label for="dropoffLocationId">Dropoff adress:</label>
 
@@ -121,10 +111,16 @@
                 <label for="startDate">Start date:</label>
                 <input type="date" id="startDate" th:field="*{startDate}" required>
             </div>
-            <div class="form-actions">
-            <button class="btn" type="submit">Create</button>
-            </div>
 
+            <!--END DATE -->
+            <div class="form-group">
+                <label for="endDate">End date:</label>
+                <input type="date" id="endDate" th:field="*{endDate}" required>
+            </div>
+            <div class="form-actions">
+                <button class="btn" th:href="@{/leasing}">Back</button>
+                <button class="btn" type="submit">Create</button>
+            </div>
         </form>
     </div>
 </main>
