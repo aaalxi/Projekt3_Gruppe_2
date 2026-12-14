@@ -7,6 +7,7 @@ import com.example.projekt3_gruppe_2.model.Damage;
 import com.example.projekt3_gruppe_2.service.AuthenticationService;
 import com.example.projekt3_gruppe_2.service.CarService;
 import com.example.projekt3_gruppe_2.service.ConditionReportService;
+import com.example.projekt3_gruppe_2.service.PriceCalculatorService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,14 +24,47 @@ public class ConditionController {
     private final CarService carService;
     private final AuthenticationService auth;
     private final ConditionReportService conditionReportService;
+    private final PriceCalculatorService priceCalculatorService;
 
-    public ConditionController(CarService carService, AuthenticationService auth, ConditionReportService conditionReportService) {
+    public ConditionController(CarService carService, AuthenticationService auth, ConditionReportService conditionReportService, PriceCalculatorService priceCalculatorService) {
         this.carService = carService;
         this.auth = auth;
         this.conditionReportService = conditionReportService;
+        this.priceCalculatorService = priceCalculatorService;
     }
 
     @GetMapping("/conditions")
+    public String showConditionReports(HttpSession session, Model model) {
+        if (!auth.canSeeConditions(session)) {
+            return "redirect:/dashboard";
+        }
+        model.addAttribute("conditionReports", conditionReportService.getAllReports());
+        auth.buildNav(session, model);
+        return "businessdeveloper/ConditionList"; // add the folder if you put the file in one
+    }
+
+    // Nicklas - Shows one condition report: /conditions/view?id=5
+    @GetMapping("/conditions/view")
+    public String showConditionReport(@RequestParam int id, Model model, HttpSession session) {
+        if (!auth.canSeeConditions(session)) {
+            return "redirect:/dashboard";
+        }
+
+        ConditionReport report = conditionReportService.getReportById(id);
+        if (report == null) {
+            return "redirect:/conditions"; // unknown id: back to the list
+        }
+
+        model.addAttribute("conditionReport", report);
+        model.addAttribute("totalCost", priceCalculatorService.calculateFinalAdditionalFee(report));
+        model.addAttribute("kilometerFee", priceCalculatorService.calculateKilometerFee(report));
+        model.addAttribute("totalDamageCost", priceCalculatorService.getTotalDamagePrice(report));
+        addCar(model, report.getCarNumber()); // the helper you already have
+        auth.buildNav(session, model);
+        return "businessdeveloper/ConditionView"; // change if the file is in another folder
+    }
+
+    @GetMapping("/conditions/create")
     public String showConditionFindCar(HttpSession session, Model model) {
         if (!auth.canSeeConditions(session)) {
             return "redirect:/a";
@@ -42,7 +76,7 @@ public class ConditionController {
     }
 
     // Nicklas -  Opens the empty report form for one car
-    @GetMapping("/conditions/new")
+    @GetMapping("/conditions/create/new")
     public String showForm(@RequestParam int carNumber, Model model, HttpSession session) {
         ConditionReport report = new ConditionReport();
         report.setCarNumber(carNumber);
@@ -54,7 +88,7 @@ public class ConditionController {
     }
 
     // Nicklas - Spring binds every input to "report", so nothing the user typed is lost
-    @PostMapping("/conditions/new")
+    @PostMapping("/conditions/create/new")
     public String handleForm(@ModelAttribute ConditionReport report,
                              @RequestParam String action,
                              Model model, HttpSession session) {

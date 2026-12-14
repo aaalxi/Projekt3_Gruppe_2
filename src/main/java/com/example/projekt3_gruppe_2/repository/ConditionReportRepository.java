@@ -141,4 +141,57 @@ public class ConditionReportRepository {
         }
         return damageIds;
     }
+
+    // Nicklas - Gets all condition reports, newest first, each with its damages
+    public List<ConditionReport> getAllConditionReports() {
+        String sql = "SELECT report_id, car_number, kilometers_driven " +
+                "FROM ConditionReport ORDER BY report_id DESC";
+        String damageSql = "SELECT description, price FROM Damage WHERE report_id = ?";
+
+        List<ConditionReport> reports = new ArrayList<>();
+
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false); // start transaction
+            try {
+
+                // Step 1: all reports
+                try (PreparedStatement ps = con.prepareStatement(sql);
+                     ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        ConditionReport report = new ConditionReport();
+                        report.setReportId(rs.getInt("report_id"));
+                        report.setCarNumber(rs.getInt("car_number"));
+                        report.setKilometersDriven(rs.getInt("kilometers_driven"));
+                        reports.add(report);
+                    }
+                }
+
+                // Step 2: the damages of each report (same connection, same prepared statement)
+                try (PreparedStatement ps = con.prepareStatement(damageSql)) {
+                    for (ConditionReport report : reports) {
+                        ps.setInt(1, report.getReportId());
+
+                        List<Damage> damages = new ArrayList<>();
+                        try (ResultSet rs = ps.executeQuery()) {
+                            while (rs.next()) {
+                                Damage damage = new Damage();
+                                damage.setDescription(rs.getString("description"));
+                                damage.setPrice(rs.getBigDecimal("price"));
+                                damages.add(damage);
+                            }
+                        }
+                        report.setDamages(damages);
+                    }
+                }
+
+                con.commit();
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Could not load condition reports", e);
+        }
+        return reports;
+    }
 }

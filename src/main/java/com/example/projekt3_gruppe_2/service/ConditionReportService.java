@@ -3,10 +3,14 @@ package com.example.projekt3_gruppe_2.service;
 import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.ConditionReport;
+import com.example.projekt3_gruppe_2.model.Customer;
 import com.example.projekt3_gruppe_2.repository.CarRepository;
 import com.example.projekt3_gruppe_2.repository.ConditionReportRepository;
 import jakarta.servlet.http.HttpSession;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ConditionReportService {
@@ -55,5 +59,13 @@ public class ConditionReportService {
             throw new IllegalStateException("Car status changed before it could be set to sellable");
         }
         return reportId;
+    }
+
+    public List<ConditionReport> getAllReports() {
+        return conditionReportRepository.getAllConditionReports();
+    }
+
+    public ConditionReport getReportById(int id) {
+        return conditionReportRepository.getConditionReportById(id);
     }
 }

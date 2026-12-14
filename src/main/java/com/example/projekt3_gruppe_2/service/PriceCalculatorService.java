@@ -24,7 +24,7 @@ public class PriceCalculatorService {
         }
 
         //WILLIAM kilometerFee = excessKilometers * 0.75 og det er nu BigDecimal
-        BigDecimal kilometerFee = BigDecimal.valueOf(excessKilometers).multiply(new BigDecimal("0.75"));
+        BigDecimal kilometerFee = calculateKilometerFee(report);
 
         //WILLIAM damageFee = sum af damage.getPrice
         BigDecimal damageFee = BigDecimal.ZERO;
@@ -32,5 +32,18 @@ public class PriceCalculatorService {
             damageFee = damageFee.add(damage.getPrice());
         }
         return damageFee.add(kilometerFee);
+    }
+
+    public BigDecimal calculateKilometerFee (ConditionReport report) {
+        int excessKilometers = report.getExcessKilometers();
+        return BigDecimal.valueOf(excessKilometers).multiply(new BigDecimal("0.75"));
+    }
+
+    public BigDecimal getTotalDamagePrice(ConditionReport report) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Damage damage : report.getDamages()) {
+            total = total.add(damage.getPrice());
+        }
+        return total;
     }
 }

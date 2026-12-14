@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Condition Reports')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/table.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <h1>Condition Reports</h1>
+    <p class="subtitle">See the registered condition reports and create new ones</p>
+
+    <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <div class="card">
+        <h2>Create condition report</h2>
+        <a class="btn" th:href="@{/conditions/create}">Create New Condition Report</a>
+    </div>
+
+    <div class="card">
+        <h2>Report overview</h2>
+
+        <p class="empty" th:if="${#lists.isEmpty(conditionReports)}">No condition reports</p>
+
+        <table th:unless="${#lists.isEmpty(conditionReports)}">
+            <thead>
+            <tr>
+                <th>Report ID</th>
+                <th>Car number</th>
+                <th>Kilometers driven</th>
+                <th>Damages</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="report : ${conditionReports}">
+                <td><a th:href="@{/conditions/view(id=${report.reportId})}"
+                       th:text="${report.reportId}"></a></td>
+                <td><a th:href="@{/conditions/view(id=${report.reportId})}"
+                       th:text="${report.carNumber}"></a></td>
+                <td><a th:href="@{/conditions/view(id=${report.reportId})}"
+                       th:text="${#numbers.formatInteger(report.kilometersDriven, 1, 'POINT')} + ' km'"></a></td>
+                <td><a th:href="@{/conditions/view(id=${report.reportId})}"
+                       th:text="${report.damages != null} ? ${#lists.size(report.damages)} : 0"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
