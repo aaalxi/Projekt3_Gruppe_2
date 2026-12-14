@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 
-
+//Ava
 @Controller
 public class LeasingAgreementController {
     private final LeasingAgreementService leasingAgreementService;
@@ -108,6 +108,7 @@ public class LeasingAgreementController {
         return !customers.isEmpty();
     }
 
+    //Ava
     public void helperEditAgreement(HttpSession session,
                                       Model model,
                                       LeasingAgreement agreement,
@@ -125,7 +126,6 @@ public class LeasingAgreementController {
         }
         auth.buildNav(session, model);
     }
-
 
     //Ava SHOW ONE LEASING AGREEMENT DETAILS
     @GetMapping("/leasing/{agreementId}/show")
@@ -145,7 +145,6 @@ public class LeasingAgreementController {
         return "dataregistration/showEditAgreement";
     }
 
-
     //Ava SHOW EDIT ONE LEASING AGREEMENT
     @GetMapping("/leasing/{agreementId}/edit")
     public String editAgreement(HttpSession session,
@@ -160,7 +159,6 @@ public class LeasingAgreementController {
             model.addAttribute("error", "Agreement doesn't exist");
             return "redirect:/leasing";
         }
-
        helperEditAgreement(session, model, agreement, null, true);
         return "dataregistration/showEditAgreement";
     }
@@ -190,6 +188,29 @@ public class LeasingAgreementController {
             agreement.setCarNumber(existingAgreement.getCarNumber());
             helperEditAgreement(session, model, agreement, null, true);
             model.addAttribute("error", e.getMessage());
+        }
+        return "dataregistration/showEditAgreement";
+    }
+
+    //Ava Btn
+    @PostMapping("/leasing/{agreementId}/close")
+    public String closeAgreement(HttpSession session,
+                                 Model model,
+                                 @PathVariable int agreementId){
+        if (!auth.canSeeLeasing(session)){
+            return "redirect:/dashboard";
+        }
+        LeasingAgreement agreement = leasingAgreementService.getById(agreementId);
+        if(agreement==null){
+            return "redirect:/leasing";
+        }
+        try{
+            leasingAgreementService.endAgreement(agreementId);
+            agreement = leasingAgreementService.getById(agreementId);
+            helperEditAgreement(session, model, agreement, null, false);
+            model.addAttribute("success", "Agreement is closed");
+        } catch (IllegalArgumentException e){
+            helperEditAgreement(session, model, agreement, e.getMessage(), false);
         }
         return "dataregistration/showEditAgreement";
     }
@@ -241,27 +262,4 @@ public class LeasingAgreementController {
         auth.buildNav(session, model);
         return "LeasingDetails";
     }
-    //Ava Btn
-    @PostMapping("/leasing/{agreementId}/close")
-    public String closeAgreement(HttpSession session,
-                                 Model model,
-                                 @PathVariable int agreementId){
-        if (!auth.canSeeLeasing(session)){
-            return "redirect:/dashboard";
-        }
-        LeasingAgreement agreement = leasingAgreementService.getById(agreementId);
-        if(agreement==null){
-            return "redirect:/leasing";
-        }
-        try{
-            leasingAgreementService.endAgreement(agreementId);
-            agreement = leasingAgreementService.getById(agreementId);
-            helperEditAgreement(session, model, agreement, null, false);
-            model.addAttribute("success", "Agreement is closed");
-        } catch (IllegalArgumentException e){
-            helperEditAgreement(session, model, agreement, e.getMessage(), false);
-        }
-        return "dataregistration/showEditAgreement";
-    }
-
 }

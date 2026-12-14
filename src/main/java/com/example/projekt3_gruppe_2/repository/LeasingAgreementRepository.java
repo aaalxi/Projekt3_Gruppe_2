@@ -61,13 +61,14 @@ public class LeasingAgreementRepository {
         }catch (EmptyResultDataAccessException e){
             return null;
         }
-
     }
+
     //Ava
     public List<LeasingAgreement> getAll(){
         String sql = "SELECT * FROM LeasingAgreement";
         return jdbcTemplate.query(sql, leasingAgreementRowMapper);
     }
+
     //Nicklas
     public LeasingAgreement getByPrepurchaseId(int prepurchaseId) {
         String sql = "SELECT * FROM LeasingAgreement WHERE prepurchase_id = ?";
@@ -77,6 +78,7 @@ public class LeasingAgreementRepository {
             return null;
         }
     }
+
     //Jesper
     public LeasingAgreement getLatestByCarNumber(int carNumber) {
         String sql = "SELECT * FROM LeasingAgreement WHERE car_number = ? ORDER BY agreement_id DESC LIMIT 1";
@@ -113,5 +115,4 @@ public class LeasingAgreementRepository {
         String sql = "SELECT * FROM LeasingAgreement WHERE is_closed = FALSE";
         return jdbcTemplate.query(sql, leasingAgreementRowMapper);
     }
-
 }

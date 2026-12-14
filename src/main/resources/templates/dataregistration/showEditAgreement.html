@@ -45,7 +45,6 @@
                 <div class="form-row">
                     <label>Customer:</label>
                     <input type="text" th:value="${customer.name + ' - ' + customer.email}" readonly>
-                    <!-- STILL NEED TO SEND WITH WHEN EDIT-->
 
                 </div>
 
@@ -82,7 +81,6 @@
                     <input type="date" id="endDate" th:field="*{endDate}" th:readonly="${!editMode}">
                 </div>
 
-
                 <!-- MAXIMUM KILOMETERS -->
                 <div class="form-row">
                     <label for="maximumKilometers">Maximum Kilometers:</label>
@@ -102,7 +100,6 @@
                     </select>
                 </div>
 
-
                 <!-- DROPOFF LOCATION -->
                 <div class="form-row">
                     <label for="dropoffLocation">DropOff Location:</label>
@@ -114,6 +111,7 @@
                         </option>
                     </select>
                 </div>
+
             <!-- EDIT MODE -->
                 <div class="form-actions">
                     <div th:if="${editMode}">

@@ -22,11 +22,11 @@ public class UserRepository {
     @Autowired
     DataSource dataSource;
 
-    //Ava
+
     @Autowired
     JdbcTemplate jdbcTemplate;
 
-    //Ava ...
+    //Ava
     private final RowMapper<User> users = (rs, rowNum) ->
             new User(rs.getInt("user_id"),
                     rs.getString("username"),
@@ -112,7 +112,7 @@ public class UserRepository {
         }
     }
 
-    //AVA
+    //Ava
     public void createUser(User user){
         String sql = " INSERT INTO User (username, password_hashed, role)  " +
                 "VALUES (?, ?, ?)";
@@ -127,7 +127,7 @@ public class UserRepository {
         String sql ="SELECT * FROM user WHERE username = ?";
         try{
             return jdbcTemplate.queryForObject(sql, users, username);
-        }catch (EmptyResultDataAccessException e){      //SOME OTHER EXCEPTION HANDLING IS NEEDED
+        }catch (EmptyResultDataAccessException e){
             System.out.println("User not found");
             return null;
         }

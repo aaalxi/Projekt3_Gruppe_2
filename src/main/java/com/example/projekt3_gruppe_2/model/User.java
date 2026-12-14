@@ -1,12 +1,13 @@
 package com.example.projekt3_gruppe_2.model;
 
+//Ava
 public class User {
     private int userId;
     private String username;
     private String password;
     private Role role;
 
-    //AVA HAR LAVET HER INDTIL VIDERE, SKRIV JERES NAVN UDFRA DET I LAVER HER,
+    //Ava
     public User (int userId, String username, String password, Role role){
         this.userId=userId;
         this.username = username;

@@ -80,7 +80,7 @@
                               th:if="${car.carNumber == agreement.carNumber}"
                               th:text="${car.status}"></span>
                     </td>
-                    <!-- IF OVERDUE, IF IS NOT CLOSED -->
+                    <!-- IF OVERDUE, IF IS CLOSED -->
                     <td> <a th:href="@{/leasing/{id}/show(id=${agreement.agreementId})}">
                         <span th:if="${agreement.endDate.isBefore(today)}">OVERDUE</span>
                         <span th:if="${!agreement.isClosed()}">ACTIVE</span></a>
