@@ -19,7 +19,7 @@ public class LocationRepository {
     DataSource dataSource;
 
     private static final String LOCATION_SELECT = """
-            SELECT l.location_id, l.isDS, l.isFDM, t.postal_code, s.street_name, l.street_number
+            SELECT l.location_id, l.isDS, l.isFDM, t.postal_code, t.town_name, s.street_name, l.street_number
             FROM Location l
             JOIN StreetName s ON l.street_id = s.street_id
             JOIN Town t ON s.town_id = t.town_id
@@ -30,31 +30,86 @@ public class LocationRepository {
     }
 
     public void createLocation(Location location) {
-        String sql = """
-                INSERT INTO Location (location_id, street_number, isDS, isFDM, street_id)
-                SELECT ?, ?, ?, ?, s.street_id
-                FROM StreetName s
-                JOIN Town t ON s.town_id = t.town_id
-                WHERE s.street_name = ? AND t.postal_code = ?
-                """;
+        try (Connection connection = dataSource.getConnection()) {
+            connection.setAutoCommit(false);
+            try {
+                int townId = findOrCreateTown(connection, location);
+                int streetId = findOrCreateStreet(connection, location.getStreetName(), townId);
+                String sql = """
+                        INSERT INTO Location (street_number, isDS, isFDM, street_id)
+                        VALUES (?, ?, ?, ?)
+                        """;
 
-        try (Connection connection = dataSource.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, location.getLocationId());
-            statement.setString(2, location.getStreetNumber());
-            statement.setBoolean(3, location.isDS());
-            statement.setBoolean(4, location.isFDM());
-            statement.setString(5, location.getStreetName());
-            statement.setString(6, String.format("%04d", location.getPostalCode()));
-
-            int rowsInserted = statement.executeUpdate();
-            if (rowsInserted != 1) {
-                throw new IllegalStateException(
-                        "Could not save location: expected one matching street, found " + rowsInserted);
+                try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setString(1, location.getStreetNumber());
+                    statement.setBoolean(2, location.isDS());
+                    statement.setBoolean(3, location.isFDM());
+                    statement.setInt(4, streetId);
+                    statement.executeUpdate();
+                }
+                connection.commit();
+            } catch (SQLException | RuntimeException exception) {
+                connection.rollback();
+                throw exception;
             }
         } catch (SQLException exception) {
             throw new IllegalStateException("Could not save location", exception);
         }
+    }
+
+    private int findOrCreateTown(Connection connection, Location location) throws SQLException {
+        String postalCode = String.format("%04d", location.getPostalCode());
+        String selectSql = "SELECT town_id FROM Town WHERE town_name = ? AND postal_code = ?";
+        try (PreparedStatement statement = connection.prepareStatement(selectSql)) {
+            statement.setString(1, location.getTownName().trim());
+            statement.setString(2, postalCode);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt("town_id");
+                }
+            }
+        }
+
+        String insertSql = "INSERT INTO Town (town_name, postal_code) VALUES (?, ?)";
+        try (PreparedStatement statement = connection.prepareStatement(insertSql,
+                PreparedStatement.RETURN_GENERATED_KEYS)) {
+            statement.setString(1, location.getTownName().trim());
+            statement.setString(2, postalCode);
+            statement.executeUpdate();
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+            }
+        }
+        throw new SQLException("Could not get the new town ID");
+    }
+
+    private int findOrCreateStreet(Connection connection, String streetName, int townId) throws SQLException {
+        String selectSql = "SELECT street_id FROM StreetName WHERE street_name = ? AND town_id = ?";
+        try (PreparedStatement statement = connection.prepareStatement(selectSql)) {
+            statement.setString(1, streetName.trim());
+            statement.setInt(2, townId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt("street_id");
+                }
+            }
+        }
+
+        String insertSql = "INSERT INTO StreetName (town_id, street_name) VALUES (?, ?)";
+        try (PreparedStatement statement = connection.prepareStatement(insertSql,
+                PreparedStatement.RETURN_GENERATED_KEYS)) {
+            statement.setInt(1, townId);
+            statement.setString(2, streetName.trim());
+            statement.executeUpdate();
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+            }
+        }
+        throw new SQLException("Could not get the new street ID");
     }
 
     public Location getLocationById(int id) {
@@ -109,15 +164,15 @@ public class LocationRepository {
                 resultSet.getBoolean("isDS"),
                 resultSet.getBoolean("isFDM"),
                 resultSet.getInt("postal_code"),
+                resultSet.getString("town_name"),
                 resultSet.getString("street_name"),
                 resultSet.getString("street_number")
         );
     }
     public List<Location> getAll(){
-        String sql=LOCATION_SELECT;
         List<Location> locations = new ArrayList<>();
         try(Connection connection = dataSource.getConnection();
-        PreparedStatement stmt = connection.prepareStatement(sql)){
+        PreparedStatement stmt = connection.prepareStatement(LOCATION_SELECT)){
             try(ResultSet rs = stmt.executeQuery()){
                 while(rs.next()){
                     locations.add(mapLocation(rs));

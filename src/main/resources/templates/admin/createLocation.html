@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Create Location')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/forms.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1>Create a new location</h1>
+    <p class="subtitle">Add a location to the system</p>
+
+    <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <div class="card">
+        <form th:action="@{/admin/createLocation}" th:object="${location}" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="townName">Town name</label>
+                    <input type="text" id="townName" th:field="*{townName}" required>
+                </div>
+                <div class="form-group">
+                    <label for="postalCode">Postal code</label>
+                    <input type="number" id="postalCode" th:field="*{postalCode}" min="0" max="9999" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="streetName">Street</label>
+                    <input type="text" id="streetName" th:field="*{streetName}" required>
+                </div>
+                <div class="form-group">
+                    <label for="streetNumber">Street number</label>
+                    <input type="text" id="streetNumber" th:field="*{streetNumber}" required>
+                </div>
+            </div>
+            <fieldset class="form-fieldset">
+                <legend>Location type</legend>
+                <label>
+                    <input type="radio" name="locationType" value="DS"
+                           th:checked="${locationType == 'DS'}" required>
+                    DS location
+                </label>
+                <label>
+                    <input type="radio" name="locationType" value="FDM"
+                           th:checked="${locationType == 'FDM'}" required>
+                    FDM location
+                </label>
+            </fieldset>
+            <div class="form-actions">
+                <button class="btn" type="submit">Create</button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
