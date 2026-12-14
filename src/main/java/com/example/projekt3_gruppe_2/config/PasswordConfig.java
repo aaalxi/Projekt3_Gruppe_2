@@ -17,6 +17,8 @@ public class PasswordConfig {
     public static void main(String[]args){
         int i = 123;
         System.out.println(i);
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        System.out.println(encoder.matches("1234", "$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W"));
     }
 
 }

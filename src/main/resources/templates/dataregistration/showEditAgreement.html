@@ -12,17 +12,19 @@
 </header>
 
 <main class="container">
-        <h1 th:text="${editMode ? 'Edit Agreement' : 'Agreement Details'}"></h1>
-        <p class="subtitle" th:if="${editMode}">Editing a Leasing Agreement will Overwrite the existing Agreement
-            as there's no database log</p>
-        <p class="subtitle" th:unless="${editMode}"></p>
+        <h1 th:text="${editMode ? 'Edit Agreement' : 'Details'}"></h1>
+        <p class="subtitle" th:if="${editMode}">Editing a Leasing Agreement will Overwrite the existing Agreement</p>
+        <p class="subtitle" th:unless="${editMode}">Agreement types of: UNLIMITED can be EXTENDED (duration) in Edit</p>
     <!-- -->
         <p th:if="${error}" th:text="${error}"></p>
 
     <div class="card" th:if="${!editMode}">
-        <h1>Extend or close agreement</h1>
+        <h1>Close Agreement</h1>
+        <p>This agreement STATUS: <span th:if="${agreement.isClosed}">CLOSED</span>
+            <span th:if="${!agreement.isClosed}">ACTIVE</span></span><br>
+        This agreement TYPE: <span th:if="${agreement.isLimited()}">LIMITED</span>
+            <span th:if="${!agreement.isLimited()}">UNLIMITED</span></span><br></p>
         <a class="btn">Close</a>
-        <a class="btn">Extend</a>
     </div>
 
 
@@ -35,7 +37,7 @@
                 <!-- CUSTOMER -->
                 <div class="form-row">
                     <label>Customer:</label>
-                    <input type="text" th:value="${customer.name + ' ' + customer.email}" readonly>
+                    <input type="text" th:value="${customer.name + ' - ' + customer.email}" readonly>
                     <!-- STILL NEED TO SEND WITH WHEN EDIT-->
 
                 </div>
@@ -49,17 +51,10 @@
                 <!-- AGREEMENT TYPE  -->
                 <div class="form-row">
                     <label for="limited">Agreement type:</label>
-                    <select id="limited" th:field="*{limited}" th:disabled="${!editMode}">
+                    <select id="limited" th:field="*{limited}" disabled>
                         <option th:value="true">Limited</option>
                         <option th:value="false">Unlimited</option>
                     </select>
-                </div>
-
-                <!-- AGREEMENT STATUS -->
-                <div class="form-row">
-                    <label>Agreement status</label>
-                    <span th:if="${agreement.isClosed}">Closed</span>
-                    <span th:if="${!agreement.isClosed}">Open</span>
                 </div>
 
                 <!-- PRICE -->
@@ -71,7 +66,7 @@
                 <!-- START DATE -->
                 <div class="form-row">
                     <label for="startDate">Start date:</label>
-                    <input type="date" id="startDate" th:field="*{startDate}" th:readonly="${!editMode}">
+                    <input type="date" id="startDate" th:field="*{startDate}" readonly>
                 </div>
 
                 <!-- END DATE -->

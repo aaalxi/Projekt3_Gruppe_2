@@ -82,16 +82,15 @@ public class LeasingAgreementRepository {
     //Ava
     public void updateAgreement (LeasingAgreement agreement){
         String sql ="UPDATE LeasingAgreement SET " +
-                "is_limited = ?, " +
                 "price = ?, " +
                 "maximum_kilometers = ?, " +
-                "start_date = ?, " +
                 "end_date = ?, " +
                 "pickup_location_id = ?," +
                 "dropoff_location_id = ? " +
                 "WHERE agreement_id = ?";
-        jdbcTemplate.update(sql, agreement.isLimited(), agreement.getPrice(), agreement.getMaximumKilometers(),
-                agreement.getStartDate(), agreement.getEndDate(), agreement.getPickupLocationId(), agreement.getDropoffLocationId(), agreement.getAgreementId());
+        jdbcTemplate.update(sql,  agreement.getPrice(), agreement.getMaximumKilometers(),
+                agreement.getEndDate(), agreement.getPickupLocationId(), agreement.getDropoffLocationId(),
+                agreement.getAgreementId());
     }
 
     public void updateEndDate(int agreementId, LocalDate endDate){
