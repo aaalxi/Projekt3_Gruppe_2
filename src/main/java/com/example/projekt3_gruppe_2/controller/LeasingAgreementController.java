@@ -55,7 +55,7 @@ public class LeasingAgreementController {
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "redirect:/dashboard";
         }
-        return helperMethod(session, model, new LeasingAgreement(), null, false);
+        return helperCreateAgreement(session, model, new LeasingAgreement(), null);
     }
 
     //Ava CREATING NEW LEASING AGREEMENT
@@ -73,50 +73,40 @@ public class LeasingAgreementController {
                 agreementDays);
 
         if(error!=null){
-            return helperMethod(session, model, agreement, error, false);
+            return helperCreateAgreement(session, model, agreement, error);
         }
         return "redirect:/leasing"; //CONTROLLER /LEASING ENDPOINT
     }
 
     //Ava HELPER METHOD TO POST("leasing/create") and GET("leasing/create")
-    public String helperMethod(HttpSession session,
-                               Model model,
-                               LeasingAgreement agreement,
-                               String error,
-                               boolean showOneAgreement){
+    public String helperCreateAgreement(HttpSession session,
+                                        Model model,
+                                        LeasingAgreement agreement,
+                                        String error){
 
-
+        List<Customer> customers = customerService.getAllCustomers();
         if(customers.isEmpty()){
             model.addAttribute("noCustomers", true);
             return "CreateCustomer";
         }
         List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
-        if(showOneAgreement){
-            model.addAttribute("customer",
-                    customerService.getCustomerById(agreement.getCustomerId()));
-            model.addAttribute("car", carService.getCarByCarNumber(agreement.getCarNumber()));
-        } else{
-            List<Customer> customers = customerService.getAllCustomers();
 
-            if(customers.isEmpty()){
-                model.addAttribute("noCustomers", true);
-                return "CreateCustomer";
-            }
-            List<Car> cars = carService.getAllCars(null)
-            model.addAttribute("customers", customers);
-            model.addAttribute("cars", cars);
-        }
-        model.addAttribute("agreement", agreement);
+        model.addAttribute("leasingAgreement", agreement);
+        model.addAttribute("customers", customers);
+        model.addAttribute("cars", cars);
         model.addAttribute("locations", locationService.getAll());
         model.addAttribute("noCustomers", customers.isEmpty());
 
         if(error!=null){
             model.addAttribute("error", error);
-            return "dataregistration/createAgreements";
+            return "dataregistration/create";
         }
         auth.buildNav(session, model);
-        return "dataregistration/createAgreements";
+        return "dataregistration/create";
     }
+
+    public String helperMethod()
+
 
     //Ava SHOW ONE LEASING AGREEMENT
     @GetMapping("/leasing/{agreementId}/show")
