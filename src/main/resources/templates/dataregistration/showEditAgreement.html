@@ -14,17 +14,24 @@
 <main class="container">
         <h1 th:text="${editMode ? 'Edit Agreement' : 'Details'}"></h1>
         <p class="subtitle" th:if="${editMode}">Editing a Leasing Agreement will Overwrite the existing Agreement</p>
-        <p class="subtitle" th:unless="${editMode}">Agreement types of: UNLIMITED can be EXTENDED (duration) in Edit</p>
+        <p class="subtitle" th:unless="${editMode}">Agreement type of: UNLIMITED can be EXTENDED (duration) in Edit.</p>
     <!-- -->
         <p th:if="${error}" th:text="${error}"></p>
+        <p th:if="${success}" th:text="${success}"></p>
 
     <div class="card" th:if="${!editMode}">
         <h1>Close Agreement</h1>
-        <p>This agreement STATUS: <span th:if="${agreement.isClosed}">CLOSED</span>
-            <span th:if="${!agreement.isClosed}">ACTIVE</span></span><br>
-        This agreement TYPE: <span th:if="${agreement.isLimited()}">LIMITED</span>
-            <span th:if="${!agreement.isLimited()}">UNLIMITED</span></span><br></p>
-        <a class="btn">Close</a>
+        <p>Caution: Closing an active agreement is permanent are there's no 'are you sure' option.</p>
+        <small>This agreement status is:
+            <span th:if="${agreement.isClosed()}">CLOSED</span>
+            <span th:if="${!agreement.isClosed()}">ACTIVE</span>
+            and agreement type is:
+            <span th:if="${agreement.isLimited()}">LIMITED. <br></span>
+            <span th:if="${!agreement.isLimited()}">UNLIMITED.<br></span>
+        </small>
+        <form th:action="@{/leasing/{id}/close(id=${agreement.agreementId})}" method="post">
+            <button type="submit" class="btn">Close</button>
+        </form>
     </div>
 
 

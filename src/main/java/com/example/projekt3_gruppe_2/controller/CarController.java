@@ -69,7 +69,7 @@ public class CarController {
             return "redirect:/cars";
         }
         model.addAttribute("car", car);
-        model.addAttribute("leasingAgreement", leasingAgreementService.getLeasingByCarNumber(car.getCarNumber()));
+        model.addAttribute("leasingAgreement", leasingAgreementService.getAgreementsByCarNumber(car.getCarNumber()));
         model.addAttribute("prePurchaseAgreement", prePurchaseService.getPrePurchaseByCarNumber(car.getCarNumber()));
         model.addAttribute("conditionReport", conditionReportService.getReportByCarNumber(car.getCarNumber()));
         auth.buildNav(session, model);

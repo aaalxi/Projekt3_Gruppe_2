@@ -13,7 +13,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-//jdbc template throws exceptions, needs to be handled
 @Service
 public class LeasingAgreementService {
     private final LeasingAgreementRepository leasingAgreementRepository;
@@ -74,39 +73,20 @@ public class LeasingAgreementService {
         return null;
     }
 
-
-    //Ava
-    public void extendAgreement (int agreementId, LocalDate newEndDate){
-        LeasingAgreement agreement = getById(agreementId);
-
-        if (agreement == null){
-            throw new IllegalArgumentException("Agreement doesn't exist");
-        }//Checks limited
-        if (agreement.isLimited()){
-            throw new IllegalArgumentException("Leasing agreement type is: Limited");
-        }
-        if (agreement.isClosed()){
-            throw new IllegalArgumentException("Agreement is closed");
-        }
-        //Maximum end date 5 months after start date
-        LocalDate maxEndDate = agreement.getStartDate().plusDays(1095);
-
-        if (!newEndDate.isAfter(agreement.getEndDate())){
-            throw new IllegalArgumentException("New end date must be later!");
-        }
-        if (newEndDate.isAfter(maxEndDate)){
-            throw new IllegalArgumentException("Maximum of 36 months!");
-        }
-        leasingAgreementRepository.updateEndDate(agreementId, newEndDate);
+    //Nicklas
+    public List<LeasingAgreement> getActiveAgreements(){
+        return leasingAgreementRepository.getActiveAgreements();
     }
 
-    public LeasingAgreement getLeasingByPrepurchaseId(int id){
+
+    public LeasingAgreement getAgreementsByPrepurchaseId(int id){
         return leasingAgreementRepository.getByPrepurchaseId(id);
     }
 
-    public LeasingAgreement getLeasingByCarNumber(int carNumber) {
+    public LeasingAgreement getAgreementsByCarNumber(int carNumber) {
         return leasingAgreementRepository.getLatestByCarNumber(carNumber);
     }
+
 
     //Ava
     @Transactional
@@ -119,17 +99,19 @@ public class LeasingAgreementService {
         if (agreement.isClosed()){
             throw new IllegalArgumentException("Agreement already closed!");
         }
+
+        //Check if end date has been reached, end date is after
+        if(agreement.getEndDate() == null ||
+                agreement.getEndDate().isAfter(LocalDate.now())){
+            throw new IllegalArgumentException("End date has not been reached yet");
+        }
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
+
         if (car == null){
             throw new IllegalArgumentException("Car does not exist");
-        }
+        }//End date has been reached
         leasingAgreementRepository.endAgreement(agreementId); //this one sets isClosed to true
         carService.updateStatus(car.getFrameNumber(), CarStatus.MAINTENANCE);
-    }
-
-    //Nicklas
-    public List<LeasingAgreement> getActiveAgreements(){
-        return leasingAgreementRepository.getActiveAgreements();
     }
 
     // Nicklas
@@ -173,15 +155,17 @@ public class LeasingAgreementService {
     public LeasingAgreement getLeasingAgreementById(int id) {
         return leasingAgreementRepository.getById(id);
     }
+
     public LeasingAgreement getById(int agreementId){
         return leasingAgreementRepository.getById(agreementId);
     }
+
     //transactional only important here if used with other queries after
     @Transactional
     public void updateLeasingAgreement(int agreementId,
                                        LeasingAgreement submitAgreement){
-
         LeasingAgreement existingAgreement = getById(agreementId);
+
         if (existingAgreement == null){
             throw new IllegalArgumentException("Agreement does not exist");
         }
@@ -243,7 +227,7 @@ public class LeasingAgreementService {
         return null;
     }
 
-    //Returns null if validated
+    //Returns null if dates are valid
     private String validateAgreementDates(LeasingAgreement agreement,
                                           Integer extendDays){
         if(agreement.getStartDate()==null){

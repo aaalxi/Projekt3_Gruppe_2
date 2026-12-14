@@ -245,8 +245,31 @@ public class LeasingAgreementController {
         model.addAttribute("pickupLocation", pickupLocation);
         model.addAttribute("dropoffLocation", dropoffLocation);
         auth.buildNav(session, model);
-
         return "LeasingDetails";
+    }
+
+    @PostMapping("/leasing/{agreementId}/close")
+    public String closeAgreement(HttpSession session,
+                                 Model model,
+                                 @PathVariable int agreementId){
+        if (!auth.canSeeLeasing(session)){
+            return "redirect:/dashboard";
+        }
+
+        LeasingAgreement agreement = leasingAgreementService.getById(agreementId);
+
+        if(agreement==null){
+            return "redirect:/leasing";
+        }
+        try{
+            leasingAgreementService.endAgreement(agreementId);
+            agreement = leasingAgreementService.getById(agreementId);
+            helperEditAgreement(session, model, agreement, null, false);
+            model.addAttribute("success", "Agreement is closed");
+        } catch (IllegalArgumentException e){
+            helperEditAgreement(session, model, agreement, e.getMessage(), false);
+        }
+        return "dataregistration/showEditAgreement";
     }
 
 }
