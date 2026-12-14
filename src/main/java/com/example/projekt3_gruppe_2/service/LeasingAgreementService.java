@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,39 +51,17 @@ public class LeasingAgreementService {
         } //Connecting selected car to agreement
         agreement.setCarNumber(car.getCarNumber());
 
-        //Check start date
-        if(agreement.getStartDate()==null){
-            return "Start date is required";
-        }
-
-        //Check agreement type, limited is fixed and can't be changed
-        if (agreement.isLimited()){
-            agreement.setEndDate(agreement.getStartDate().plusDays(150));
-        } else {     //90 is the minimum for unlimited can be extended 1095 days = 36 months
-            if(agreementDays == null ||agreementDays < 90 || agreementDays > 1095){
-                return "Duration must be between 90 and 1095 days";
-            }
-            agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
+        //Check dates
+        String dateError = validateAgreementDates(agreement, agreementDays);
+        if(dateError!=null){
+            return dateError;
         }
 
         //Check locations
-        Location pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
-        Location dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
+        String locationError = validateLocations(agreement);
 
-        if(pickupLocation == null || dropoffLocation == null){
-            return "Location does not exist";
-        }
-
-        if(pickupLocation.isDS()){
-            if(!dropoffLocation.isFDM()){
-                return "DS Pickup requires FDM Dropoff adress";
-            }
-
-        } else {
-            if(pickupLocation.isFDM()|| dropoffLocation.isDS() ||
-                    dropoffLocation.isFDM()){
-                return "Bilabonnement Pickup adress requires Bilabonnement Dropoff adress";
-            }
+        if(locationError!=null){
+            return locationError;
         }
 
         //If this fails with runtimeE transactions rolls back
@@ -98,7 +77,7 @@ public class LeasingAgreementService {
 
     //Ava
     public void extendAgreement (int agreementId, LocalDate newEndDate){
-        LeasingAgreement agreement = leasingAgreementRepository.getById(agreementId);
+        LeasingAgreement agreement = getById(agreementId);
 
         if (agreement == null){
             throw new IllegalArgumentException("Agreement doesn't exist");
@@ -132,7 +111,7 @@ public class LeasingAgreementService {
     //Ava
     @Transactional
     public void endAgreement(int agreementId){
-        LeasingAgreement agreement = leasingAgreementRepository.getById(agreementId);
+        LeasingAgreement agreement = getById(agreementId);
 
         if(agreement == null){
             throw new IllegalArgumentException("Agreement does not exist");
@@ -194,4 +173,95 @@ public class LeasingAgreementService {
     public LeasingAgreement getLeasingAgreementById(int id) {
         return leasingAgreementRepository.getById(id);
     }
+    public LeasingAgreement getById(int agreementId){
+        return leasingAgreementRepository.getById(agreementId);
+    }
+    //transactional only important here if used with other queries after
+    @Transactional
+    public void updateLeasingAgreement(int agreementId,
+                                       LeasingAgreement submitAgreement){
+
+        LeasingAgreement existingAgreement = getById(agreementId);
+        if (existingAgreement == null){
+            throw new IllegalArgumentException("Agreement does not exist");
+        }
+        //Update fields that are editable
+        existingAgreement.setPrice(submitAgreement.getPrice());
+        existingAgreement.setEndDate(submitAgreement.getEndDate()); //using this to calculate extendDays
+        existingAgreement.setMaximumKilometers(submitAgreement.getMaximumKilometers());
+        existingAgreement.setPickupLocationId(submitAgreement.getPickupLocationId());
+        existingAgreement.setDropoffLocationId(submitAgreement.getDropoffLocationId());
+
+        Integer extendDays = null;
+
+        if (!existingAgreement.isLimited()){
+            if(existingAgreement.getEndDate()==null){
+                throw new IllegalArgumentException("End date is required");
+            } //Control of startDate before calculate ChronoUnit throws NullPointerException
+            if(existingAgreement.getStartDate()==null){
+                throw new IllegalArgumentException("Start date is required");
+            }
+            extendDays = (int) ChronoUnit.DAYS.between(existingAgreement.getStartDate(),
+                    existingAgreement.getEndDate());
+        }
+        //Check dates
+        String dateError = validateAgreementDates(existingAgreement, extendDays);
+
+        if(dateError!=null){
+            throw new IllegalArgumentException(dateError);
+        }
+
+        //Check locations
+        String locationError = validateLocations(existingAgreement);
+        if(locationError!=null){
+            throw new IllegalArgumentException(locationError);
+        }
+        leasingAgreementRepository.updateAgreement(existingAgreement);
+    }
+
+    //returns null if locations are valid
+    public String validateLocations(LeasingAgreement agreement){
+        //Check locations
+        Location pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
+        Location dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
+
+        if(pickupLocation == null || dropoffLocation == null){
+            return "Location does not exist";
+        }
+
+        if(pickupLocation.isDS()){
+            if(!dropoffLocation.isFDM()){
+                return "DS Pickup requires FDM Dropoff adress";
+            }
+
+        } else {
+            if(pickupLocation.isFDM()|| dropoffLocation.isDS() ||
+                    dropoffLocation.isFDM()){
+                return "Bilabonnement Pickup adress requires Bilabonnement Dropoff adress";
+            }
+        }
+        return null;
+    }
+
+    //Returns null if validated
+    private String validateAgreementDates(LeasingAgreement agreement,
+                                          Integer extendDays){
+        if(agreement.getStartDate()==null){
+            return "start date is required";
+        }
+        if(agreement.isLimited()){
+            LocalDate limitedEndDate = agreement.getStartDate().plusDays(150);
+            if(!agreement.getEndDate().equals(limitedEndDate)){
+                return "A limited agreement can't be changed from 150 days";
+            }
+            return null;
+        }
+        if (extendDays == null ||extendDays < 90 || extendDays > 1095){
+            return "Duration must be between 90 and 1095 days for unlimited";
+        }
+        agreement.setEndDate(agreement.getStartDate().plusDays(extendDays));
+        return null;
+    }
+
+
 }

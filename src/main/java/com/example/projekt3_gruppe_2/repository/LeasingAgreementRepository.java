@@ -89,24 +89,17 @@ public class LeasingAgreementRepository {
     }
 
     //Ava
-    public int updateAgreement (LeasingAgreement agreement){
+    public void updateAgreement (LeasingAgreement agreement){
         String sql ="UPDATE LeasingAgreement SET " +
-                "car_number = ?, " +
-                "customer_id = ?, " +
-                "is_limited = ?, " +
-                "is_closed = ?, " +
                 "price = ?, " +
                 "maximum_kilometers = ?, " +
-                "start_date = ?, " +
                 "end_date = ?, " +
-                "prepurchase_id = ?, " +
                 "pickup_location_id = ?," +
                 "dropoff_location_id = ? " +
                 "WHERE agreement_id = ?";
-        return jdbcTemplate.update(sql, agreement.getCarNumber(), agreement.getCustomerId(),
-                agreement.isLimited(), agreement.isClosed(), agreement.getPrice(), agreement.getMaximumKilometers(),
-                agreement.getStartDate(), agreement.getEndDate(), agreement.getPrepurchaseId(),
-                agreement.getPickupLocationId(), agreement.getDropoffLocationId(), agreement.getAgreementId());
+        jdbcTemplate.update(sql,  agreement.getPrice(), agreement.getMaximumKilometers(),
+                agreement.getEndDate(), agreement.getPickupLocationId(), agreement.getDropoffLocationId(),
+                agreement.getAgreementId());
     }
 
     public void updateEndDate(int agreementId, LocalDate endDate){

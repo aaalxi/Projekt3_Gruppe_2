@@ -22,15 +22,17 @@ public class UserService {
         return repository.getAllUsers();
     }
 
-    public User findByUserId(int userId) {
+    public User getByUserId(int userId) {
         return repository.getUserById(userId);
     }
 
-    public User findByUsername(String username){
+    public User getByUsername(String username){
         return repository.findByUsername(username);
     }
     public void createUser(User user){
-        String hashedPassword = encoder.encode(user.getPassword());
+        String hashedPassword = encoder.encode(user.getPassword()).trim();
+        String trimUsername = user.getUsername().trim();
+        user.setUsername(trimUsername);
         user.setPassword(hashedPassword);
         repository.createUser(user);
     }

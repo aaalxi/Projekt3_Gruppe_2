@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <th:block th:replace="~{fragments/head :: common('Leasing Create')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/forms.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/leasing-create.css}">
+</head>
+<!--Ava -->
+<body>
+<header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+</header>
+
+<main class="container">
+        <h1 th:text="${editMode ? 'Edit Agreement' : 'Details'}"></h1>
+        <p class="subtitle" th:if="${editMode}">Editing a Leasing Agreement will Overwrite the existing Agreement</p>
+        <p class="subtitle" th:unless="${editMode}">Agreement types of: UNLIMITED can be EXTENDED (duration) in Edit</p>
+    <!-- -->
+        <p th:if="${error}" th:text="${error}"></p>
+
+    <div class="card" th:if="${!editMode}">
+        <h1>Close Agreement</h1>
+        <p>This agreement STATUS: <span th:if="${agreement.isClosed}">CLOSED</span>
+            <span th:if="${!agreement.isClosed}">ACTIVE</span></span><br>
+        This agreement TYPE: <span th:if="${agreement.isLimited()}">LIMITED</span>
+            <span th:if="${!agreement.isLimited()}">UNLIMITED</span></span><br></p>
+        <a class="btn">Close</a>
+    </div>
+
+
+    <!-- EDIT OR SHOW AGREEMENT -->
+    <div class="card">
+        <div class="form-group">
+
+            <form th:action="@{/leasing/{id}/edit(id=${agreement.agreementId})}" method="post" th:object="${agreement}">
+
+                <!-- CUSTOMER -->
+                <div class="form-row">
+                    <label>Customer:</label>
+                    <input type="text" th:value="${customer.name + ' - ' + customer.email}" readonly>
+                    <!-- STILL NEED TO SEND WITH WHEN EDIT-->
+
+                </div>
+
+                <!-- CAR -->
+                <div class="form-row">
+                    <label>Car:</label>
+                    <input type="text" th:value="${car.frameNumber}" readonly>
+                </div>
+
+                <!-- AGREEMENT TYPE  -->
+                <div class="form-row">
+                    <label for="limited">Agreement type:</label>
+                    <select id="limited" th:field="*{limited}" disabled>
+                        <option th:value="true">Limited</option>
+                        <option th:value="false">Unlimited</option>
+                    </select>
+                </div>
+
+                <!-- PRICE -->
+                <div class="form-row">
+                    <label for="price">Price</label>
+                    <input type="number" th:field="*{price}" id="price" th:readonly="${!editMode}" min="0">
+                </div>
+
+                <!-- START DATE -->
+                <div class="form-row">
+                    <label for="startDate">Start date:</label>
+                    <input type="date" id="startDate" th:field="*{startDate}" readonly>
+                </div>
+
+                <!-- END DATE -->
+                <div class="form-row">
+                    <label for="endDate">End date:</label>
+                    <input type="date" id="endDate" th:field="*{endDate}" th:readonly="${!editMode}">
+                </div>
+
+
+                <!-- MAXIMUM KILOMETERS -->
+                <div class="form-row">
+                    <label for="maximumKilometers">Maximum Kilometers:</label>
+                    <input type="number" id="maximumKilometers" th:field="*{maximumKilometers}"
+                           th:readonly="${!editMode}" min="0">
+                </div>
+
+                <!-- PICKUP LOCATION -->
+                <div class="form-row">
+                    <label for="pickupLocation">PickUp Location:</label>
+                    <select id="pickupLocation" th:field="*{pickupLocationId}" th:disabled="${!editMode}">
+                        <option value="">Choose pickup adress</option>
+                        <option th:each=" location : ${locations}"
+                                th:value="${location.locationId}"
+                                th:text="${location.streetName + ' ' + location.streetNumber}">
+                        </option>
+                    </select>
+                </div>
+
+
+                <!-- DROPOFF LOCATION -->
+                <div class="form-row">
+                    <label for="dropoffLocation">DropOff Location:</label>
+                    <select id="dropoffLocation" th:field="*{dropoffLocationId}" th:disabled="${!editMode}">
+                        <option value="">Choose dropoff adress</option>
+                        <option th:each=" location : ${locations}"
+                                th:value="${location.locationId}"
+                                th:text="${location.streetName + ' ' + location.streetNumber}">
+                        </option>
+                    </select>
+                </div>
+            <!-- EDIT MODE -->
+                <div class="form-actions">
+                    <div th:if="${editMode}">
+                        <a class="btn" th:href="@{/leasing}">Cancel</a>
+                        <button class="btn" type="submit">Save</button>
+                    </div>
+
+                </div>
+            </form>
+
+            <!-- VIEW MODE -->
+            <div class="form-actions">
+                <div th:unless="${editMode}">
+                    <a class="btn" th:href="@{/leasing}">Back</a>
+                    <a class="btn" th:href="@{/leasing/{id}/edit(id=${agreement.agreementId})}">Edit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

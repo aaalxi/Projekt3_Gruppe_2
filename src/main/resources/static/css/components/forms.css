@@ -4,6 +4,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
+    margin-bottom: 8px;
 }
 
 /* Fields below each other instead of side by side */
@@ -17,18 +18,18 @@
 
 .form-group {
     flex: 1;
-    min-width: 200px;
+    min-width: 150px;
 }
 
 .form-group > label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 2px;
 }
 
 /* Text-like controls (not radio/checkbox or hidden) */
 :is(input, select):not([type="radio"], [type="checkbox"], [type="hidden"]) {
     height: 40px;
-    padding: 0 8px;
+    padding: 0 4px;
     border: 1px solid var(--color-input-border);
     background: var(--color-input-bg);
     font: inherit;
