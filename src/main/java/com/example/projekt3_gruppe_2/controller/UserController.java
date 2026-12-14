@@ -19,6 +19,7 @@ public class UserController {
         this.auth = auth;
     }
 
+    //Nicklas
     @GetMapping("/users")
     public String showUsers(Model model, HttpSession session) {
         if (!auth.isAdmin(session)) {
@@ -28,7 +29,8 @@ public class UserController {
         auth.buildNav(session, model);
         return "userList";
     }
-    //NICKLAS
+
+    //Nicklas
     @GetMapping("/users/{userId}")
     public String editUser(@PathVariable int userId, Model model, HttpSession session,
                            @RequestParam(defaultValue = "false") boolean confirm) {
@@ -46,12 +48,13 @@ public class UserController {
         return "userEdit";
     }
 
+    //Ava, Nicklas
     @GetMapping("/dashboard")
     public String frontpage(HttpSession session,
                             Model model){
         if(!auth.isLoggedIn(session)) {
             return "redirect:/";
-        }//AVA: SENDING USER IN MODEL TO THYMELEAF TO PAGE
+        }
         Integer userId = (Integer) session.getAttribute("userId");
         User user = service.getByUserId(userId);
         model.addAttribute("user", user);
@@ -59,7 +62,7 @@ public class UserController {
         return "Dashboard";
     }
 
-   //NICKLAS
+   //Nicklas
     @PostMapping("/users/{userId}/delete")
     public String deleteUser(@PathVariable int userId, HttpSession session, Model model) {
         if (!auth.isAdmin(session)) {
@@ -74,11 +77,11 @@ public class UserController {
             model.addAttribute("user", service.getByUserId(userId));
             model.addAttribute("error", e.getMessage());
             auth.buildNav(session, model);
-            return "userEdit";      //KAN VI RYKKE DENNE IND I admin PAKKEN
+            return "userEdit";
         }
     }
 
-    //AVA
+    //Ava
     @GetMapping("/admin/createUser")
     public String createUser(HttpSession session,
                              Model model){
@@ -91,7 +94,7 @@ public class UserController {
         return "admin/createUser";
     }
 
-    //AVA
+    //Ava
     @PostMapping("admin/createUser")
     public String postCreateUser(HttpSession session,
                                  @ModelAttribute User user,
@@ -107,5 +110,4 @@ public class UserController {
         service.createUser(user);
         return "redirect:/users";
     }
-
 }
