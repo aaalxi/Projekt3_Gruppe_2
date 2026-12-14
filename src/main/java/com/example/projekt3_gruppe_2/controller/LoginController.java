@@ -30,7 +30,8 @@ public class LoginController {
                         Model model,
                         @RequestParam String username,
                         @RequestParam String password){
-        User user = service.login(username, password);
+        String trimmedUsername = username.trim();
+        User user = service.login(trimmedUsername, password);
         if (user==null){
             model.addAttribute("error", "Wrong password or username");
             return "index";     //Ava, not using redirect here to not lose error

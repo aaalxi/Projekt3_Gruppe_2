@@ -13,7 +13,10 @@
 </header>
 
 <main class="container">
-    <h1>Create Leasing Agreement</h1>
+        <h1>Create Leasing Agreement</h1>
+        <p class="subtitle">When registering a new agreement, be aware it is possible to set start date in the past</p>
+
+
     <div class="card">
         <div th:if="${error}" class="error" th:text="${error}"></div>
 
@@ -23,14 +26,12 @@
             <a th:href="@{/customer/create}">Register Customer</a>
         </div>
 
-        <!--IF THERE ARE CUSTOMERS -->
-        <form th:unless="${noCustomers}"
-              th:action="@{/leasing/create}"
-              th:object="${leasingAgreement}"
-              method="post">
+        <!--IF THERE ARE CUSTOMERS TH:OBJECT-->
+        <form th:unless="${noCustomers}" th:action="@{/leasing/create}" th:object="${agreement}" method="post">
+
             <!-- SHOWING CUSTOMER NAME AND EMAIL: SELECT -->
             <div class="form-group">
-                <label for="customerId">Customer</label>
+                <label for="customerId">Customer:</label>
 
                 <select id="customerId" th:field="*{customerId}" required>
                     <option value="">Choose customer</option>
@@ -43,7 +44,7 @@
 
             <!-- SHOWING CARS -->
             <div class="form-group">
-                <label for="frameNumber">Car</label>
+                <label for="frameNumber">Car:</label>
 
                 <select id="frameNumber" name="frameNumber" required>
                     <option value="">Choose car</option>
@@ -57,20 +58,20 @@
             <!--LEASING AGREEMENT TYPE -->
             <div class="form-group">
                 <small>If agreement type is: Limited the duration will be 150 days</small>
-                <label>Agreement type</label>
+                <label>Agreement type: </label>
 
                 <div>
-                    <input type="radio" id="limited" th:field="*{limited}" value="true" required>
-                    <label for="limited">Limited</label>
+                    <input type="radio" id="isLimited" th:field="*{limited}" value="true" required>
+                    <label for="isLimited">Limited</label>
 
                     <input type="radio" id="unlimited" th:field="*{limited}" value="false" required>
-                    <label for="unlimited">Unlimited</label>
+                    <label for="isLimited">Unlimited</label>
                 </div>
             </div>
 
             <!-- AGREEMENT DURATION -->
             <div class="form-group">
-                <label for="agreementDays">Duration in days</label> <!-- standard 3 years, 36 months = 1095 -->
+                <label for="agreementDays">Duration in days:</label> <!-- standard 3 years, 36 months = 1095 -->
                 <input type="number" id="agreementDays" name="agreementDays" min="90" max="1095"
                        placeholder="Minimum 90 days" th:value="${param.agreementDays}">
                 <small>Only used for unlimited agreements</small>
@@ -78,7 +79,7 @@
 
             <!--PICK UP LOCATION-->
             <div class="form-group">
-                <label for="pickupLocationId">Pickup adress</label>
+                <label for="pickupLocationId">Pickup adress:</label>
                 <select id="pickupLocationId" th:field="*{pickupLocationId}" required>
                     <option value="">Choose pickup adress</option>
                     <option th:each="location : ${locations}"
@@ -90,10 +91,10 @@
 
             <!-- DROPOFF LOCATION -->
             <div class="form-group">
-                <label for="dropoffLocationId">Dropoff adress</label>
+                <label for="dropoffLocationId">Dropoff adress:</label>
 
                 <select id="dropoffLocationId" th:field="*{dropoffLocationId}">
-                    <option value="">Choose dropoff adress</option>
+                    <option value="">Choose dropoff adress:</option>
                     <option th:each="location : ${locations}"
                             th:value="${location.locationId}"
                             th:text="${location.postalCode + ' ' + location.streetName + ' ' + location.streetNumber}">
@@ -104,20 +105,20 @@
 
             <!--PRICE -->
             <div class="form-group">
-                <label for="price">Price</label>
+                <label for="price">Price:</label>
                 <input type="number" id="price" th:field="*{price}" step="any" min="0" required>
             </div>
 
             <!--MAXIMUM KILOMETERS -->
             <div class="form-group">
-                <label for="maximumKilometers">Maximum Kilometers</label>
+                <label for="maximumKilometers">Maximum Kilometers:</label>
                 <input type="number" id="maximumKilometers" th:field="*{maximumKilometers}" min="0" required>
             </div>
 
 
             <!--START DATE -->
             <div class="form-group">
-                <label for="startDate">Start date</label>
+                <label for="startDate">Start date:</label>
                 <input type="date" id="startDate" th:field="*{startDate}" required>
             </div>
             <div class="form-actions">

@@ -36,7 +36,7 @@ public class UserController {
             return "redirect:/dashboard";
         }
 
-        User user = service.findByUserId(userId);
+        User user = service.getByUserId(userId);
         if (user == null) {
             return "redirect:/users";
         }
@@ -53,7 +53,7 @@ public class UserController {
             return "redirect:/";
         }//AVA: SENDING USER IN MODEL TO THYMELEAF TO PAGE
         Integer userId = (Integer) session.getAttribute("userId");
-        User user = service.findByUserId(userId);
+        User user = service.getByUserId(userId);
         model.addAttribute("user", user);
         auth.buildNav(session, model);
         return "Dashboard";
@@ -71,7 +71,7 @@ public class UserController {
             service.deleteUser(userId, sessionUserId);
             return "redirect:/users";
         } catch (IllegalArgumentException e) {
-            model.addAttribute("user", service.findByUserId(userId));
+            model.addAttribute("user", service.getByUserId(userId));
             model.addAttribute("error", e.getMessage());
             auth.buildNav(session, model);
             return "userEdit";      //KAN VI RYKKE DENNE IND I admin PAKKEN
@@ -99,7 +99,7 @@ public class UserController {
         if(!auth.isAdmin(session)) {
             return "redirect:/dashboard";
         }
-        if(service.findByUsername(user.getUsername()) !=null){
+        if(service.getByUsername(user.getUsername()) !=null){
             model.addAttribute("error", "Username already exists");
             model.addAttribute("roles", Role.values());
             return "admin/createUser";

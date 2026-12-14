@@ -26,6 +26,7 @@ public class AuthenticationService {
     //Ava
     public User login(String username, String passwordHashed){
         User user = repository.findByUsername(username);
+
         if (user==null){
             return null;
         }
@@ -117,7 +118,5 @@ public class AuthenticationService {
         model.addAttribute("navUsers", canSeeUsers(session));
         model.addAttribute("navTrimLevels", canSeeTrimLevels(session));
     }
-
-
 
 }

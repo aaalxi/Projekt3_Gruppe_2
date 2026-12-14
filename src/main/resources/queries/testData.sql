@@ -1,13 +1,13 @@
 -- ALL INSERTION TO TEST DATA IN THIS FILE --
 
 USE projekt3_gruppe_2_db;
-
+-- PASSWORD FOR ALL: demo
 INSERT INTO User(username, password_hashed, role)
 VALUES
-    ( 'demo', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'ADMIN'),
-    ( 'Benjamin', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'DATA_REGISTRATION'),
-    ('Niels','$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'DAMAGE_AND_REPAIR'),
-    ( 'Jannick', '$2a$10$/h8upgAMsvJs6knWd.WtXOKXF1gbgYdq3aVwJrzFGPcFbvvr81C9W', 'BUSINESS_DEVELOPER');
+    ( 'demo', '$2a$10$xWZLPFi6duyATXwpJaTY/OdrFjsjOa8pFgSiVLocYFvmGKzCFvTZe', 'ADMIN'),
+    ( 'Benjamin', '$2a$10$xWZLPFi6duyATXwpJaTY/OdrFjsjOa8pFgSiVLocYFvmGKzCFvTZe', 'DATA_REGISTRATION'),
+    ('Niels','$2a$10$xWZLPFi6duyATXwpJaTY/OdrFjsjOa8pFgSiVLocYFvmGKzCFvTZe', 'DAMAGE_AND_REPAIR'),
+    ( 'Jannick', '$2a$10$xWZLPFi6duyATXwpJaTY/OdrFjsjOa8pFgSiVLocYFvmGKzCFvTZe', 'BUSINESS_DEVELOPER');
 
 
 -- BRANDS

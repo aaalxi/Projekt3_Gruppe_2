@@ -124,7 +124,7 @@ class UserControllerUnitTest {
         when(auth.isAdmin(session)).thenReturn(true);
         when(session.getAttribute("currentUserId")).thenReturn(1);
         doThrow(new IllegalArgumentException("You cannot delete yourself")).when(service).deleteUser(1, 1);
-        when(service.findByUserId(1)).thenReturn(user);
+        when(service.getByUserId(1)).thenReturn(user);
 
         // Execution
         String view = controller.deleteUser(1, session, model);
@@ -154,7 +154,7 @@ class UserControllerUnitTest {
         // Precondition
         when(auth.isAdmin(session)).thenReturn(true);
         when(user.getUsername()).thenReturn("jesper");
-        when(service.findByUsername("jesper")).thenReturn(mock(User.class));
+        when(service.getByUsername("jesper")).thenReturn(mock(User.class));
 
         // Execution
         String view = controller.postCreateUser(session, user, model);
@@ -172,7 +172,7 @@ class UserControllerUnitTest {
         // Precondition
         when(auth.isAdmin(session)).thenReturn(true);
         when(user.getUsername()).thenReturn("newuser");
-        when(service.findByUsername("newuser")).thenReturn(null);
+        when(service.getByUsername("newuser")).thenReturn(null);
 
         // Execution
         String view = controller.postCreateUser(session, user, model);

@@ -101,8 +101,6 @@ public class PrePurchaseRepository {
 
     // Jesper - Omdanner en database række til en PrePurchase-aftale og bevarer et eventuelt null-aftale-id.
     private PrePurchaseAgreement mapPrePurchaseAgreement(ResultSet rs) throws SQLException {
-        int leasingAgreementId = rs.getInt("leasing_agreement_id");
-        Integer nullableLeasingAgreementId = rs.wasNull() ? null : leasingAgreementId;
         return new PrePurchaseAgreement(
                 rs.getInt("prepurchase_id"),
                 rs.getInt("car_number"),

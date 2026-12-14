@@ -1,6 +1,8 @@
 package com.example.projekt3_gruppe_2.model;
 
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -13,7 +15,9 @@ public class LeasingAgreement {
     private boolean isClosed;
     private BigDecimal price;
     private int maximumKilometers;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate startDate;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
     private Integer prepurchaseId;
     private Integer pickupLocationId;
@@ -75,7 +79,7 @@ public class LeasingAgreement {
     public boolean isLimited() {
         return isLimited;
     }
-
+    //this why it's named *{limited} and not *{isLimited}
     public void setLimited(boolean limited) {
         isLimited = limited;
     }

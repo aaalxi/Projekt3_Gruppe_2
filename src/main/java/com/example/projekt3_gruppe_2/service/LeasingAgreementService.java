@@ -98,7 +98,7 @@ public class LeasingAgreementService {
 
     //Ava
     public void extendAgreement (int agreementId, LocalDate newEndDate){
-        LeasingAgreement agreement = leasingAgreementRepository.getById(agreementId);
+        LeasingAgreement agreement = getById(agreementId);
 
         if (agreement == null){
             throw new IllegalArgumentException("Agreement doesn't exist");
@@ -128,7 +128,7 @@ public class LeasingAgreementService {
     //Ava
     @Transactional
     public void endAgreement(int agreementId){
-        LeasingAgreement agreement = leasingAgreementRepository.getById(agreementId);
+        LeasingAgreement agreement = getById(agreementId);
 
         if(agreement == null){
             throw new IllegalArgumentException("Agreement does not exist");
@@ -187,4 +187,25 @@ public class LeasingAgreementService {
         return leasingAgreementRepository.getAll();
     }
 
+    public LeasingAgreement getById(int agreementId){
+        return leasingAgreementRepository.getById(agreementId);
+    }
+
+    public void updateLeasingAgreement(int agreementId, LeasingAgreement submitAgreement){
+        LeasingAgreement existingAgreement = getById(agreementId);
+        if (existingAgreement == null){
+            throw new IllegalArgumentException("Agreement does not exist");
+        }
+        //Business logic is missing
+
+        //Update fields that are editable
+        existingAgreement.setLimited(submitAgreement.isLimited());
+        existingAgreement.setPrice(submitAgreement.getPrice());
+        existingAgreement.setStartDate(submitAgreement.getStartDate());
+        existingAgreement.setEndDate(submitAgreement.getEndDate());
+        existingAgreement.setMaximumKilometers(submitAgreement.getMaximumKilometers());
+        existingAgreement.setPickupLocationId(submitAgreement.getPickupLocationId());
+        existingAgreement.setDropoffLocationId(submitAgreement.getDropoffLocationId());
+        leasingAgreementRepository.updateAgreement(existingAgreement);
+    }
 }

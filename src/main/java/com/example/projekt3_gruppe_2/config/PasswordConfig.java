@@ -1,5 +1,6 @@
 package com.example.projekt3_gruppe_2.config;
 
+import com.example.projekt3_gruppe_2.model.Brand;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

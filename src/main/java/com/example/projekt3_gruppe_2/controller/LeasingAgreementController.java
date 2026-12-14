@@ -5,10 +5,7 @@ import com.example.projekt3_gruppe_2.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -33,13 +30,13 @@ public class LeasingAgreementController {
         this.customerService=customerService;
         this.locationService=locationService;
     }
-    //localhost:8080/leasing
+    //Ava localhost:8080/leasing SEE OVERVIEW OF ALL LEASING-AGREEMENTS + CREATE NEW BTN
     @GetMapping("/leasing")
     public String showLeasingAgreementsList(HttpSession session,
                                             Model model){
         if (!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
-            return "Dashboard";
+            return "redirect:/dashboard";
         }
         List<Car> cars = carService.getAllCars(null, null, null);
         model.addAttribute("leasingAgreements" , leasingAgreementService.getActiveAgreements());
@@ -48,22 +45,21 @@ public class LeasingAgreementController {
         model.addAttribute("locations", locationService.getAll());
         model.addAttribute("today", LocalDate.now());
         auth.buildNav(session, model);
-        return "dataregistration/leasingAgreementsList";
+        return "dataregistration/agreementsList";
     }
 
-    //Ava
-    @GetMapping("leasing/create")
+    //Ava SHOW CREATE NEW LEASING AGREEMENT
+    @GetMapping("/leasing/create")
     public String showCreateLeasingAgreement(HttpSession session, Model model){
         if (!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
-            return "Dashboard";
+            return "redirect:/dashboard";
         }
-        auth.buildNav(session, model);
-        return showCreateAgreement(session, model, new LeasingAgreement(), null);
+        return helperMethod(session, model, new LeasingAgreement(), null, false);
     }
 
-    //Ava
-    @PostMapping("leasing/create")
+    //Ava CREATING NEW LEASING AGREEMENT
+    @PostMapping("/leasing/create")
     public String createLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
                                          @RequestParam String frameNumber,
                                          @RequestParam(required = false) Integer agreementDays,
@@ -71,44 +67,120 @@ public class LeasingAgreementController {
                                          Model model){
         if(!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
-            return "Dashboard";
+            return "redirect:/dashboard";
         }
         String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber,
                 agreementDays);
 
         if(error!=null){
-            return showCreateAgreement(session, model, agreement, error);
+            return helperMethod(session, model, agreement, error, false);
         }
-        return "redirect:/leasing";
+        return "redirect:/leasing"; //CONTROLLER /LEASING ENDPOINT
     }
 
-    //Helper method to POST("leasing/create") and GET("leasing/create")
-    public String showCreateAgreement(HttpSession session,
-                                      Model model,
-                                      LeasingAgreement agreement,
-                                      String error){
+    //Ava HELPER METHOD TO POST("leasing/create") and GET("leasing/create")
+    public String helperMethod(HttpSession session,
+                               Model model,
+                               LeasingAgreement agreement,
+                               String error,
+                               boolean showOneAgreement){
 
-        List<Customer> customers = customerService.getAllCustomers();
+
         if(customers.isEmpty()){
             model.addAttribute("noCustomers", true);
             return "CreateCustomer";
         }
         List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
+        if(showOneAgreement){
+            model.addAttribute("customer",
+                    customerService.getCustomerById(agreement.getCustomerId()));
+            model.addAttribute("car", carService.getCarByCarNumber(agreement.getCarNumber()));
+        } else{
+            List<Customer> customers = customerService.getAllCustomers();
 
-        model.addAttribute("leasingAgreement", agreement);
-        model.addAttribute("customers", customers);
-        model.addAttribute("cars", cars);
+            if(customers.isEmpty()){
+                model.addAttribute("noCustomers", true);
+                return "CreateCustomer";
+            }
+            List<Car> cars = carService.getAllCars(null)
+            model.addAttribute("customers", customers);
+            model.addAttribute("cars", cars);
+        }
+        model.addAttribute("agreement", agreement);
         model.addAttribute("locations", locationService.getAll());
         model.addAttribute("noCustomers", customers.isEmpty());
 
         if(error!=null){
             model.addAttribute("error", error);
-            return "dataregistration/create";
+            return "dataregistration/createAgreements";
         }
         auth.buildNav(session, model);
-        return "dataregistration/create";
+        return "dataregistration/createAgreements";
     }
 
+    //Ava SHOW ONE LEASING AGREEMENT
+    @GetMapping("/leasing/{agreementId}/show")
+    public String showAgreement(HttpSession session,
+                                    Model model,
+                                    @PathVariable int agreementId){
+        if (!auth.canSeeLeasing(session)){
+            model.addAttribute("error", "Not allowed access to: Leasing-agreements");
+            return "redirect:/dashboard";
+        }
+        LeasingAgreement agreement = leasingAgreementService.getById(agreementId);
+        if(agreement == null){
+            model.addAttribute("error", "Agreement doesn't exist");
+            return "redirect:/leasing";
+        }
+        model.addAttribute("editMode", false);
+        helperMethod(session, model, agreement, null, true);
+        return "dataregistration/showEditAgreement";
+    }
+
+
+    //Ava EDIT ONE LEASING AGREEMENT
+    @GetMapping("/leasing/{agreementId}/edit")
+    public String editAgreement(HttpSession session,
+                                    Model model,
+                                    @PathVariable int agreementId){
+        if (!auth.canSeeLeasing(session)){
+            model.addAttribute("error", "Not allowed access to: Leasing-agreements");
+            return "redirect:/dashboard";
+        }
+        LeasingAgreement agreement = leasingAgreementService.getById(agreementId);
+
+        model.addAttribute("editMode", true);
+        helperMethod(session, model, agreement, null, true);
+        return "dataregistration/showEditAgreement";
+    }
+
+    //Ava SAVE THE EDITED LEASING AGREEMENT
+    @PostMapping("/leasing/{agreementId}/edit")
+    public String editAgreement(HttpSession session,
+                                Model model,
+                                @PathVariable int agreementId,
+                                @ModelAttribute LeasingAgreement agreement,
+                                @RequestParam (required = false) Integer extendDays){
+        if (!auth.canSeeLeasing(session)){
+            model.addAttribute("error", "Not allowed access to: Leasing-agreements");
+            return "redirect:/dashboard";
+        }
+        try{
+            leasingAgreementService.updateLeasingAgreement(agreementId, agreement);
+            return "redirect:/leasing";
+        }catch (IllegalArgumentException e){
+            LeasingAgreement existingAgreement = leasingAgreementService.getById(agreementId);
+            if (existingAgreement == null){
+                return "redirect:/leasing";
+            }
+            agreement.setAgreementId(agreementId);
+            model.addAttribute("editMode", true);
+            helperMethod(session, model, agreement, e.getMessage(), true);
+            return "dataregistration/showEditAgreement";
+        }
+    }
+
+    //Nicklas
     @GetMapping("/overview/leasing")
     public String showLeasingOverview(Model model, HttpSession session) {
         LeasedCarsOverview overview = leasingAgreementService.getLeasedCarsOverview();
