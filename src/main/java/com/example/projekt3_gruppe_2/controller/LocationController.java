@@ -52,9 +52,10 @@ public class LocationController {
                 || isBlank(location.getTownName())
                 || isBlank(location.getStreetName())
                 || isBlank(location.getStreetNumber())
-                || (!"DS".equals(locationType) && !"FDM".equals(locationType))) {
+                || (locationType != null && !locationType.isBlank()
+                && !"DS".equals(locationType) && !"FDM".equals(locationType))) {
             model.addAttribute("locationType", locationType);
-            model.addAttribute("error", "Enter a town, a four-digit postal code, a street, a street number, and choose DS or FDM.");
+            model.addAttribute("error", "Enter a town, a four-digit postal code, a street, and a street number.");
             auth.buildNav(session, model);
             return "admin/createLocation";
         }
