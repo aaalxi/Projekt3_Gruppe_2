@@ -46,6 +46,11 @@
                            th:checked="${locationType == 'FDM'}">
                     FDM location
                 </label>
+                <label>
+                    <input type="radio" name="locationType" value=""
+                           th:checked="${locationType == ''}">
+                    Bilabonnement location
+                </label>
             </fieldset>
             <div class="form-actions">
                 <button class="btn" type="submit">Create</button>
