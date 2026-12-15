@@ -134,7 +134,6 @@ public class AuthenticationService {
 
     public boolean canSeeMonthlyIncome(HttpSession session) {
         return hasAnyRole(session,
-                Role.ADMIN,
                 Role.BUSINESS_DEVELOPER);
     }
 
