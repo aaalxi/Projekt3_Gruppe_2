@@ -67,6 +67,15 @@
                 </div>
             </div>
 
+            <!-- AGREEMENT DURATION -->
+            <div class="form-group">
+                <label for="agreementDays">Duration in days:</label> <!-- standard 3 years, 36 months = 1095 -->
+                <input type="number" id="agreementDays" name="agreementDays" min="90" max="1095"
+                       placeholder="Minimum 90 days" th:value="${param.agreementDays}">
+                <small>Only used for unlimited agreements</small>
+            </div>
+
+
             <!--PICK UP LOCATION-->
             <div class="form-group">
                 <label for="pickupLocationId">Pickup adress:</label>
@@ -112,11 +121,6 @@
                 <input type="date" id="startDate" th:field="*{startDate}" required>
             </div>
 
-            <!--END DATE -->
-            <div class="form-group">
-                <label for="endDate">End date:</label>
-                <input type="date" id="endDate" th:field="*{endDate}" required>
-            </div>
             <div class="form-actions">
                 <a class="btn" th:href="@{/leasing}">Back</a>
                 <button class="btn" type="submit">Create</button>

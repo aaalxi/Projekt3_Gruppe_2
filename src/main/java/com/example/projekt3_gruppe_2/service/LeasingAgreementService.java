@@ -35,7 +35,7 @@ public class LeasingAgreementService {
     //Ava, if
     @Transactional
     public String createLeasingAgreement(LeasingAgreement agreement,
-                                       String frameNumber){
+                                       String frameNumber, Integer agreementDays){
         //Check if customer exist, sending error to controller if not
         Customer customer = customerService.getCustomerById(agreement.getCustomerId());
         if (customer == null){
@@ -48,6 +48,8 @@ public class LeasingAgreementService {
             return "Car it not leasable";
         } //Connecting selected car to agreement
         agreement.setCarNumber(car.getCarNumber());
+
+        agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
 
         //Check dates
         String dateError = validateAgreementDates(agreement);
@@ -70,7 +72,7 @@ public class LeasingAgreementService {
     }
 
     //Ava, Checks start and end date from agreement type, returns null if dates are valid
-    private String validateAgreementDates(LeasingAgreement agreement){
+    private String validateAgreementDates(LeasingAgreement agreement, Integer agreementDays){
         LocalDate startDate = agreement.getStartDate();
         LocalDate endDate = agreement.getEndDate();
 

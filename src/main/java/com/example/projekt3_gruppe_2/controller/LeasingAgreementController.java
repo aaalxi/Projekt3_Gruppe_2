@@ -68,13 +68,14 @@ public class LeasingAgreementController {
     @PostMapping("/leasing/create")
     public String createLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
                                          @RequestParam String frameNumber,
+                                         @RequestParam (required = false) int agreementDays,
                                          HttpSession session,
                                          Model model){
         if(!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "redirect:/dashboard";
         }
-        String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber);
+        String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber, agreementDays);
         //Check if customer list is empty
         if(error!=null){
             boolean hasCustomers = helperCreateAgreement(session, model, agreement, error);
