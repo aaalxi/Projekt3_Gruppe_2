@@ -59,7 +59,7 @@ public class LeasingAgreementController {
         boolean hasCustomers = helperCreateAgreement(session, model,
                 new LeasingAgreement(), null);
         if(!hasCustomers){
-            return "createCustomer";
+            return "CreateCustomer";
         }
         return "dataregistration/createAgreements";
     }
@@ -79,7 +79,7 @@ public class LeasingAgreementController {
         if(error!=null){
             boolean hasCustomers = helperCreateAgreement(session, model, agreement, error);
             if(!hasCustomers){
-                return "createCustomer";
+                return "CreateCustomer";
             }
             return "dataregistration/createAgreements";
         }
@@ -239,21 +239,12 @@ public class LeasingAgreementController {
         if (agreement == null) {
             return "redirect:/leasing";
         }
+
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
-        Customer customer = null;
-        if (agreement.getCustomerId() != null) {
-            customer = customerService.getCustomerById(agreement.getCustomerId());
-        }
+        Customer customer = customerService.getCustomerById(agreement.getCustomerId());
+        Location pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
+        Location dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
 
-        Location pickupLocation = null;
-        if (agreement.getPickupLocationId() != null) {
-            pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
-        }
-
-        Location dropoffLocation = null;
-        if (agreement.getDropoffLocationId() != null) {
-            dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
-        }
         model.addAttribute("agreement", agreement);
         model.addAttribute("car", car);
         model.addAttribute("customer", customer);

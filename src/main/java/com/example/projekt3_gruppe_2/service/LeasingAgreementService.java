@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -181,11 +182,19 @@ public class LeasingAgreementService {
 
     //Nicklas
     public Map<Integer, Car> getCarMap(List<LeasingAgreement> agreements) {
-        Map<Integer, Car> carMap = new HashMap<>();
-
+        List<Integer> carNumbers = new ArrayList<>();
         for (LeasingAgreement agreement : agreements) {
-            Car car = carService.getCarByCarNumber(agreement.getCarNumber());
-            carMap.put(agreement.getAgreementId(), car);
+            carNumbers.add(agreement.getCarNumber());
+        }
+
+        Map<Integer, Car> carsByCarNumber = new HashMap<>();
+        for (Car car : carService.getCarsByCarNumbers(carNumbers)) {
+            carsByCarNumber.put(car.getCarNumber(), car);
+        }
+
+        Map<Integer, Car> carMap = new HashMap<>();
+        for (LeasingAgreement agreement : agreements) {
+            carMap.put(agreement.getAgreementId(), carsByCarNumber.get(agreement.getCarNumber()));
         }
         return carMap;
     }
@@ -222,7 +231,7 @@ public class LeasingAgreementService {
     }
     //Jesper
     public LeasingAgreement getAgreementsByCarNumber(int carNumber) {
-        return leasingAgreementRepository.getLatestByCarNumber(carNumber);
+        return leasingAgreementRepository.getByCarNumber(carNumber);
     }
 
 }

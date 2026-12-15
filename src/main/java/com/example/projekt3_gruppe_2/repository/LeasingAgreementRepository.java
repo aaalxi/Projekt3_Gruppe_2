@@ -80,8 +80,8 @@ public class LeasingAgreementRepository {
     }
 
     //Jesper
-    public LeasingAgreement getLatestByCarNumber(int carNumber) {
-        String sql = "SELECT * FROM LeasingAgreement WHERE car_number = ? ORDER BY agreement_id DESC LIMIT 1";
+    public LeasingAgreement getByCarNumber(int carNumber) {
+        String sql = "SELECT * FROM LeasingAgreement WHERE car_number = ?";
         try {
             return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, carNumber);
         } catch (EmptyResultDataAccessException e) {
