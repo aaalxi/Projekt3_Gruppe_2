@@ -2,6 +2,9 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <th:block th:replace="~{fragments/head :: common('Dashboard')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/table.css}">
+    <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
+    <link rel="stylesheet" th:href="@{/css/components/badge.css}">
 </head>
 <body>
 <header>
@@ -11,6 +14,46 @@
     <h3>THIS IS A PLACEHOLDER FOR A STARTPAGE ? </h3>
     <h4></h4>
 
+<main class="container">
+    <h1>Dashboard</h1>
+    <div>
+        <p>Logged in as:
+            <strong th:text="${user.username}">Username</strong>
+        </p>
+        <p>
+            <span class="badge"
+                  th:classappend="'badge-' + ${userRole}"
+                  th:text="${userRole}">ROLE</span>
+        </p>
+    </div>
+
+    <!-- Top shows all the keydata for active agreements-->
+    <div class="card">
+        <div class="stat-grid">
+            <div class="stat-tile" th:if="${dashboardLeased}">
+                <span class="stat-label">Cars under leasing</span>
+                <span class="stat-value" th:text="${count}">0</span>
+            </div>
+            <div class="stat-tile" th:if="${dashboardIncome}">
+                <span class="stat-label">Total monthly income</span>
+                <span class="stat-value"
+                      th:text="${#numbers.formatDecimal(totalMonthlyIncome, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                <span class="stat-unit">kr.</span>
+            </div>
+            <div class="stat-tile" th:if="${dashboardMaintenance}">
+                <span class="stat-label">Cars in maintenance</span>
+                <span class="stat-value" th:text="${maintenanceCount}">0</span>
+            </div>
+            <div class="stat-tile" th:if="${dashboardSellable}">
+                <span class="stat-label">Cars sellable</span>
+                <span class="stat-value" th:text="${sellableCount}">0</span>
+            </div>
+            <div class="stat-tile" th:if="${dashboardSold}">
+                <span class="stat-label">Cars sold</span>
+                <span class="stat-value" th:text="${soldCount}">0</span>
+            </div>
+        </div>
+    </div>
 </main>
 </body>
 </html>

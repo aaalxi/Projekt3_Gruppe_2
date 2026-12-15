@@ -124,4 +124,46 @@ public class AuthenticationService {
         model.addAttribute("navTrimLevels", canSeeTrimLevels(session));
     }
 
+    public boolean canSeeLeasedCars(HttpSession session) {
+        return hasAnyRole(session,
+                Role.ADMIN,
+                Role.BUSINESS_DEVELOPER,
+                Role.DATA_REGISTRATION,
+                Role.DAMAGE_AND_REPAIR);
+    }
+
+    public boolean canSeeMonthlyIncome(HttpSession session) {
+        return hasAnyRole(session,
+                Role.ADMIN,
+                Role.BUSINESS_DEVELOPER);
+    }
+
+    public boolean canSeeMaintenance(HttpSession session) {
+        return hasAnyRole(session,
+                Role.ADMIN,
+                Role.DAMAGE_AND_REPAIR,
+                Role.DATA_REGISTRATION);
+    }
+
+    public boolean canSeeSellable(HttpSession session) {
+        return hasAnyRole(session,
+                Role.ADMIN,
+                Role.BUSINESS_DEVELOPER,
+                Role.DATA_REGISTRATION);
+    }
+
+    public boolean canSeeSold(HttpSession session) {
+        return hasAnyRole(session,
+                Role.ADMIN,
+                Role.BUSINESS_DEVELOPER,
+                Role.DATA_REGISTRATION);
+    }
+
+    public void buildDashboard(HttpSession session, Model model) {
+        model.addAttribute("dashboardLeased", canSeeLeasedCars(session));
+        model.addAttribute("dashboardIncome", canSeeMonthlyIncome(session));
+        model.addAttribute("dashboardMaintenance", canSeeMaintenance(session));
+        model.addAttribute("dashboardSellable", canSeeSellable(session));
+        model.addAttribute("dashboardSold", canSeeSold(session));
+    }
 }

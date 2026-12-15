@@ -74,6 +74,14 @@ public class CarService {
         return carRepository.getAllCars(null, null, CarStatus.MAINTENANCE);
     }
 
+    public List<Car> getSellableCars() {
+        return carRepository.getAllCars(null, null, CarStatus.SELLABLE);
+    }
+
+    public List<Car> getSoldCars() {
+        return carRepository.getAllCars(null, null, CarStatus.SOLD);
+    }
+
     // Jesper - Henter alle bilmærker til formularen.
     public List<Brand> getAllBrands() {
         return carRepository.getAllBrands();
