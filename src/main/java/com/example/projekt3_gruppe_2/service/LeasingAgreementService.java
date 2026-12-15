@@ -8,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -49,10 +48,8 @@ public class LeasingAgreementService {
         } //Connecting selected car to agreement
         agreement.setCarNumber(car.getCarNumber());
 
-        agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
-
         //Check dates
-        String dateError = validateAgreementDates(agreement);
+        String dateError = validateAgreementDates(agreement, agreementDays);
         if(dateError!=null){
             return dateError;
         }
@@ -71,29 +68,19 @@ public class LeasingAgreementService {
         return null;
     }
 
-    //Ava, Checks start and end date from agreement type, returns null if dates are valid
-    private String validateAgreementDates(LeasingAgreement agreement, Integer agreementDays){
-        LocalDate startDate = agreement.getStartDate();
-        LocalDate endDate = agreement.getEndDate();
-
-        if(startDate==null || endDate==null){
-            return "Start date and end date is required";
+    //Ava, Check start and sets end date from agreement type, returns null if dates are valid
+    private String validateAgreementDates(LeasingAgreement agreement, Integer agreementDays) {
+        if (agreement.getStartDate() == null) {
+            return "Start date is required";
         }
-        if(endDate.isBefore(startDate)){
-            return "End date cannot be before start date";
-        }
-        long duration = ChronoUnit.DAYS.between(startDate, endDate);
-
-        //Limited and set max
-        if(agreement.isLimited()){
-            if(duration !=150){
-                return "Limited agreement can't be changed from 150 days";
-            }
-        } else{
-            if(duration < 90 || duration > 1095){
-                return "Duration must be between 90 and 1095 days for unlimited";
+        if (agreement.isLimited()) {  //sets a limited agreement type to 150 days fixed
+            agreementDays=150;
+        } else {
+            if (agreementDays == null || agreementDays < 90 || agreementDays > 1095) {
+                return "Duration for unlimited must be between 90 and 1095 days";
             }
         }
+        agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
         return null;
     }
 
@@ -120,7 +107,7 @@ public class LeasingAgreementService {
     //Ava, transactional (only) important here if used with other repo call
     @Transactional
     public void updateLeasingAgreement(int agreementId,
-                                       LeasingAgreement submitAgreement){
+                                       LeasingAgreement submitAgreement, Integer agreementDays){
 
         LeasingAgreement existingAgreement = getById(agreementId);
         if (existingAgreement == null){
@@ -128,12 +115,11 @@ public class LeasingAgreementService {
         }
         //Update fields that are editable from submit form
         existingAgreement.setPrice(submitAgreement.getPrice());
-        existingAgreement.setEndDate(submitAgreement.getEndDate());
         existingAgreement.setMaximumKilometers(submitAgreement.getMaximumKilometers());
         existingAgreement.setPickupLocationId(submitAgreement.getPickupLocationId());
         existingAgreement.setDropoffLocationId(submitAgreement.getDropoffLocationId());
         //Check duration
-        String dateError = validateAgreementDates(existingAgreement);
+        String dateError = validateAgreementDates(existingAgreement, agreementDays);
         if(dateError!=null){
             throw new IllegalArgumentException(dateError);
         }

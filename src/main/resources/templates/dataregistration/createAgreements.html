@@ -13,7 +13,8 @@
 <!-- HEADER -->
 <main class="container">
         <h1>Create leasing Agreement</h1>
-        <p class="subtitle">When registering new agreement be aware it is possible to set start date in the past</p>
+        <p class="subtitle">When registering new agreement be aware it is possible to set start date in the past. And
+        if choosing a limited agreement type the leasing end date will be set to start date plus 150 days.</p>
 
     <div class="card">
         <p class="error" th:if="${error}" th:text="${error}"></p>
@@ -27,7 +28,7 @@
         <!--IF THERE ARE CUSTOMERS TH:OBJECT-->
         <form th:unless="${noCustomers}" th:action="@{/leasing/create}" th:object="${agreement}" method="post">
 
-            <!-- SHOWING CUSTOMER NAME AND EMAIL: SELECT -->
+            <!-- CUSTOMER NAME AND EMAIL -->
             <div class="form-group">
                 <label for="customerId">Customer:</label>
 
@@ -52,16 +53,14 @@
                     </option>
                 </select>
             </div>
+            <p class="field-hint">Limited agreements: fixed 150 days and unlimited agreements: 90-1095 days.</p>
 
             <!--LEASING AGREEMENT TYPE -->
             <div class="form-group">
-                <small>If agreement type is: Limited the duration will be 150 days</small>
                 <label>Agreement type: </label>
-
                 <div>
                     <input type="radio" id="isLimited" th:field="*{limited}" value="true" required>
                     <label for="isLimited">Limited</label>
-
                     <input type="radio" id="unlimited" th:field="*{limited}" value="false" required>
                     <label for="isLimited">Unlimited</label>
                 </div>
@@ -69,12 +68,10 @@
 
             <!-- AGREEMENT DURATION -->
             <div class="form-group">
-                <label for="agreementDays">Duration in days:</label> <!-- standard 3 years, 36 months = 1095 -->
+                <label for="agreementDays">Agreement days:</label> <!-- standard 3 years, 36 months = 1095 -->
                 <input type="number" id="agreementDays" name="agreementDays" min="90" max="1095"
-                       placeholder="Minimum 90 days" th:value="${param.agreementDays}">
-                <small>Only used for unlimited agreements</small>
+                       placeholder="Minimum 90 days and 1095 max" th:value="${param.agreementDays}" required>
             </div>
-
 
             <!--PICK UP LOCATION-->
             <div class="form-group">

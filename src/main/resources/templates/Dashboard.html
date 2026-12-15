@@ -10,13 +10,9 @@
 <header>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 </header>
-<main class="card">
-    <h3>THIS IS A PLACEHOLDER FOR A STARTPAGE ? </h3>
-    <h4></h4>
-
 <main class="container">
     <h1>Dashboard</h1>
-    <div>
+    <div class="card">
         <p>Logged in as:
             <strong th:text="${user.username}">Username</strong>
         </p>

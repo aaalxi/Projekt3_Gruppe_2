@@ -18,7 +18,7 @@
 
 .form-group {
     flex: 1;
-    min-width: 150px;
+    min-width: 70%;
 }
 
 .form-group > label {
@@ -97,6 +97,7 @@ fieldset:disabled h2 {
 
     .form-actions .btn,
     .card form .btn {
+        border-radius: 4px;
         width: 100%;
     }
 

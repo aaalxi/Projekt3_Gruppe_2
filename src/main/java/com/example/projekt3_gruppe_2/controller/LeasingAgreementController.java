@@ -18,17 +18,20 @@ public class LeasingAgreementController {
     private final CarService carService;
     private final CustomerService customerService;
     private final LocationService locationService;
+    private final PrePurchaseService prepurchaseService;
     //Autowired, dependency / constructor injection Spring
     public LeasingAgreementController(LeasingAgreementService leasingAgreementService,
                                       AuthenticationService auth,
                                       CarService carService,
                                       CustomerService customerService,
-                                      LocationService locationService){
+                                      LocationService locationService,
+                                      PrePurchaseService prepurchaseService){
         this.leasingAgreementService=leasingAgreementService;
         this.auth=auth;
         this.carService=carService;
         this.customerService=customerService;
         this.locationService=locationService;
+        this.prepurchaseService=prepurchaseService;
     }
     //Ava localhost:8080/leasing SEE OVERVIEW OF ALL LEASING-AGREEMENTS
     @GetMapping("/leasing")
@@ -68,7 +71,7 @@ public class LeasingAgreementController {
     @PostMapping("/leasing/create")
     public String createLeasingAgreement(@ModelAttribute LeasingAgreement agreement,
                                          @RequestParam String frameNumber,
-                                         @RequestParam (required = false) int agreementDays,
+                                         @RequestParam (required = false) Integer agreementDays,
                                          HttpSession session,
                                          Model model){
         if(!auth.canSeeLeasing(session)){
@@ -169,14 +172,15 @@ public class LeasingAgreementController {
     public String editAgreement(HttpSession session,
                                 Model model,
                                 @PathVariable int agreementId,
-                                @ModelAttribute LeasingAgreement agreement){
+                                @ModelAttribute LeasingAgreement agreement,
+                                @RequestParam (required = false) Integer agreementDays){
 
         if (!auth.canSeeLeasing(session)){
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "redirect:/dashboard";
         }
         try{ //HAPPY PATH
-            leasingAgreementService.updateLeasingAgreement(agreementId, agreement);
+            leasingAgreementService.updateLeasingAgreement(agreementId, agreement, agreementDays);
             return "redirect:/leasing";
         }catch (IllegalArgumentException e){  //EXCEPTION FLOW
             LeasingAgreement existingAgreement = leasingAgreementService.getById(agreementId);

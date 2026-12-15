@@ -14,20 +14,17 @@
 <main class="container">
         <h1 th:text="${editMode ? 'Edit Agreement' : 'Agreement Details'}"></h1>
         <p class="subtitle" th:if="${editMode}">Editing a Leasing Agreement will Overwrite the existing Agreement</p>
-        <p class="subtitle" th:unless="${editMode}">UNLIMITED agreements can be EXTENDED in Edit.</p>
+        <p class="subtitle" th:unless="${editMode}">Unlimited agreements can be extended in Edit.</p>
     <!-- -->
         <p class="error" th:if="${error}" th:text="${error}"></p>
         <p class="success" th:if="${success}" th:text="${success}"></p>
 
     <div class="card" th:if="${!editMode}">
         <h1>Close Agreement</h1>
-        <p>Caution: Closing an active agreement is permanent and there's no 'are you sure' option.
+        <p>Closing an active agreement is permanent and there's no 'are you sure' option.
             <br>This agreement status is:
             <span th:if="${agreement.isClosed()}">CLOSED</span>
             <span th:if="${!agreement.isClosed()}">ACTIVE</span>
-            and agreement type is:
-            <span th:if="${agreement.isLimited()}">LIMITED. <br></span>
-            <span th:if="${!agreement.isLimited()}">UNLIMITED.<br></span>
         </p>
         <form th:action="@{/leasing/{id}/close(id=${agreement.agreementId})}" method="post">
             <button type="submit" class="btn">Close</button>
@@ -78,7 +75,15 @@
                 <!-- END DATE -->
                 <div class="form-row">
                     <label for="endDate">End date:</label>
-                    <input type="date" id="endDate" th:field="*{endDate}" th:readonly="${!editMode}">
+                    <input type="date" id="endDate" th:field="*{endDate}" readonly>
+                </div>
+
+                <!-- END DATE  -->
+                <div class="form-row">
+                    <label for="agreementDays">Extend with (days):</label>
+                    <input type="number" id="agreementDays"
+                           th:value="${param.agreementDays}"
+                           th:readonly="${!editMode or agreement.isLimited()}">
                 </div>
 
                 <!-- MAXIMUM KILOMETERS -->
