@@ -6,7 +6,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -62,14 +61,15 @@ public class LeasingAgreementRepository {
         }catch (EmptyResultDataAccessException e){
             return null;
         }
-
     }
+
     //Ava
     public List<LeasingAgreement> getAll(){
         String sql = "SELECT * FROM LeasingAgreement";
         return jdbcTemplate.query(sql, leasingAgreementRowMapper);
     }
 
+    //Nicklas
     public LeasingAgreement getByPrepurchaseId(int prepurchaseId) {
         String sql = "SELECT * FROM LeasingAgreement WHERE prepurchase_id = ?";
         try {
@@ -79,8 +79,9 @@ public class LeasingAgreementRepository {
         }
     }
 
-    public LeasingAgreement getLatestByCarNumber(int carNumber) {
-        String sql = "SELECT * FROM LeasingAgreement WHERE car_number = ? ORDER BY agreement_id DESC LIMIT 1";
+    //Jesper
+    public LeasingAgreement getByCarNumber(int carNumber) {
+        String sql = "SELECT * FROM LeasingAgreement WHERE car_number = ?";
         try {
             return jdbcTemplate.queryForObject(sql, leasingAgreementRowMapper, carNumber);
         } catch (EmptyResultDataAccessException e) {
@@ -102,12 +103,7 @@ public class LeasingAgreementRepository {
                 agreement.getAgreementId());
     }
 
-    public void updateEndDate(int agreementId, LocalDate endDate){
-        String sql="UPDATE Leasingagreement SET end_date = ? " +
-                "WHERE agreement_id = ?";
-        jdbcTemplate.update(sql, endDate, agreementId);
-    }
-
+    //Ava
     public void endAgreement(int agreementId){
         String sql ="UPDATE LeasingAgreement SET is_closed = TRUE " +
                 "WHERE agreement_id = ?";
@@ -119,5 +115,4 @@ public class LeasingAgreementRepository {
         String sql = "SELECT * FROM LeasingAgreement WHERE is_closed = FALSE";
         return jdbcTemplate.query(sql, leasingAgreementRowMapper);
     }
-
 }

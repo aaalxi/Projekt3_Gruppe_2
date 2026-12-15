@@ -34,13 +34,14 @@ public class LoginController {
         User user = service.login(trimmedUsername, password);
         if (user==null){
             model.addAttribute("error", "Wrong password or username");
-            return "index";     //Ava, not using redirect here to not lose error
-        } //logic for handling for role and pages is missing
+            return "index";     //Not using redirect to not lose error
+        }
         session.setAttribute("userId", user.getUserId());
         session.setAttribute("userRole", user.getRole()); //AVA: ENUM SAVED IN SESSION
         return "redirect:/dashboard";
     }
 
+    //Ava
     @PostMapping("/logout")
     public String logout(HttpSession session){
         session.invalidate();

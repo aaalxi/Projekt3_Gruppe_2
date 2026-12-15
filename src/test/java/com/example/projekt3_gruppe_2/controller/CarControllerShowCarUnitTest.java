@@ -89,7 +89,7 @@ class CarControllerShowCarUnitTest {
         // Postconditions
         assertEquals("car/CarDetails", result);
         verify(model).addAttribute("car", car);
-        verify(leasingAgreementService).getLeasingByCarNumber(1);
+        verify(leasingAgreementService).getAgreementsByCarNumber(1);
         verify(prePurchaseService).getPrePurchaseByCarNumber(1);
         verify(conditionReportService).getReportByCarNumber(1);
     }

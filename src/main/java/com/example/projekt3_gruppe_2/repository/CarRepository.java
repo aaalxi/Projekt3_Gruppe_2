@@ -255,6 +255,21 @@ public class CarRepository {
 
     }
 
+    private Car mapCar(ResultSet resultSet) throws SQLException {
+        return new Car(
+                resultSet.getInt("car_number"),
+                resultSet.getString("frame_number"),
+                resultSet.getString("brand_name"),
+                resultSet.getString("model_name"),
+                resultSet.getString("trim_level_name"),
+                resultSet.getInt("trim_level_id"),
+                resultSet.getBigDecimal("steel_price"),
+                resultSet.getBigDecimal("registration_fee"),
+                resultSet.getDouble("co2_emission"),
+                CarStatus.valueOf(resultSet.getString("status"))
+        );
+    }
+
     //Ava, extracted method
     @Nullable
     private Car getCar(PreparedStatement statement) throws SQLException {
@@ -262,18 +277,51 @@ public class CarRepository {
             if (!resultSet.next()) {
                 return null;
             }
-            return new Car(
-                    resultSet.getInt("car_number"),
-                    resultSet.getString("frame_number"),
-                    resultSet.getString("brand_name"),
-                    resultSet.getString("model_name"),
-                    resultSet.getString("trim_level_name"),
-                    resultSet.getInt("trim_level_id"),
-                    resultSet.getBigDecimal("steel_price"),
-                    resultSet.getBigDecimal("registration_fee"),
-                    resultSet.getDouble("co2_emission"),
-                    CarStatus.valueOf(resultSet.getString("status"))
-            );
+            return mapCar(resultSet);
         }
+    }
+
+    public List<Car> getCarsByCarNumbers(List<Integer> carNumbers) {
+        List<Car> cars = new ArrayList<>();
+
+        if (carNumbers.isEmpty()) {
+            return cars; // "IN ()" is invalid SQL, so stop early
+        }
+
+        // Build "?, ?, ?" - one ? for each car number
+        String placeholders = "?";
+        for (int i = 1; i < carNumbers.size(); i++) {
+            placeholders = placeholders + ", ?";
+        }
+
+        String sql = "SELECT c.car_number, c.frame_number, c.trim_level_id, " +
+                "c.steel_price, c.registration_fee, c.co2_emission, c.status, " +
+                "tl.trim_level_name, cm.model_name, b.brand_name " +
+                "FROM car c " +
+                "JOIN trimlevel tl ON c.trim_level_id = tl.trim_level_id " +
+                "JOIN carmodel cm ON tl.model_id = cm.model_id " +
+                "JOIN brand b ON cm.brand_id = b.brand_id " +
+                "WHERE c.car_number IN (" + placeholders + ")";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            // Fill the ? marks with the car numbers, one at a time
+            int index = 1;
+            for (int carNumber : carNumbers) {
+                statement.setInt(index, carNumber);
+                index++;
+            }
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    cars.add(mapCar(resultSet));
+                }
+            }
+
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not retrieve cars", exception);
+        }
+        return cars;
     }
 }

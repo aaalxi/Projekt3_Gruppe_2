@@ -173,7 +173,7 @@ public class ConditionReportRepository {
         List<ConditionReport> reports = new ArrayList<>();
 
         try (Connection con = dataSource.getConnection()) {
-            con.setAutoCommit(false); // start transaction
+            con.setAutoCommit(false);
             try {
 
                 // Step 1: all reports

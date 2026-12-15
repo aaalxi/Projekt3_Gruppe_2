@@ -88,7 +88,7 @@ public class PrePurchaseController {
         model.addAttribute("agreement", agreement);
         model.addAttribute("customer", customer);
         model.addAttribute("car", car);
-        model.addAttribute("leasing", leasingAgreementService.getLeasingByPrepurchaseId(id));
+        model.addAttribute("leasing", leasingAgreementService.getAgreementsByPrepurchaseId(id));
         auth.buildNav(session, model);
         return "PrePurchaseDetail";
     }

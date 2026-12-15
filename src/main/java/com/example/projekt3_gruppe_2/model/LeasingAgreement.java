@@ -1,12 +1,11 @@
 package com.example.projekt3_gruppe_2.model;
 
-
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-//Mikkel
+//Ava
 public class LeasingAgreement {
     private int agreementId;
     private int carNumber;
@@ -25,7 +24,7 @@ public class LeasingAgreement {
 
     public LeasingAgreement(){
     }
-
+    //Ava
     public LeasingAgreement(       int agreementId,
                                    int carNumber,
                                    Integer customerId,

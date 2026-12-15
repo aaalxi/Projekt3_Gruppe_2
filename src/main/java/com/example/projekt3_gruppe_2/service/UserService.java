@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+//Ava
 @Service
 public class UserService {
     private final UserRepository repository;
@@ -18,17 +19,22 @@ public class UserService {
         this.encoder=encoder;
     }
 
+    //Ava
     public List<User> getAllUsers() {
         return repository.getAllUsers();
     }
 
+    //Ava
     public User getByUserId(int userId) {
         return repository.getUserById(userId);
     }
 
+    //Ava
     public User getByUsername(String username){
         return repository.findByUsername(username);
     }
+
+    //Ava
     public void createUser(User user){
         String hashedPassword = encoder.encode(user.getPassword()).trim();
         String trimUsername = user.getUsername().trim();
@@ -56,6 +62,5 @@ public class UserService {
         }
         repository.deleteUser(userId);
     }
-
 
 }
