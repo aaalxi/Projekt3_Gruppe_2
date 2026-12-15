@@ -8,6 +8,7 @@
     font-size: 18px;
     cursor: pointer;
     text-decoration: none;
+    border-radius: 2px;
 }
 
 .btn:hover:not(:disabled) {
