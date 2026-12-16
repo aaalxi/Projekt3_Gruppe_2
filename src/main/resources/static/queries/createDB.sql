@@ -60,8 +60,8 @@ CREATE TABLE TrimLevelEquipment
     trim_level_id       INT          NOT NULL,                       -- FK --
     equipment_id        INT          NOT NULl,                       -- FK --
     PRIMARY KEY (trim_level_id, equipment_id),
-    FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id),
-    FOREIGN KEY (equipment_id) REFERENCES Equipment (equipment_id)
+    FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id) ON DELETE CASCADE,
+    FOREIGN KEY (equipment_id) REFERENCES Equipment (equipment_id) ON DELETE CASCADE
 );
 
 -- CHILD TABLE --
@@ -76,8 +76,7 @@ CREATE TABLE Car
     status              ENUM ('LEASEABLE', 'LEASED', 'MAINTENANCE', 'SELLABLE', 'SOLD') NOT NULL DEFAULT 'LEASEABLE',
 
     -- CONSTRAINTS: --
-    CONSTRAINT fk_car_trimlevel FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id),
-    INDEX index_framenumber (frame_number)
+    CONSTRAINT fk_car_trimlevel FOREIGN KEY (trim_level_id) REFERENCES TrimLevel (trim_level_id)
 );
 
 -- PARENT TABLE --
