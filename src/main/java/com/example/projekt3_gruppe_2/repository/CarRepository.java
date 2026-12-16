@@ -69,7 +69,7 @@ public class CarRepository {
             }
             return brands;
         } catch (SQLException exception) {
-            throw new IllegalStateException("Kunne ikke hente bilmærker", exception);
+            throw new IllegalStateException("Couldn't get car models", exception);
         }
     }
 
@@ -97,7 +97,7 @@ public class CarRepository {
             }
             return models;
         } catch (SQLException exception) {
-            throw new IllegalStateException("Kunne ikke hente modeller for bilmærket", exception);
+            throw new IllegalStateException("Couldn't retrieve models for the car brand", exception);
         }
     }
 
@@ -125,7 +125,7 @@ public class CarRepository {
             }
             return trimLevels;
         } catch (SQLException exception) {
-            throw new IllegalStateException("Kunne ikke hente trimniveauer for modellen", exception);
+            throw new IllegalStateException("Couldn't retrieve trim level for the model", exception);
         }
     }
 
@@ -146,7 +146,7 @@ public class CarRepository {
             statement.setString(1, frameNumber);
             return getCar(statement);
         } catch (SQLException exception) {
-            throw new IllegalStateException("Kunne ikke hente bilen med det angivne stelnummer", exception);
+            throw new IllegalStateException("Couldn't retrieve car with that frame number", exception);
         }
     }
 
