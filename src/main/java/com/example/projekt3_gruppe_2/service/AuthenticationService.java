@@ -8,16 +8,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 
-//Ava
+//Nicklas, Ava
 @Service
 public class AuthenticationService {
     private final UserRepository repository;
     private  final PasswordEncoder encoder;
-
     private static final String ROLE_KEY = "userRole";
 
 
-    //Ava: autowired i,
     public AuthenticationService(UserRepository repository, PasswordEncoder encoder){
         this.repository=repository;
         this.encoder = encoder;
@@ -26,7 +24,6 @@ public class AuthenticationService {
     //Ava
     public User login(String username, String passwordHashed){
         User user = repository.findByUsername(username);
-
         if (user==null){
             return null;
         }
@@ -35,6 +32,7 @@ public class AuthenticationService {
         } return null;
     }
 
+    //Ava
     public boolean allowedAccess (User user, String password){
         return encoder.matches(password, user.getPassword());
     }
