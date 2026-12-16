@@ -186,30 +186,14 @@ public class LeasingAgreementService {
         carService.updateStatus(car.getFrameNumber(), CarStatus.MAINTENANCE);
     }
 
-    //Ava, HashMap of (key, value) change this if using it
+    //Ava, HashMap of (key, value) change this if using it !!!
     public Map<Integer, String> getCustomerNameMap(List<LeasingAgreement> agreements) {
-
-        List<Integer> customerIds = new ArrayList<>();
-
-        for (LeasingAgreement agreement : agreements) {
-            customerIds.add(agreement.getCustomerId());
-        }
-        //<customerId, customer>
-        Map<Integer, Customer> customersById = new HashMap<>();
-        for (Customer customer : customerService.getAllCustomers()) {
-            customersById.put(customer.getCustomerId(), customer);
-        }
-
         Map<Integer, String> customerNameMap = new HashMap<>();
 
         for (LeasingAgreement agreement : agreements) {
-            Customer customer = customersById.get(agreement.getCustomerId());
-
-            if (customer != null) {
-                customerNameMap.put(agreement.getAgreementId(), customer.getName());
-            }
+            Customer customer = customerService.getCustomerById(agreement.getCustomerId());
+            customerNameMap.put(agreement.getAgreementId(), customer.getName());
         }
-
         return customerNameMap;
     }
 
