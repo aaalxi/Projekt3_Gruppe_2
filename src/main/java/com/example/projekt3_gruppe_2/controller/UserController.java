@@ -14,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+//Nicklas, William, Ava
 @Controller
 public class UserController {
     private final UserService service;
@@ -60,7 +61,7 @@ public class UserController {
         return "userEdit";
     }
 
-    //Ava, Nicklas
+    //Nicklas, William
     @GetMapping("/dashboard")
     public String frontpage(HttpSession session,
                             Model model){

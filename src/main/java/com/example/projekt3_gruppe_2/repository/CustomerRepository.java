@@ -18,8 +18,7 @@ import java.util.List;
 public class CustomerRepository {
 
     // Jesper - Giver adgang til databaseforbindelsen.
-    @Autowired
-    DataSource dataSource;
+    private final DataSource dataSource;
 
     // Jesper - Modtager datakilden fra Spring for at kunne åbne forbindelser til databasen.
     public CustomerRepository(DataSource dataSource) {

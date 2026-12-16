@@ -103,10 +103,6 @@ public class LeasingAgreement {
         return startDate;
     }
 
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
-    }
-
     public LocalDate getEndDate() {
         return endDate;
     }
@@ -117,10 +113,6 @@ public class LeasingAgreement {
 
     public Integer getPrepurchaseId() {
         return prepurchaseId;
-    }
-
-    public void setPrepurchaseId(Integer prepurchaseId) {
-        this.prepurchaseId = prepurchaseId;
     }
 
     public Integer getPickupLocationId() {
@@ -141,10 +133,6 @@ public class LeasingAgreement {
 
     public boolean isClosed() {
         return isClosed;
-    }
-
-    public void setClosed(boolean closed) {
-        isClosed = closed;
     }
 }
 

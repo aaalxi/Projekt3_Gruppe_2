@@ -18,13 +18,13 @@ import java.util.List;
 
 @Repository
 public class UserRepository {
+    private final DataSource dataSource;
+    private final JdbcTemplate jdbcTemplate;
 
-    @Autowired
-    DataSource dataSource;
-
-
-    @Autowired
-    JdbcTemplate jdbcTemplate;
+    public UserRepository(DataSource dataSource, JdbcTemplate jdbcTemplate){
+        this.dataSource=dataSource;
+        this.jdbcTemplate=jdbcTemplate;
+    }
 
     //Ava
     private final RowMapper<User> users = (rs, rowNum) ->

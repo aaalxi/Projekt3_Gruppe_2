@@ -3,6 +3,7 @@ package com.example.projekt3_gruppe_2.model;
 import java.util.ArrayList;
 import java.util.List;
 
+//Nicklas
 public class TrimLevel {
     private Integer trimLevelId;
     private Integer modelId;

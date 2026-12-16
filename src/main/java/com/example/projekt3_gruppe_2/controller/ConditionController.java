@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
+//Nicklas, Jesper
 @Controller
 public class ConditionController {
 
@@ -33,6 +34,7 @@ public class ConditionController {
         this.priceCalculatorService = priceCalculatorService;
     }
 
+    //Nicklas
     @GetMapping("/conditions")
     public String showConditionReports(HttpSession session, Model model) {
         if (!auth.canSeeConditions(session)) {
@@ -64,6 +66,7 @@ public class ConditionController {
         return "businessdeveloper/ConditionView"; // change if the file is in another folder
     }
 
+    //Jesper
     @GetMapping("/conditions/create")
     public String showConditionFindCar(HttpSession session, Model model) {
         if (!auth.canSeeConditions(session)) {

@@ -3,13 +3,12 @@ package com.example.projekt3_gruppe_2.model;
 import java.math.BigDecimal;
 
 //Mikkel
-
 public class PrePurchaseAgreement {
-    private int prePurchaseId;
-    private int carNumber;
-    private BigDecimal price;
-    private int maximumKilometers;
-    private int customerId;
+    private final int prePurchaseId;
+    private final int carNumber;
+    private final BigDecimal price;
+    private final int maximumKilometers;
+    private final int customerId;
     //vil råde til at sætte det op i rækkefølgen som står i DB
     public PrePurchaseAgreement(int prePurchaseId,
                                 int carNumber,

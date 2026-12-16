@@ -255,6 +255,7 @@ public class CarRepository {
 
     }
 
+    //Nicklas, Ava
     private Car mapCar(ResultSet resultSet) throws SQLException {
         return new Car(
                 resultSet.getInt("car_number"),

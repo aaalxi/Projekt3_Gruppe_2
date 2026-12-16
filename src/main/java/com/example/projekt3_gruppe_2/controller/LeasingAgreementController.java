@@ -90,7 +90,7 @@ public class LeasingAgreementController {
         return "redirect:/leasing"; //CONTROLLER /LEASING ENDPOINT
     }
 
-    //Ava HELPER METHOD TO POST("leasing/create") and GET("leasing/create") TRUE IS LIST IS NOT EMPTY
+    //Ava HELPER METHOD TO POST("leasing/create") and GET("leasing/create") TRUE IF LIST IS NOT EMPTY
     public boolean helperCreateAgreement(HttpSession session,
                                         Model model,
                                         LeasingAgreement agreement,
@@ -110,26 +110,7 @@ public class LeasingAgreementController {
             model.addAttribute("error", error);
         }
         auth.buildNav(session, model);
-        return !customers.isEmpty();
-    }
-
-    //Ava
-    public void helperEditAgreement(HttpSession session,
-                                      Model model,
-                                      LeasingAgreement agreement,
-                                      String error,
-                                      boolean editMode){
-        //Customer and Car has to come from the agreement(not changed in db) others set from Form (in service .update)
-        Customer customer = customerService.getCustomerById(agreement.getCustomerId());
-        model.addAttribute("customer", customer);
-        model.addAttribute("agreement", agreement);
-        model.addAttribute("car", carService.getCarByCarNumber(agreement.getCarNumber()));
-        model.addAttribute("locations", locationService.getAll());
-        model.addAttribute("editMode", editMode);
-        if(error!=null){
-            model.addAttribute("error", error);
-        }
-        auth.buildNav(session, model);
+        return !customers.isEmpty(); //return value boolean
     }
 
     //Ava SHOW ONE LEASING AGREEMENT DETAILS
@@ -198,6 +179,25 @@ public class LeasingAgreementController {
         return "dataregistration/showEditAgreement";
     }
 
+    //Ava
+    public void helperEditAgreement(HttpSession session,
+                                    Model model,
+                                    LeasingAgreement agreement,
+                                    String error,
+                                    boolean editMode){
+        //Customer and Car has to come from the agreement(not changed in db) others set from Form (in service .update)
+        Customer customer = customerService.getCustomerById(agreement.getCustomerId());
+        model.addAttribute("customer", customer);
+        model.addAttribute("agreement", agreement);
+        model.addAttribute("car", carService.getCarByCarNumber(agreement.getCarNumber()));
+        model.addAttribute("locations", locationService.getAll());
+        model.addAttribute("editMode", editMode);
+        if(error!=null){
+            model.addAttribute("error", error);
+        }
+        auth.buildNav(session, model);
+    }
+
     //Ava Btn
     @PostMapping("/leasing/{agreementId}/close")
     public String closeAgreement(HttpSession session,
@@ -245,7 +245,6 @@ public class LeasingAgreementController {
         if (agreement == null) {
             return "redirect:/leasing";
         }
-
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
         Customer customer = customerService.getCustomerById(agreement.getCustomerId());
         Location pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());

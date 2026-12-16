@@ -64,20 +64,4 @@ public class Location {
     public void setFDM(boolean FDM) {
         isFDM = FDM;
     }
-
-    public void setPostalCode(int postalCode) {
-        this.postalCode = postalCode;
-    }
-
-    public void setTownName(String townName) {
-        this.townName = townName;
-    }
-
-    public void setStreetName(String streetName) {
-        this.streetName = streetName;
-    }
-
-    public void setStreetNumber(String streetNumber) {
-        this.streetNumber = streetNumber;
-    }
 }

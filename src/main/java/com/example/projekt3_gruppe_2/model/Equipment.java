@@ -1,5 +1,6 @@
 package com.example.projekt3_gruppe_2.model;
 
+//Nicklas
 public class Equipment {
     private int equipmentId;
     private String equipmentName;

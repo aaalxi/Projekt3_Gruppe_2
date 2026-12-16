@@ -1,5 +1,6 @@
 package com.example.projekt3_gruppe_2.model;
 
+//Jesper
 public class Customer {
     private int customerId;
     private String name;
@@ -40,15 +41,7 @@ public class Customer {
         return email;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
     public String getPhoneNumber() {
         return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
     }
 }

@@ -178,7 +178,6 @@ public class CarController {
             model.addAttribute("error", "Kontrollér bilens oplysninger, og vælg gyldigt mærke, model og trimniveau.");
             return "createCar";
         }
-
         if (car.getStatus() == null) {
             car.setStatus(CarStatus.LEASEABLE);
         }

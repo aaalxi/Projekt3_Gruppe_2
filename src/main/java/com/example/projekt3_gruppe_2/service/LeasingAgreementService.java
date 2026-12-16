@@ -160,7 +160,7 @@ public class LeasingAgreementService {
         leasingAgreementRepository.updateAgreement(existingAgreement);
     }
 
-    //Ava
+    //Ava if one fails, both roll back
     @Transactional
     public void endAgreement(int agreementId) {
         LeasingAgreement agreement = getById(agreementId);
@@ -186,14 +186,30 @@ public class LeasingAgreementService {
         carService.updateStatus(car.getFrameNumber(), CarStatus.MAINTENANCE);
     }
 
-    //Ava, HashMap of (key, value)
+    //Ava, HashMap of (key, value) change this if using it
     public Map<Integer, String> getCustomerNameMap(List<LeasingAgreement> agreements) {
+
+        List<Integer> customerIds = new ArrayList<>();
+
+        for (LeasingAgreement agreement : agreements) {
+            customerIds.add(agreement.getCustomerId());
+        }
+        //<customerId, customer>
+        Map<Integer, Customer> customersById = new HashMap<>();
+        for (Customer customer : customerService.getAllCustomers()) {
+            customersById.put(customer.getCustomerId(), customer);
+        }
+
         Map<Integer, String> customerNameMap = new HashMap<>();
 
         for (LeasingAgreement agreement : agreements) {
-            Customer customer = customerService.getCustomerById(agreement.getCustomerId());
-            customerNameMap.put(agreement.getAgreementId(), customer.getName());
+            Customer customer = customersById.get(agreement.getCustomerId());
+
+            if (customer != null) {
+                customerNameMap.put(agreement.getAgreementId(), customer.getName());
+            }
         }
+
         return customerNameMap;
     }
 
