@@ -190,12 +190,22 @@ public class LeasingAgreementService {
 
     //Ava, HashMap of (key, value) change this if using it !!!
     public Map<Integer, String> getCustomerNameMap(List<LeasingAgreement> agreements) {
-        Map<Integer, String> customerNameMap = new HashMap<>();
-
+        List<Integer> customerIds = new ArrayList<>();
         for (LeasingAgreement agreement : agreements) {
-            Customer customer = customerService.getCustomerById(agreement.getCustomerId());
-            customerNameMap.put(agreement.getAgreementId(), customer.getName());
+            customerIds.add(agreement.getCustomerId());
         }
+
+        Map<Integer, String> customersById = new HashMap<>();
+        for (Customer customer : customerService.getCustomersByIds(customerIds)) {
+            customersById.put(customer.getCustomerId(), customer.getName());
+        }
+
+        Map<Integer, String> customerNameMap = new HashMap<>();
+        for (LeasingAgreement agreement : agreements) {
+            customerNameMap.put(agreement.getAgreementId(), customersById.get(agreement.getCustomerId())
+            );
+        }
+
         return customerNameMap;
     }
 
