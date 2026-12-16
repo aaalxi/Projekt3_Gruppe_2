@@ -104,6 +104,7 @@ public class LeasingAgreementController {
         model.addAttribute("cars", cars);
         model.addAttribute("locations", locationService.getAll());
         model.addAttribute("noCustomers", customers.isEmpty());
+        model.addAttribute("prepurchaseList", prepurchaseService.getAllPrePurchaseAgreements());
 
         if(error!=null){
             model.addAttribute("error", error);

@@ -21,8 +21,6 @@
         <a class="btn" th:href="@{/leasing/create}">New &plus;</a>
     </div>
 
-    <!-- IF WE HAD MORE TIME WE WOULD MAKE SEARCH FILTER FOR AGREEMENTS -->
-
     <!-- SHOW IF THERE ARE NO AGREEMENTS-->
     <div class="card">
         <h1>Overview of agreements</h1>
@@ -40,14 +38,13 @@
                     <th>Status</th>
                 </tr>
                 </thead>
+                <!-- td DEFINES A STANDARD DATA CELL, th DEFINES HEADER, tr DEFINES TABLE ROW IN TABLE CONTAINER-->
                 <!-- TABLE BODY -->
                 <tbody>
                 <tr th:each="agreement : ${leasingAgreements}"
                     th:classappend="${agreement.endDate.isBefore(today)} ? 'overdue' : ''">
-
-                    <!-- FIND FRAME NUMBER, CLICK-LINK HERE TO EDIT AGREEMENT -->
+                    <!-- SHOW ONLY FRAME NUMBER FOR A CAR IN CARS, IF IT HAS A MATCH IN AGREEMENT.CARNUMBER -->
                     <td>
-                        <!-- td DEFINES A STANDARD DATA CELL, th DEFINES HEADER, tr DEFINES TABLE ROW IN TABLE CONTAINER-->
                         <a th:href="@{/leasing/{id}/show(id=${agreement.agreementId})}">
                         <span th:each="car : ${cars}"
                               th:if="${car.carNumber == agreement.carNumber}"
@@ -67,7 +64,7 @@
                         <span th:if="${agreement.limited}" th:text="Yes"></span>
                         <span th:unless="${agreement.limited}" th:text="No"></span>
                     </td>
-                    <!-- START DAT END DATE FORMATTED -->
+                    <!-- START DATE, END DATE FORMATTED -->
                     <td>
                         <span th:text="${#temporals.format(agreement.startDate, 'dd-MM-yyyy')}"></span>
                     </td>

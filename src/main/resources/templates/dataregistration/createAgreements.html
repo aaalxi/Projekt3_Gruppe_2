@@ -13,8 +13,8 @@
 <!-- HEADER -->
 <main class="container">
         <h1>Create leasing Agreement</h1>
-        <p class="subtitle">When registering new agreement be aware it is possible to set start date in the past. And
-        if choosing a limited agreement type the leasing end date will be set to start date plus 150 days.</p>
+        <p class="subtitle">When registering new agreement be aware it is possible to set start date in the past.<br>
+            If choosing a Limited agreement type the leasing end date will be set to start date plus 150 days.</p>
 
     <div class="card">
         <p class="error" th:if="${error}" th:text="${error}"></p>
@@ -37,6 +37,19 @@
                     <option th:each="customer : ${customers}"
                             th:value="${customer.customerId}"
                             th:text="${customer.name + ' - ' + customer.email}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- PREPURCHASE? -->
+            <div class="form-group">
+                <label for="prepurchaseId">Prepurchase:</label>
+                <select id="prepurchaseId" th:field="*{prepurchaseId}">
+                    <option value="">No prepurchase agreement</option>
+                    <option value="">Link to prepurchase agreement:</option>
+                    <option th:each="prepurchase : ${prepurchaseList}"
+                    th:value="${prepurchase.prePurchaseId}"
+                    th:text="${prepurchase.prePurchaseId}">
                     </option>
                 </select>
             </div>

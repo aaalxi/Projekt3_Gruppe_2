@@ -19,16 +19,19 @@ public class LeasingAgreementService {
     private final CarService carService;
     private final CustomerService customerService;
     private final LocationService locationService;
+    PrePurchaseService prepurchaseService;
 
 
     public LeasingAgreementService(LeasingAgreementRepository leasingAgreementRepository,
                                    CarService carService,
                                    CustomerService customerService,
-                                   LocationService locationService) {
+                                   LocationService locationService,
+                                   PrePurchaseService prepurchaseService) {
         this.leasingAgreementRepository = leasingAgreementRepository;
         this.carService = carService;
         this.customerService = customerService;
         this.locationService = locationService;
+        this.prepurchaseService=prepurchaseService;
     }
 
     //Ava, if
@@ -58,6 +61,17 @@ public class LeasingAgreementService {
         if (locationError != null) {
             return locationError;
         }
+
+        //Check prepurchaseId if its set
+        if (agreement.getPrepurchaseId()!=null){
+            PrePurchaseAgreement prepurchase = prepurchaseService.getPrePurchaseById(agreement.getPrepurchaseId());
+            if (prepurchase == null){
+                return "Prepurchase agreement does not exist";
+            }
+            agreement.setMaximumKilometers(prepurchase.getMaximumKilometers());
+        }
+
+
         //If this fails with runtimeE transactions rolls back
         int rowsUpdate = carService.updateStatusIfLeasable(car.getFrameNumber(), CarStatus.LEASED);
         if (rowsUpdate == 0) {
