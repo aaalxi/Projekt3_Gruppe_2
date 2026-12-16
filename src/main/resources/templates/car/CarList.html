@@ -10,17 +10,19 @@
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <main class="container">
-    <h1>Cars</h1>
+    <h1>List of Cars</h1>
     <p class="subtitle">See the current car stock and change a car's status</p>
 
     <div class="card" th:if="${canEdit}">
-        <h2>Create car</h2>
+        <h2>Create</h2>
         <a class="btn" th:href="@{/cars/create}">Create New Car</a>
     </div>
 
     <div class="card">
-        <h2>Car filters</h2>
+        <h2>Overview</h2>
+
         <form th:action="@{/cars}" method="get">
+            <input type="hidden" name="searched" value="true">
             <select name="brand">
                 <option value="">All brands</option>
                 <option th:each="b : ${brands}"
@@ -39,38 +41,45 @@
                         th:selected="${s == selectedStatus}"></option>
             </select>
 
-            <button class="btn" type="submit">Filter</button>
+            <button class="btn" type="submit">Search</button>
             <a class="btn" th:href="@{/cars}">Reset</a>
         </form>
-    </div>
 
-    <div class="card">
-        <h2>Car overview</h2>
+        <div class="card-empty-gap"></div>
 
-        <p class="empty" th:if="${#lists.isEmpty(cars)}">No cars</p>
+        <div th:unless="${searched}" class="empty">
+            Select your desired filters and click Search to view cars.
+        </div>
 
-        <table th:unless="${#lists.isEmpty(cars)}">
-            <thead>
-            <tr>
-                <th>Car number</th>
-                <th>Frame number</th>
-                <th>Brand</th>
-                <th>Model</th>
-                <th>Trim level</th>
-                <th>Status</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="car : ${cars}">
-                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.carNumber}"></a></td>
-                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.frameNumber}"></a></td>
-                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.brand}"></a></td>
-                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.model}"></a></td>
-                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.trimLevel}"></a></td>
-                <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.status}"></a></td>
-            </tr>
-            </tbody>
-        </table>
+        <div th:if="${searched}">
+            <p class="empty" th:if="${#lists.isEmpty(cars)}">No cars</p>
+
+            <table th:unless="${#lists.isEmpty(cars)}">
+                <thead>
+                <tr>
+                    <th>Car number</th>
+                    <th>Frame number</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Trim level</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="car : ${cars}">
+                    <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.carNumber}"></a>
+                    </td>
+                    <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.frameNumber}"></a>
+                    </td>
+                    <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.brand}"></a></td>
+                    <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.model}"></a></td>
+                    <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.trimLevel}"></a>
+                    </td>
+                    <td><a th:href="@{${carLinkBase}(frameNumber=${car.frameNumber})}" th:text="${car.status}"></a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </main>
 </body>

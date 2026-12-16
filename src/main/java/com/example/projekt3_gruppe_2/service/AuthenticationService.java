@@ -37,6 +37,7 @@ public class AuthenticationService {
         return encoder.matches(password, user.getPassword());
     }
 
+    // Nicklas - Checker personen som er logged ins rolle
     public Role getRole(HttpSession session) {
         return (Role) session.getAttribute(ROLE_KEY);
     }

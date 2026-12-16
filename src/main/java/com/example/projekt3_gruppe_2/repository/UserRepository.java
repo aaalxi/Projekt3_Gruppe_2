@@ -133,4 +133,34 @@ public class UserRepository {
         }
     }
 
+    public User getUserByReportId(int reportId) {
+        String sql = """
+            SELECT u.*
+            FROM User u
+            JOIN ConditionReport cr ON u.user_id = cr.user_id
+            WHERE cr.report_id = ?
+            """;
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, reportId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return new User(
+                            resultSet.getInt("user_id"),
+                            resultSet.getString("username"),
+                            resultSet.getString("password_hashed"),
+                            Role.valueOf(resultSet.getString("role"))
+                    );
+                }
+                return null;
+            }
+
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not retrieve user for condition report", exception);
+        }
+    }
+
 }

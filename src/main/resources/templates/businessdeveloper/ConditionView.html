@@ -6,6 +6,8 @@
     <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
     <link rel="stylesheet" th:href="@{/css/components/info-list.css}">
     <link rel="stylesheet" th:href="@{/css/components/table.css}">
+    <link rel="stylesheet" th:href="@{/css/components/avatar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/badge.css}">
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -106,6 +108,31 @@
                 </tbody>
             </table>
         </div>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h2>Customer</h2>
+            <div class="user-identity">
+                <div class="avatar"
+                     th:text="${userWhoCreated != null} ? ${#strings.toUpperCase(#strings.substring(userWhoCreated.username, 0, 1))} : '?'">
+                </div>
+                <div>
+                    <strong th:text="${userWhoCreated != null} ? ${userWhoCreated.username} : 'Unknown user'"></strong>
+                    <div><span th:if="${userWhoCreated != null}" class="badge"
+                               th:classappend="'badge-' + ${userWhoCreated.role}"
+                               th:text="${userWhoCreated.role}">ROLE</span></div>
+                </div>
+            </div>
+            <dl class="info-grid info-grid-single">
+                <div class="info-item">
+                    <dt>Customer ID</dt>
+                    <dd th:if="${userWhoCreated != null}" th:text="${userWhoCreated.getUserId()}"></dd>
+                </div>
+            </dl>
+        </div>
+        <!-- Nicklas - The empty div class is only here to separate the grid into two -->
+        <div></div>
     </div>
 
     <div class="page-actions">

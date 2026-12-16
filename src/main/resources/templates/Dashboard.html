@@ -2,6 +2,8 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <th:block th:replace="~{fragments/head :: common('Dashboard')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/avatar.css}">
+    <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
     <link rel="stylesheet" th:href="@{/css/components/table.css}">
     <link rel="stylesheet" th:href="@{/css/components/stat-tile.css}">
     <link rel="stylesheet" th:href="@{/css/components/badge.css}">
@@ -13,14 +15,19 @@
 <main class="container">
     <h1>Dashboard</h1>
     <div class="card">
-        <p>Logged in as:
-            <strong th:text="${user.username}">Username</strong>
-        </p>
-        <p>
+        <div class="entity-header entity-header-flush">
+            <div class="user-identity">
+                <span class="avatar"
+                      th:text="${#strings.toUpperCase(#strings.substring(user.username, 0, 1))}">U</span>
+                <div>
+                    <h2 class="entity-title" th:text="${user.username}">Username</h2>
+                    <p class="entity-trim" th:text="'User id ' + ${user.userId}">User id</p>
+                </div>
+            </div>
             <span class="badge"
-                  th:classappend="'badge-' + ${userRole}"
-                  th:text="${userRole}">ROLE</span>
-        </p>
+                  th:classappend="'badge-' + ${user.role}"
+                  th:text="${user.role}">ROLE</span>
+        </div>
     </div>
 
     <!-- Top shows all the keydata for active agreements-->

@@ -18,7 +18,7 @@
     <p class="error" th:if="${error}" th:text="${error}" style="color:red"></p>
 
     <div class="card">
-        <h2>1. Choose model</h2>
+        <h2>1. Choose brand & model</h2>
 
         <form method="get" th:action="@{/trim-levels/create}" th:object="${trimLevel}">
             <div class="form-row">
@@ -26,7 +26,7 @@
                     <label for="brandId">Brand</label>
                     <div class="select-action">
                         <select id="brandId" name="brandId">
-                            <option value="">Choose Brand</option>
+                            <option  value="" disabled selected hidden>Choose Brand</option>
 
                             <option th:each="brand : ${brandList}"
                                     th:value="${brand.brandId}"
@@ -45,7 +45,7 @@
                     <div class="select-action">
                         <select id="modelId" name="modelId" required th:field="*{modelId}"
                                 th:disabled="${selectedBrandId == null}">
-                            <option value="">Choose model</option>
+                            <option value="" selected hidden>Choose model</option>
 
                             <option th:each="m : ${modelList}"
                                     th:value="${m.modelId}"
