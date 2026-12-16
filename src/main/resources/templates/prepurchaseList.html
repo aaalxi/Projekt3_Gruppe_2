@@ -35,8 +35,8 @@
                 <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.prePurchaseId}"></a></td>
                 <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.carNumber}"></a></td>
                 <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.customerId}"></a></td>
-                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.price}"></a></td>
-                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${agreement.maximumKilometers}"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')} + ' kr'"></a></td>
+                <td><a th:href="@{/prepurchase/details(id=${agreement.prePurchaseId})}"  th:text="${#numbers.formatInteger(agreement.maximumKilometers, 1, 'POINT')} + ' km'"></a></td>
             </tr>
             </tbody>
         </table>

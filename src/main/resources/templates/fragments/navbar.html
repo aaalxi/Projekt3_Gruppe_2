@@ -6,7 +6,7 @@
         <a class="navbar-brand" th:href="@{/dashboard}">BILABONNEMENT</a>
 
         <div class="navbar-links" th:if="${navLoggedIn}">
-            <a th:if="${navCars}"       th:href="@{/cars}">Cars</a>
+            <a th:if="${navCars}" th:href="@{/cars}">Cars</a>
 
             <div class="nav-dropdown" th:if="${navLeasing}">
                 <input type="checkbox" id="agreements-toggle" class="nav-dropdown-toggle">

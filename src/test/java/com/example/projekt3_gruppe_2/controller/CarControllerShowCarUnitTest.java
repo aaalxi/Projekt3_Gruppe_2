@@ -64,7 +64,7 @@ class CarControllerShowCarUnitTest {
         given(carRepository.getAllCars(null, null, null)).willReturn(cars);
 
         // Execution
-        String result = carController.showCars(null, null, null, session, model);
+        String result = carController.showCars(null, null, null, true, session, model);
 
         // Postconditions
         assertEquals("car/CarList", result);

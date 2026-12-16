@@ -4,9 +4,11 @@ import com.example.projekt3_gruppe_2.model.Car;
 import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.ConditionReport;
 import com.example.projekt3_gruppe_2.model.LeasingAgreement;
+import com.example.projekt3_gruppe_2.model.User;
 import com.example.projekt3_gruppe_2.repository.CarRepository;
 import com.example.projekt3_gruppe_2.repository.ConditionReportRepository;
 import com.example.projekt3_gruppe_2.repository.LeasingAgreementRepository;
+import com.example.projekt3_gruppe_2.repository.UserRepository;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Service;
 
@@ -19,15 +21,17 @@ public class ConditionReportService {
     private final LeasingAgreementRepository leasingAgreementRepository;
     private final CarRepository carRepository;
     private final HttpSession session;
+    private final UserRepository userRepository;
 
     public ConditionReportService(ConditionReportRepository conditionReportRepository,
                                   CarRepository carRepository,
                                   LeasingAgreementRepository leasingAgreementRepository,
-                                  HttpSession session) {
+                                  HttpSession session, UserRepository userRepository) {
         this.conditionReportRepository = conditionReportRepository;
         this.carRepository = carRepository;
         this.leasingAgreementRepository = leasingAgreementRepository;
         this.session = session;
+        this.userRepository = userRepository;
     }
 
     // Jesper - Beregner overkørte kilometer, gemmer rapporten og skifter bilens status til SELLABLE.
@@ -82,5 +86,9 @@ public class ConditionReportService {
 
     public ConditionReport getReportByCarNumber(int carNumber) {
         return conditionReportRepository.getConditionReportByCarNumber(carNumber);
+    }
+
+    public User getUserByReportId(int reportId) {
+        return userRepository.getUserByReportId(reportId);
     }
 }

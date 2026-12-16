@@ -44,10 +44,12 @@ public class CarController {
     public String showCars(@RequestParam(required = false) String brand,
                            @RequestParam(name = "model", required = false) String carModel,
                            @RequestParam(required = false) CarStatus status,
+                           @RequestParam(defaultValue = "false") boolean searched,
                            HttpSession session, Model model) {
         boolean canEdit = auth.canEditCars(session);
 
-        model.addAttribute("cars", carService.getAllCars(brand, carModel, status));
+        model.addAttribute("cars", searched ? carService.getAllCars(brand, carModel, status) : List.of());
+        model.addAttribute("searched", searched);
         model.addAttribute("brands", carService.getAllBrands());
         model.addAttribute("statuses", CarStatus.values());
         model.addAttribute("selectedBrand", brand);

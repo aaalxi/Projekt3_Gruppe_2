@@ -42,7 +42,7 @@ public class ConditionController {
         }
         model.addAttribute("conditionReports", conditionReportService.getAllReports());
         auth.buildNav(session, model);
-        return "businessdeveloper/ConditionList"; // add the folder if you put the file in one
+        return "businessdeveloper/ConditionList";
     }
 
     // Nicklas - Shows one condition report: /conditions/view?id=5
@@ -58,12 +58,13 @@ public class ConditionController {
         }
 
         model.addAttribute("conditionReport", report);
+        model.addAttribute("userWhoCreated", conditionReportService.getUserByReportId(report.getReportId()));
         model.addAttribute("totalCost", priceCalculatorService.calculateFinalAdditionalFee(report));
         model.addAttribute("kilometerFee", priceCalculatorService.calculateKilometerFee(report));
         model.addAttribute("totalDamageCost", priceCalculatorService.getTotalDamagePrice(report));
-        addCar(model, report.getCarNumber()); // the helper you already have
+        addCar(model, report.getCarNumber());
         auth.buildNav(session, model);
-        return "businessdeveloper/ConditionView"; // change if the file is in another folder
+        return "businessdeveloper/ConditionView";
     }
 
     //Jesper
@@ -80,7 +81,12 @@ public class ConditionController {
 
     // Nicklas -  Opens the empty report form for one car
     @GetMapping("/conditions/create/new")
-    public String showForm(@RequestParam int carNumber, Model model, HttpSession session) {
+    public String showForm(@RequestParam(defaultValue = "0") int carNumber, Model model, HttpSession session) {
+        Car car = carService.getCarByCarNumber(carNumber);
+
+        if (car == null || car.getStatus() != CarStatus.MAINTENANCE) {
+            return "redirect:/conditions/create";
+        }
         ConditionReport report = new ConditionReport();
         report.setCarNumber(carNumber);
 
