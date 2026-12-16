@@ -21,16 +21,15 @@
 
     <div class="card" th:if="${!editMode}">
         <h1>Close Agreement</h1>
-        <p>Closing an active agreement is permanent and there's no 'are you sure' option.
-            <br>This agreement status is:
-            <span th:if="${agreement.isClosed()}">CLOSED</span>
-            <span th:if="${!agreement.isClosed()}">ACTIVE</span>
+        <p>Closing an active agreement is permanent and there's no 'are you sure' option. <br>
+            This agreement status is:
+            <span class="badge" th:if="${agreement.isClosed()}">CLOSED</span>
+            <span class="badge" th:if="${!agreement.isClosed()}">ACTIVE</span>
         </p>
         <form th:action="@{/leasing/{id}/close(id=${agreement.agreementId})}" method="post">
             <button type="submit" class="btn">Close</button>
         </form>
     </div>
-
 
     <!-- EDIT OR SHOW AGREEMENT -->
     <div class="card">
@@ -42,7 +41,6 @@
                 <div class="form-row">
                     <label>Customer:</label>
                     <input type="text" th:value="${customer.name + ' - ' + customer.email}" readonly>
-
                 </div>
 
                 <!-- CAR -->
@@ -78,12 +76,13 @@
                     <input type="date" id="endDate" th:field="*{endDate}" readonly>
                 </div>
 
-                <!-- END DATE  -->
-                <div class="form-row">
-                    <label for="agreementDays">Extend with (days):</label>
+                <!-- EXTEND AGREEMENT, HERE agreementDays is a 'name' not a $param.-->
+                <div class="form-row" th:if="${editMode and !agreement.isLimited()}">
+                    <label for="agreementDays">Extend with:</label>
                     <input type="number" id="agreementDays"
-                           th:value="${param.agreementDays}"
-                           th:readonly="${!editMode or agreement.isLimited()}">
+                           name="agreementDays" min="1"
+                           th:readonly="${!editMode or agreement.isLimited()}"
+                           placeholder="Enter number of days">
                 </div>
 
                 <!-- MAXIMUM KILOMETERS -->

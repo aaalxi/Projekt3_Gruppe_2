@@ -24,43 +24,43 @@ public class LeasingAgreementService {
     public LeasingAgreementService(LeasingAgreementRepository leasingAgreementRepository,
                                    CarService carService,
                                    CustomerService customerService,
-                                   LocationService locationService){
-        this.leasingAgreementRepository=leasingAgreementRepository;
-        this.carService=carService;
-        this.customerService=customerService;
-        this.locationService=locationService;
+                                   LocationService locationService) {
+        this.leasingAgreementRepository = leasingAgreementRepository;
+        this.carService = carService;
+        this.customerService = customerService;
+        this.locationService = locationService;
     }
 
     //Ava, if
     @Transactional
     public String createLeasingAgreement(LeasingAgreement agreement,
-                                       String frameNumber, Integer agreementDays){
+                                         String frameNumber, Integer agreementDays) {
         //Check if customer exist, sending error to controller if not
         Customer customer = customerService.getCustomerById(agreement.getCustomerId());
-        if (customer == null){
+        if (customer == null) {
             return "Customer does not exist";
         }
 
         //Check if car exists and is leasable
         Car car = carService.getCarByFrameNumber(frameNumber);
-        if(car == null ||car.getStatus() != CarStatus.LEASEABLE){
+        if (car == null || car.getStatus() != CarStatus.LEASEABLE) {
             return "Car it not leasable";
         } //Connecting selected car to agreement
         agreement.setCarNumber(car.getCarNumber());
 
         //Check dates
         String dateError = validateAgreementDates(agreement, agreementDays);
-        if(dateError!=null){
+        if (dateError != null) {
             return dateError;
         }
         //Check locations
         String locationError = validateLocations(agreement);
-        if(locationError!=null){
+        if (locationError != null) {
             return locationError;
         }
         //If this fails with runtimeE transactions rolls back
         int rowsUpdate = carService.updateStatusIfLeasable(car.getFrameNumber(), CarStatus.LEASED);
-        if (rowsUpdate == 0){
+        if (rowsUpdate == 0) {
             return "Car is not available";
         }
         System.out.println("Rows updated: " + rowsUpdate);
@@ -74,30 +74,32 @@ public class LeasingAgreementService {
             return "Start date is required";
         }
         if (agreement.isLimited()) {  //sets a limited agreement type to 150 days fixed
-            agreementDays=150;
+            agreement.setEndDate(agreement.getStartDate().plusDays(150));
         } else {
-            if (agreementDays == null || agreementDays < 90 || agreementDays > 1095) {
-                return "Duration for unlimited must be between 90 and 1095 days";
+            if (agreementDays == null) {
+                if (agreementDays < 90 || agreementDays > 1095) {
+                    return "Duration for unlimited must be between 90 and 1095 days";
+                }
             }
+            agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
         }
-        agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
         return null;
     }
 
     //Ava, Check locations returns null if locations are valid
-    public String validateLocations(LeasingAgreement agreement){
+    public String validateLocations(LeasingAgreement agreement) {
         Location pickupLocation = locationService.getLocationById(agreement.getPickupLocationId());
         Location dropoffLocation = locationService.getLocationById(agreement.getDropoffLocationId());
 
-        if(pickupLocation == null || dropoffLocation == null){
+        if (pickupLocation == null || dropoffLocation == null) {
             return "Location does not exist";
         }
-        if(pickupLocation.isDS()){
-            if(!dropoffLocation.isFDM()){
+        if (pickupLocation.isDS()) {
+            if (!dropoffLocation.isFDM()) {
                 return "DS Pickup requires FDM Dropoff adress";
             }
         } else {
-            if(dropoffLocation.isFDM()){
+            if (dropoffLocation.isFDM()) {
                 return "Bilabonnement Pickup adress requires Bilabonnement Dropoff adress";
             }
         }
@@ -107,10 +109,9 @@ public class LeasingAgreementService {
     //Ava, transactional (only) important here if used with other repo call
     @Transactional
     public void updateLeasingAgreement(int agreementId,
-                                       LeasingAgreement submitAgreement, Integer agreementDays){
-
+                                       LeasingAgreement submitAgreement, Integer agreementDays) {
         LeasingAgreement existingAgreement = getById(agreementId);
-        if (existingAgreement == null){
+        if (existingAgreement == null) {
             throw new IllegalArgumentException("Agreement does not exist");
         }
         //Update fields that are editable from submit form
@@ -118,14 +119,25 @@ public class LeasingAgreementService {
         existingAgreement.setMaximumKilometers(submitAgreement.getMaximumKilometers());
         existingAgreement.setPickupLocationId(submitAgreement.getPickupLocationId());
         existingAgreement.setDropoffLocationId(submitAgreement.getDropoffLocationId());
-        //Check duration
-        String dateError = validateAgreementDates(existingAgreement, agreementDays);
-        if(dateError!=null){
-            throw new IllegalArgumentException(dateError);
+        //Extend duration
+        if (agreementDays != null) {
+            if (existingAgreement.isLimited()) {
+                throw new IllegalArgumentException("Limited agreements can't be extended");
+            }
+            if (agreementDays <= 0) {
+                throw new IllegalArgumentException("Extension must be minimum of 1 day");
+            }
+            if (existingAgreement.getEndDate() == null) {
+                throw new IllegalArgumentException("Agreement has no end date");
+            }
+            if (existingAgreement.getStartDate() == null) {
+                throw new IllegalArgumentException("Agreement has no start date");
+            }
+            existingAgreement.setEndDate(existingAgreement.getStartDate().plusDays(agreementDays));
         }
         //Check locations
         String locationError = validateLocations(existingAgreement);
-        if(locationError!=null){
+        if (locationError != null) {
             throw new IllegalArgumentException(locationError);
         }
         leasingAgreementRepository.updateAgreement(existingAgreement);
@@ -133,24 +145,24 @@ public class LeasingAgreementService {
 
     //Ava
     @Transactional
-    public void endAgreement(int agreementId){
+    public void endAgreement(int agreementId) {
         LeasingAgreement agreement = getById(agreementId);
 
-        if(agreement == null){
+        if (agreement == null) {
             throw new IllegalArgumentException("Agreement does not exist");
         }
-        if (agreement.isClosed()){
+        if (agreement.isClosed()) {
             throw new IllegalArgumentException("Agreement already closed!");
         }
 
         //Check if end date has been reached, end date is after today
-        if(agreement.getEndDate() == null ||
-                agreement.getEndDate().isAfter(LocalDate.now())){
+        if (agreement.getEndDate() == null ||
+                agreement.getEndDate().isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("End date has not been reached yet");
         }
         Car car = carService.getCarByCarNumber(agreement.getCarNumber());
 
-        if (car == null){
+        if (car == null) {
             throw new IllegalArgumentException("Car does not exist");
         }//End date has been reached
         leasingAgreementRepository.endAgreement(agreementId); //Sets isClosed to true
@@ -158,10 +170,10 @@ public class LeasingAgreementService {
     }
 
     //Ava, HashMap of (key, value)
-    public Map<Integer, String> getCustomerNameMap(List <LeasingAgreement> agreements){
+    public Map<Integer, String> getCustomerNameMap(List<LeasingAgreement> agreements) {
         Map<Integer, String> customerNameMap = new HashMap<>();
 
-        for (LeasingAgreement agreement : agreements){
+        for (LeasingAgreement agreement : agreements) {
             Customer customer = customerService.getCustomerById(agreement.getCustomerId());
             customerNameMap.put(agreement.getAgreementId(), customer.getName());
         }
@@ -199,24 +211,25 @@ public class LeasingAgreementService {
     }
 
     //Ava
-    public LeasingAgreement getById(int agreementId){
+    public LeasingAgreement getById(int agreementId) {
         return leasingAgreementRepository.getById(agreementId);
     }
 
     //Ava
-    public List<LeasingAgreement> getAllLeasingAgreements(){
+    public List<LeasingAgreement> getAllLeasingAgreements() {
         return leasingAgreementRepository.getAll();
     }
 
     //Nicklas
-    public List<LeasingAgreement> getActiveAgreements(){
+    public List<LeasingAgreement> getActiveAgreements() {
         return leasingAgreementRepository.getActiveAgreements();
     }
 
     //Nicklas
-    public LeasingAgreement getAgreementsByPrepurchaseId(int id){
+    public LeasingAgreement getAgreementsByPrepurchaseId(int id) {
         return leasingAgreementRepository.getByPrepurchaseId(id);
     }
+
     //Jesper
     public LeasingAgreement getAgreementsByCarNumber(int carNumber) {
         return leasingAgreementRepository.getByCarNumber(carNumber);

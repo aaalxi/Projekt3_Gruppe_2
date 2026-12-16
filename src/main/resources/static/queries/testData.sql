@@ -176,7 +176,7 @@ INSERT INTO Customer (name, email, phone_number)
 VALUES ('Jarl', 'jarl@stud.ek.dk', '10101010'),
        ('Mo',' mo@stud.ek.dk', '20202020'),
        ('Sara','sara@stud.ek.dk', '30303030'),
-       ('Lasse', 'matias@stud.ek.dk', '40404040'),
+       ('Lasse', 'lasse@stud.ek.dk', '40404040'),
        ('Mariam', 'mariam@stud.ek.dk', '50505050');
 
 
