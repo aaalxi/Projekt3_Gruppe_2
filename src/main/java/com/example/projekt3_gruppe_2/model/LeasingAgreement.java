@@ -134,5 +134,17 @@ public class LeasingAgreement {
     public boolean isClosed() {
         return isClosed;
     }
+
+    public void setClosed(boolean closed) {
+        isClosed = closed;
+    }
+
+    public void setPrepurchaseId(Integer prepurchaseId) {
+        this.prepurchaseId = prepurchaseId;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
 }
 

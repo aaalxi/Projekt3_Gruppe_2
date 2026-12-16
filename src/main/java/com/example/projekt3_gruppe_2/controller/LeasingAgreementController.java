@@ -78,6 +78,12 @@ public class LeasingAgreementController {
             model.addAttribute("error", "Not allowed access to: Leasing-agreements");
             return "redirect:/dashboard";
         }
+        System.out.println("========== DEBUG LEASING ==========");
+        System.out.println("Start date: " + agreement.getStartDate());
+        System.out.println("Prepurchase ID: " + agreement.getPrepurchaseId());
+        System.out.println("Frame number: " + frameNumber);
+        System.out.println("Agreement days: " + agreementDays);
+        System.out.println("===================================");
         String error = leasingAgreementService.createLeasingAgreement(agreement, frameNumber, agreementDays);
         //Check if customer list is empty
         if(error!=null){
