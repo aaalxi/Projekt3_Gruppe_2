@@ -67,11 +67,11 @@ public class ConditionController {
         return "businessdeveloper/ConditionView";
     }
 
-    //Jesper
+    // Jesper - Shows the condition form only for authorized users and lists cars currently in maintenance.
     @GetMapping("/conditions/create")
     public String showConditionFindCar(HttpSession session, Model model) {
         if (!auth.canSeeConditions(session)) {
-            return "redirect:/a";
+            return "redirect:/dashboard";
         }
 
         model.addAttribute("maintenanceCars", carService.getCarsInMaintenance());

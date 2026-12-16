@@ -177,7 +177,7 @@ public class CarController {
             model.addAttribute("selectedBrandId", brandId);
             model.addAttribute("selectedModelId", modelId);
             model.addAttribute("created", false);
-            model.addAttribute("error", "Kontrollér bilens oplysninger, og vælg gyldigt mærke, model og trimniveau.");
+            model.addAttribute("error", "Check the vehicle details and select a valid brand, model, and trim level.");
             return "createCar";
         }
         if (car.getStatus() == null) {

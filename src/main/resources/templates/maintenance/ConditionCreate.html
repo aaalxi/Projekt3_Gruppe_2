@@ -74,14 +74,14 @@
             <!-- Nicklas - formnovalidate: adding a row must not require the other fields to be filled in -->
             <div class="form-actions form-actions-split">
                 <button class="btn btn-danger" type="submit" name="action" value="removeLastDamage"
-                        formnovalidate th:disabled="${#lists.isEmpty(conditionReport.damages)}">Fjern skade</button>
-                <button class="btn" type="submit" name="action" value="addDamage" formnovalidate>Tilføj skade</button>
+                        formnovalidate th:disabled="${#lists.isEmpty(conditionReport.damages)}">Remove damage</button>
+                <button class="btn" type="submit" name="action" value="addDamage" formnovalidate>Add damage</button>
             </div>
         </div>
 
         <div class="form-actions form-actions-split">
             <a class="link-secondary" th:href="@{/conditions/create}">Back</a>
-            <button class="btn" type="submit" name="action" value="save">Opret rapport</button>
+            <button class="btn" type="submit" name="action" value="save">Create report</button>
         </div>
     </form>
 </main>
