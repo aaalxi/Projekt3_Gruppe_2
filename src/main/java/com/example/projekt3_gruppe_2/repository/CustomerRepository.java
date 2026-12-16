@@ -106,4 +106,49 @@ public class CustomerRepository {
             }
         }
     }
+
+    public List<Customer> getCustomersByIds(List<Integer> customerIds) {
+        List<Customer> customers = new ArrayList<>();
+
+        if (customerIds.isEmpty()) {
+            return customers;
+        }
+
+        // Build "?, ?, ?" - one ? for each customer ID
+        String placeholders = "?";
+        for (int i = 1; i < customerIds.size(); i++) {
+            placeholders = placeholders + ", ?";
+        }
+
+        String sql = "SELECT customer_id, name, email, phone_number " +
+                "FROM Customer " +
+                "WHERE customer_id IN (" + placeholders + ")";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            // Fill the ? marks with customer IDs
+            int index = 1;
+            for (int customerId : customerIds) {
+                statement.setInt(index, customerId);
+                index++;
+            }
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    customers.add(new Customer(
+                            resultSet.getInt("customer_id"),
+                            resultSet.getString("name"),
+                            resultSet.getString("email"),
+                            resultSet.getString("phone_number")
+                    ));
+                }
+            }
+
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Could not retrieve customers", exception);
+        }
+
+        return customers;
+    }
 }

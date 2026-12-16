@@ -38,6 +38,10 @@ public class CustomerService {
         }
     }
 
+    public List<Customer> getCustomersByIds(List<Integer> customerIds) {
+        return customerRepository.getCustomersByIds(customerIds);
+    }
+
     // Jesper - Kontrollerer at de påkrævede felter er udfyldt, før kunden gemmes.
     public void createCustomer(Customer c) {
         if (c.getName() == null || c.getName().isBlank()
