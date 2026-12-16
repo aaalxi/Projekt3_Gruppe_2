@@ -23,8 +23,8 @@
         <h1>Close Agreement</h1>
         <p>Closing an active agreement is permanent and there's no 'are you sure' option. <br>
             This agreement status is:
-            <span class="badge" th:if="${agreement.isClosed()}">CLOSED</span>
-            <span class="badge" th:if="${!agreement.isClosed()}">ACTIVE</span>
+            <span class="field-hint" th:if="${agreement.isClosed()}">Closed</span>
+            <span class="field-hint" th:if="${!agreement.isClosed()}">Active</span>
         </p>
         <form th:action="@{/leasing/{id}/close(id=${agreement.agreementId})}" method="post">
             <button type="submit" class="btn">Close</button>

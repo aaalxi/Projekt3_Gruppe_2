@@ -10,6 +10,7 @@
 </header>
 <main class="container">
     <h1>Create prepurchase Agreement</h1>
+    <p>Cars with Status: 'Leasable' are available for prepurchase.</p>
 
     <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
 
@@ -21,8 +22,14 @@
     <form th:unless="${#lists.isEmpty(customers)}" th:action="@{/prepurchase/create}" method="post" class="card">
         <div class="form-row">
             <div class="form-group">
-                <label for="frameNumber">Frame number:</label>
-                <input id="frameNumber" name="frameNumber" type="text" th:value="${frameNumber}" required>
+                <label for="frameNumber">Car:</label>
+                <select id="frameNumber" name="frameNumber" required>
+                    <option value="">Framenumber:</option>
+                    <option th:each="car : ${cars}"
+                            th:value="${car.frameNumber}"
+                            th:text="${car.frameNumber + ' - ' + car.brand + ' - ' + car.model}">
+                    </option>
+                </select>
             </div>
 
             <div class="form-group">

@@ -21,7 +21,7 @@
           Pre-purchase agreement #<span th:text="${agreement.prePurchaseId}"></span>
         </h1>
         <p class="entity-trim">
-          <span th:if="${car != null}" th:text="${car.brand + ' ' + car.model}"></span>
+          <span th:if="${car != null}" th:text="${car.brand + ' ' + car.model + ','}"></span>
           <span th:if="${car == null}">Car no. <span th:text="${agreement.carNumber}"></span></span>
 
           <span th:text="${customer != null} ? ${customer.name} : 'Customer ' + ${agreement.customerId}"></span>

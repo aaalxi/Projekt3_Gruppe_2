@@ -128,8 +128,8 @@ CREATE TABLE Prepurchase
 
     CONSTRAINT fk_prepurchase_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
     CONSTRAINT fk_prepurchase_car FOREIGN KEY (car_number) REFERENCES Car (car_number),
-    -- UNIQUE PK, FK COMBINATION REFERENTIAL INTEGRITY --
-    CONSTRAINT uq_prepurchase_match UNIQUE (prepurchase_id, car_number, customer_id)
+    -- UNIQUE COMBINATION FOR COMPOSITE FK REFERENTIAL INTEGRITY --
+    CONSTRAINT uq_prepurchase_car UNIQUE (prepurchase_id, car_number)
 );
 
 -- CHILD TABLE --
@@ -144,15 +144,16 @@ CREATE TABLE LeasingAgreement
     maximum_kilometers      INT NOT NULL,
     start_date              DATE NOT NULL,
     end_date                DATE NOT NULL,
-    prepurchase_id          INT NULL UNIQUE,                                  -- FK NULLABLE --
+    prepurchase_id          INT NULL UNIQUE,                           -- FK NULLABLE, UNIQUE AVOID SAME PREPURCHASE --
     pickup_location_id      INT NOT NULL,                              -- FK --
     dropoff_location_id     INT NULL,                                  -- FK NULLABLE --
 
     CONSTRAINT fk_leasing_car FOREIGN KEY (car_number) REFERENCES Car (car_number),
     CONSTRAINT fk_leasing_customer FOREIGN KEY (customer_id) REFERENCES Customer (customer_id),
-    -- COMPOSITE FK REFERENTIAL INTEGRITY, TO CHECK CUSTOMER, CAR AND PREPURCHASE MATCHES --
-    CONSTRAINT fk_leasing_prepurchase_match FOREIGN KEY (prepurchase_id, customer_id, car_number)
-        REFERENCES Prepurchase(prepurchase_id, customer_id, car_number),
+
+    -- COMPOSITE FK REFERENTIAL INTEGRITY --
+    CONSTRAINT fk_leasing_prepurchase_car FOREIGN KEY (prepurchase_id, car_number)
+        REFERENCES Prepurchase(prepurchase_id, car_number),
 
     CONSTRAINT fk_leasing_pickup FOREIGN KEY (pickup_location_id) REFERENCES Location (location_id),
     CONSTRAINT fk_leasing_dropoff FOREIGN KEY (dropoff_location_id) REFERENCES Location (location_id)
@@ -173,7 +174,6 @@ CREATE TABLE ConditionReport
     excess_kilometers   INT NOT NULL,
     car_number          INT NOT NULL,                                 -- FK --
     user_id             INT NOT NULL,                                 -- FK --
-
     CONSTRAINT fk_conditionreport_car FOREIGN KEY (car_number) REFERENCES Car(car_number),
     CONSTRAINT fk_conditionreport_user FOREIGN KEY (user_id) REFERENCES User (user_id)
 );
@@ -184,6 +184,5 @@ CREATE TABLE Damage
     description         VARCHAR(255) NOT NULL,
     price               DECIMAL(8,2) NOT NULL,
     report_id           INT NOT NULL,                                  -- FK --
-
     CONSTRAINT fk_damage_conditionreport FOREIGN KEY (report_id) REFERENCES ConditionReport (report_id)
 )

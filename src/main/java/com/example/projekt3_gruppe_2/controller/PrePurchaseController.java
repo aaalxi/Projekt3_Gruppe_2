@@ -1,6 +1,7 @@
 package com.example.projekt3_gruppe_2.controller;
 
 import com.example.projekt3_gruppe_2.model.Car;
+import com.example.projekt3_gruppe_2.model.CarStatus;
 import com.example.projekt3_gruppe_2.model.Customer;
 import com.example.projekt3_gruppe_2.model.PrePurchaseAgreement;
 import com.example.projekt3_gruppe_2.service.*;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -45,6 +47,8 @@ public class PrePurchaseController {
         model.addAttribute("customerId", "");
         model.addAttribute("price", "");
         model.addAttribute("maximumKilometers", "");
+        List<Car> cars = carService.getAllCars(null, null, CarStatus.LEASEABLE);
+        model.addAttribute("cars", cars);
         auth.buildNav(session, model);
         return "CreatePrePurchase";
     }

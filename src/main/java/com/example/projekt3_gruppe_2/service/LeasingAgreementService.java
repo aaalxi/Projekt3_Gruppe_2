@@ -67,10 +67,7 @@ public class LeasingAgreementService {
             PrePurchaseAgreement prepurchase = prepurchaseService.getPrePurchaseById(agreement.getPrepurchaseId());
             if (prepurchase == null){
                 return "Prepurchase agreement does not exist";
-            } //Check if customer matches
-            if(prepurchase.getCustomerId()!=agreement.getCustomerId()){
-                return "Prepurchase belongs to another customer";
-            } //Check if car matches
+            }  //Check if car matches
             if(prepurchase.getCarNumber()!=car.getCarNumber()){
                 return "Prepurchase belongs to another car";
             }
