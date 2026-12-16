@@ -1,4 +1,4 @@
--- ALL INSERTION TO TEST DATA IN THIS FILE --
+-- RUN THIS FILE AFTER createDB.sql TO CREATE TEST DATA --
 
 USE projekt3_gruppe_2_db;
 -- PASSWORD FOR ALL: demo

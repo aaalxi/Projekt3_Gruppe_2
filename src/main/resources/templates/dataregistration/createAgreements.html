@@ -46,7 +46,6 @@
                 <label for="prepurchaseId">Prepurchase:</label>
                 <select id="prepurchaseId" th:field="*{prepurchaseId}">
                     <option value="">No prepurchase agreement</option>
-                    <option value="">Link to prepurchase agreement:</option>
                     <option th:each="prepurchase : ${prepurchaseList}"
                     th:value="${prepurchase.prePurchaseId}"
                     th:text="${prepurchase.prePurchaseId}">

@@ -62,11 +62,14 @@ public class LeasingAgreementService {
             return locationError;
         }
 
-        //Check prepurchaseId if its set
+        //Check prepurchaseId if set
         if (agreement.getPrepurchaseId()!=null){
             PrePurchaseAgreement prepurchase = prepurchaseService.getPrePurchaseById(agreement.getPrepurchaseId());
             if (prepurchase == null){
                 return "Prepurchase agreement does not exist";
+            }  //Check if car matches
+            if(prepurchase.getCarNumber()!=car.getCarNumber()){
+                return "Prepurchase belongs to another car";
             }
             agreement.setMaximumKilometers(prepurchase.getMaximumKilometers());
         }
