@@ -25,7 +25,12 @@ VALUES (1, 1, 'Golf'),
        (3, 2, '3 Series'),
        (4, 3, 'Corolla'),
        (5, 4, 'Model 3'),
-       (6, 5, 'A4');
+       (6, 5, 'A4'),
+       (7, 1, 'Tiguan'),
+       (8, 2, 'X5'),
+       (9, 3, 'RAV4'),
+       (10, 4, 'Model Y'),
+       (11, 5, 'Q5');
 
 -- TRIM LEVELS
 INSERT INTO TrimLevel (trim_level_id, model_id, trim_level_name)
@@ -35,7 +40,14 @@ VALUES (1, 1, 'Life'),
        (4, 3, 'M Sport'),
        (5, 4, 'Active'),
        (6, 5, 'Long Range'),
-       (7, 6, 'S-Line');
+       (7, 6, 'S-Line'),
+       (8, 7, 'Elegance'),
+       (9, 8, 'xDrive40i'),
+       (10, 9, 'Hybrid'),
+       (11, 10, 'Long Range'),
+       (12, 11, 'S-Line'),
+       (13, 1, 'Style'),
+       (14, 3, 'Luxury Line');
 
 -- EQUIPMENT
 INSERT INTO Equipment (equipment_id, equipment_name)
@@ -120,7 +132,68 @@ VALUES
 (7, 6),
 (7, 7),
 (7, 9),
-(7, 10);
+(7, 10),
+
+-- Additional trim level equipment
+(8, 1),
+(8, 2),
+(8, 4),
+(8, 5),
+(8, 6),
+(8, 7),
+(8, 9),
+(9, 1),
+(9, 2),
+(9, 3),
+(9, 4),
+(9, 5),
+(9, 6),
+(9, 7),
+(9, 8),
+(9, 9),
+(10, 1),
+(10, 2),
+(10, 4),
+(10, 5),
+(10, 6),
+(10, 7),
+(10, 9),
+(10, 10),
+(11, 1),
+(11, 2),
+(11, 3),
+(11, 5),
+(11, 6),
+(11, 8),
+(11, 9),
+(11, 10),
+(12, 1),
+(12, 2),
+(12, 3),
+(12, 4),
+(12, 5),
+(12, 6),
+(12, 7),
+(12, 9),
+(12, 10),
+(13, 1),
+(13, 2),
+(13, 3),
+(13, 4),
+(13, 5),
+(13, 6),
+(13, 7),
+(13, 9),
+(14, 1),
+(14, 2),
+(14, 3),
+(14, 4),
+(14, 5),
+(14, 6),
+(14, 7),
+(14, 8),
+(14, 9),
+(14, 10);
 
 
 -- CARS
@@ -151,6 +224,17 @@ VALUES
 (1010, 3, 'WVWZZZ1KZ6W100010', 25000.00, 32000.00, 0.00, 'LEASEABLE'),
 (1011, 4, 'WBA8E91010K100011', 35000.00, 35000.00, 145.00, 'LEASEABLE'),
 (1012, 6, '5YJ3E1EA7KF100012', 35000.00, 0.00, 0.00, 'LEASEABLE');
+
+-- CONDITION REPORTS
+INSERT INTO ConditionReport (report_id, kilometers_driven, excess_kilometers, car_number, user_id)
+VALUES (1, 120000, 2500, 1004, (SELECT user_id FROM User WHERE username = 'Niels')),
+       (2, 86500, 0, 1005, (SELECT user_id FROM User WHERE username = 'Niels')),
+       (3, 43200, 1200, 1007, (SELECT user_id FROM User WHERE username = 'Jannick'));
+
+INSERT INTO Damage (damage_id, description, price, report_id)
+VALUES (1, 'Small scratch on front bumper', 1800.00, 1),
+       (2, 'Worn interior trim', 950.00, 1),
+       (3, 'Stone chip in windshield', 2400.00, 3);
 
 -- TOWNS
 INSERT INTO Town (town_id, town_name, postal_code)
