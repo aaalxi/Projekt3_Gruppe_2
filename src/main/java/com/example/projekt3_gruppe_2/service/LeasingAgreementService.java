@@ -152,7 +152,7 @@ public class LeasingAgreementService {
             if (existingAgreement.getStartDate() == null) {
                 throw new IllegalArgumentException("Agreement has no start date");
             }
-            existingAgreement.setEndDate(existingAgreement.getStartDate().plusDays(agreementDays));
+            existingAgreement.setEndDate(existingAgreement.getEndDate().plusDays(agreementDays));
         }
         //Check locations
         String locationError = validateLocations(existingAgreement);
