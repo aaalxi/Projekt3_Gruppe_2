@@ -34,7 +34,7 @@ CREATE TABLE CarModel
     brand_id             INT          NOT NULL,                      -- FK --
     model_name           VARCHAR(255) NOT NULL,
 
-    -- REFERENTIAL INTEGRITY: --
+    -- FK CONSTRAINT REFERENTIAL INTEGRITY --
     CONSTRAINT fk_carmodel_brand FOREIGN KEY (brand_id) REFERENCES Brand (brand_id)
 );
 
@@ -44,7 +44,7 @@ CREATE TABLE TrimLevel
     model_id             INT          NOT NULL,                      -- FK --
     trim_level_name      VARCHAR(255) NOT NULL,
 
-    -- FOREIGN KEY CONSTRAINTS:  --
+    -- FOREIGN KEY CONSTRAINTS --
     CONSTRAINT fk_trimlevel_carmodel FOREIGN KEY (model_id) REFERENCES CarModel (model_id)
 );
 
@@ -54,7 +54,7 @@ CREATE TABLE Equipment
     equipment_name      VARCHAR(255)  NOT NULL
 );
 
--- COMBINATION TABLE/ HAS A. MAYBE THERE SHOULD BE ON DELETE CASCADE HERE --
+-- COMBINATION TABLE/ HAS A --
 CREATE TABLE TrimLevelEquipment
 (
     trim_level_id       INT          NOT NULL,                       -- FK --
@@ -92,7 +92,6 @@ CREATE TABLE StreetName
     street_id           INT AUTO_INCREMENT PRIMARY KEY,               -- PK --
     town_id             INT             NOT NULL,                     -- FK --
     street_name         VARCHAR(255)    NOT NULL,
-
     CONSTRAINT fk_streetname_town FOREIGN KEY (town_id) REFERENCES Town (town_id)
 );
 
@@ -104,7 +103,6 @@ CREATE TABLE Location
     isDS                BOOLEAN          NOT NULL,
     isFDM               BOOLEAN          NOT NULL,
     street_id           INT              NOT NULL,                     -- FK--
-
     CONSTRAINT fk_location_streetname FOREIGN KEY (street_id) REFERENCES StreetName (street_id)
 );
 
