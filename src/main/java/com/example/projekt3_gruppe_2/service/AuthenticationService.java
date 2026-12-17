@@ -32,7 +32,6 @@ public class AuthenticationService {
         } return null;
     }
 
-    //Ava
     public boolean allowedAccess (User user, String password){
         return encoder.matches(password, user.getPassword());
     }
