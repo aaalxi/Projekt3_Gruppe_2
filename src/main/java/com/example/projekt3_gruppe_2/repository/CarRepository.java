@@ -150,7 +150,9 @@ public class CarRepository {
         }
     }
 
-    // William - Henter biler, hvor du kan filtrere efter brand, model og status
+    //WILLIAM - Henter biler, hvor du kan filtrere efter brand, model og status
+    //WILLIAM - ? bliver sat i statement.setString
+    //WILLIAM - I hvert ? par tjekker første ? for null (filter ignoreres), sekundær ? tjekker match
     public List<Car> getAllCars(String brand, String model, CarStatus status) {
         String sql = """
                 SELECT c.car_number, c.frame_number, c.trim_level_id,
@@ -166,6 +168,9 @@ public class CarRepository {
                 ORDER BY c.car_number
                 """;
 
+        //WILLIAM - Tom string bliver til null
+        //Hvis ikke null (eller tom) er String (x)Value = (x)
+        //Enum bliver til String og null er null
         String brandValue = (brand == null || brand.isBlank()) ? null : brand;
         String modelValue = (model == null || model.isBlank()) ? null : model;
         String statusValue = (status == null) ? null : status.name();
@@ -194,7 +199,7 @@ public class CarRepository {
                                     resultSet.getBigDecimal("registration_fee"),
                                     resultSet.getDouble("co2_emission"),
                                     CarStatus.valueOf(resultSet.getString("status")))
-                            //WILLIAM .valueOf() konvertering STRING-VALUE <=> ENUM
+                            //WILLIAM .valueOf() konvertering fra database STRING-VALUE --> ENUM
                     );
                 }
             }
