@@ -1,9 +1,6 @@
 package com.example.projekt3_gruppe_2.controller;
 
-import com.example.projekt3_gruppe_2.model.Car;
-import com.example.projekt3_gruppe_2.model.CarStatus;
-import com.example.projekt3_gruppe_2.model.Customer;
-import com.example.projekt3_gruppe_2.model.PrePurchaseAgreement;
+import com.example.projekt3_gruppe_2.model.*;
 import com.example.projekt3_gruppe_2.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
@@ -23,13 +20,17 @@ public class PrePurchaseController {
     private final LeasingAgreementService leasingAgreementService;
     private final CarService carService;
     private final AuthenticationService auth;
+    private final PriceCalculatorService priceCalculatorService;
+    private final ConditionReportService conditionReportService;
 
-    public PrePurchaseController(CustomerService customerService, PrePurchaseService prePurchaseService, AuthenticationService auth, CarService carService, LeasingAgreementService leasingAgreementService) {
+    public PrePurchaseController(CustomerService customerService, PrePurchaseService prePurchaseService, AuthenticationService auth, CarService carService, LeasingAgreementService leasingAgreementService, PriceCalculatorService priceCalculatorService, ConditionReportService conditionReportService) {
         this.customerService = customerService;
         this.prePurchaseService = prePurchaseService;
         this.auth = auth;
         this.carService = carService;
         this.leasingAgreementService = leasingAgreementService;
+        this.priceCalculatorService = priceCalculatorService;
+        this.conditionReportService = conditionReportService;
     }
 
     @GetMapping("/prepurchase")
@@ -92,10 +93,13 @@ public class PrePurchaseController {
         if (!auth.canSeeLeasing(session)) {
             return "redirect:/dashboard";
         }
+
         PrePurchaseAgreement agreement = prePurchaseService.getPrePurchaseById(id);
         if (agreement == null) {
             return "redirect:/prepurchase";
         }
+
+        ConditionReport report = conditionReportService.getReportByCarNumber(agreement.getCarNumber());
 
         Customer customer = customerService.getCustomerById(agreement.getCustomerId());
 
@@ -105,6 +109,7 @@ public class PrePurchaseController {
         model.addAttribute("customer", customer);
         model.addAttribute("car", car);
         model.addAttribute("leasing", leasingAgreementService.getAgreementsByPrepurchaseId(id));
+        model.addAttribute("finalPrePurchasePrice", priceCalculatorService.calculateFinalPrePurchasePrice(agreement, report));
         auth.buildNav(session, model);
         return "PrePurchaseDetail";
     }

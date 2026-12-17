@@ -38,9 +38,9 @@
     <h2>Key figures</h2>
     <div class="stat-grid">
       <div class="stat-tile">
-        <span class="stat-label">Base purchase price</span>
+        <span class="stat-label">Final purchase price</span>
         <span class="stat-value">
-          <span th:text="${#numbers.formatDecimal(agreement.price, 1, 'POINT', 2, 'COMMA')}"></span>
+          <span th:text="${#numbers.formatDecimal(finalPrePurchasePrice, 1, 'POINT', 2, 'COMMA')}"></span>
           <span class="stat-unit">DKK</span>
         </span>
       </div>

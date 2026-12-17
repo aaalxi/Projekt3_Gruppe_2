@@ -13,6 +13,10 @@ import java.math.BigDecimal;
 public class PriceCalculatorService {
     public BigDecimal calculateFinalPrePurchasePrice (PrePurchaseAgreement agreement,
                                                      ConditionReport report) {
+        if (report == null) {
+            return agreement.getPrice();
+        }
+
         return agreement.getPrice().subtract(calculateFinalAdditionalFee(report));
     }
 
