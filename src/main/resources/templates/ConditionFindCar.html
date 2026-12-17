@@ -15,7 +15,7 @@
     <div class="card">
         <form method="get" th:action="@{/conditions/create/new}">
             <label for="carNumber">Car Number</label>
-            <input id="carNumber" type="text" name="carNumber" th:value="${carNumber}">
+            <input id="carNumber" type="number" name="carNumber" th:value="${carNumber}">
             <button class="btn" type="submit">Find car</button>
         </form>
     </div>
