@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -35,6 +34,9 @@ public class PrePurchaseController {
 
     @GetMapping("/prepurchase")
     public String showPrePurchases(Model model, HttpSession session) {
+        if (!auth.canSeeLeasing(session)) {
+            return "redirect:/dashboard";
+        }
         model.addAttribute("prePurchases", prePurchaseService.getAllPrePurchaseAgreements());
         auth.buildNav(session, model);
         return "prepurchaseList";
@@ -42,6 +44,9 @@ public class PrePurchaseController {
 
     @GetMapping("/prepurchase/create")
     public String showCreatePrePurchaseForm(Model model, HttpSession session) {
+        if (!auth.canSeeLeasing(session)) {
+            return "redirect:/dashboard";
+        }
         model.addAttribute("customers", customerService.getAllCustomers());
         model.addAttribute("frameNumber", "");
         model.addAttribute("customerId", "");
@@ -58,7 +63,11 @@ public class PrePurchaseController {
                                     @RequestParam(defaultValue = "") String customerId,
                                     @RequestParam(defaultValue = "") String price,
                                     @RequestParam(defaultValue = "") String maximumKilometers,
-                                    Model model) {
+                                    Model model,
+                                    HttpSession session) {
+        if (!auth.canSeeLeasing(session)) {
+            return "redirect:/dashboard";
+        }
         try {
             prePurchaseService.createPrePurchase(
                     frameNumber,
@@ -80,6 +89,9 @@ public class PrePurchaseController {
 
     @GetMapping("/prepurchase/details")
     public String prePurchaseDetails(@RequestParam int id, Model model, HttpSession session) {
+        if (!auth.canSeeLeasing(session)) {
+            return "redirect:/dashboard";
+        }
         PrePurchaseAgreement agreement = prePurchaseService.getPrePurchaseById(id);
         if (agreement == null) {
             return "redirect:/prepurchase";

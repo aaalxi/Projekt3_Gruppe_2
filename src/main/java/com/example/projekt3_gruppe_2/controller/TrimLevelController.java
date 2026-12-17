@@ -37,6 +37,9 @@ public class TrimLevelController {
             @RequestParam(required = false) Integer brandId,
             @ModelAttribute("trimLevel") TrimLevel trimLevel,
             Model model, HttpSession session) {
+        if (!auth.canSeeTrimLevels(session)) {
+            return "redirect:/dashboard";
+        }
         model.addAttribute("brandList", carService.getAllBrands());
         model.addAttribute("equipmentList", trimLevelService.getAllEquipments());
 
@@ -57,7 +60,11 @@ public class TrimLevelController {
             @RequestParam(required = false) Integer brandId,
             @RequestParam(required = false) List<Integer> equipmentIds,
             RedirectAttributes redirectAttributes,
-            Model model) {
+            Model model,
+            HttpSession session) {
+        if (!auth.canSeeTrimLevels(session)) {
+            return "redirect:/dashboard";
+        }
         try {
             trimLevelService.createTrimLevel(trimLevel, equipmentIds);
 
