@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Create User</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <th:block th:replace="~{fragments/head :: common('Create User')}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/components/forms.css}">
 </head>
 <body>
 <header>
@@ -14,23 +11,38 @@
 <main>
     <div class="container">
         <h1> Create a new User in the System</h1>
-        <p th:if="${error}" th:text="${error}"></p>
+        <p class="subtitle">Create a User by giving them a username, password and a role</p>
+        <p th:if="${error}" th:text="${error}" role="alert"></p>
 
         <div class="card">
             <form th:action="@{/admin/createUser}" th:object="${user}" method="post">
-                <label for="username">Username:</label>
-                <input type="text" id="username" th:field="*{username}" placeholder="Choose User name" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" th:field="*{username}"
+                               placeholder="Choose user name" autocomplete="off" required>
+                    </div>
 
-                <label for="password">Password:</label>
-                <input type="password" id="password" th:field="*{password}" placeholder="Choose password" required>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" th:field="*{password}"
+                               placeholder="Choose password" autocomplete="new-password" required>
+                    </div>
 
-                <label for="role">Role:</label>
-                <select id="role" th:field="*{role}" required>
-                    <option value="">Choose Role for User</option>
-                    <option th:each="role : ${roles}" th:value="${role}" th:text="${role}"></option>
-                </select>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" th:field="*{role}" required>
+                            <option value="">Choose role for user</option>
+                            <option th:each="role : ${roles}" th:value="${role}" th:text="${role}"></option>
+                        </select>
+                    </div>
+                </div>
 
-                <button class="btn" type="submit">Create</button>
+                <!-- Cancel on the left, button on the right -->
+                <div class="form-actions">
+                    <a class="link-secondary" th:href="@{/users}">Cancel</a>
+                    <button class="btn" type="submit">Create</button>
+                </div>
             </form>
         </div>
     </div>

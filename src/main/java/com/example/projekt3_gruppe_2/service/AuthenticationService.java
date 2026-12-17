@@ -64,8 +64,14 @@ public class AuthenticationService {
         return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
     }
 
+    public boolean canEditLeasing(HttpSession session) {return hasAnyRole(session, Role.ADMIN,  Role.DATA_REGISTRATION);}
+
     public boolean canCreateCars(HttpSession session) {
         return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
+    }
+
+    public boolean canCreateCondition(HttpSession session) {
+        return hasAnyRole(session, Role.DAMAGE_AND_REPAIR, Role.ADMIN);
     }
 
     public boolean isBusinessDeveloper(HttpSession session) {
@@ -89,7 +95,7 @@ public class AuthenticationService {
     }
 
     public boolean canSeeLeasing(HttpSession session) {
-        return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
+        return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN, Role.BUSINESS_DEVELOPER);
     }
 
     public boolean canSeeCustomers(HttpSession session) {
@@ -97,7 +103,7 @@ public class AuthenticationService {
     }
 
     public boolean canSeeConditions(HttpSession session) {
-        return hasAnyRole(session, Role.DAMAGE_AND_REPAIR, Role.ADMIN);
+        return hasAnyRole(session, Role.DAMAGE_AND_REPAIR, Role.ADMIN, Role.BUSINESS_DEVELOPER);
     }
 
     public boolean canSeeUsers(HttpSession session) {
@@ -121,6 +127,8 @@ public class AuthenticationService {
         model.addAttribute("navUsers", canSeeUsers(session));
         model.addAttribute("navLocations", canSeeLocations(session));
         model.addAttribute("navTrimLevels", canSeeTrimLevels(session));
+        model.addAttribute("navEditLeasing", canEditLeasing(session));
+        model.addAttribute("navCreateCondition", canCreateCondition(session));
     }
 
     public boolean canSeeLeasedCars(HttpSession session) {

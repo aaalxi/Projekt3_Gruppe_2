@@ -25,6 +25,8 @@
     /* Knapper og topbjælke */
     --color-primary: #000;
     --color-primary-hover: #333;
+    --color-less-noticable: #555;
+    --color-less-noticable-hover: #aaa;
 
     /* Car Status */
     --color-status-leaseable: #1b7a2b;

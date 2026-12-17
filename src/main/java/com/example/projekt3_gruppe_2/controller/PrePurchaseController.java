@@ -48,6 +48,7 @@ public class PrePurchaseController {
         if (!auth.canSeeLeasing(session)) {
             return "redirect:/dashboard";
         }
+        model.addAttribute("canEditLeasing", auth.canEditLeasing(session));
         model.addAttribute("customers", customerService.getAllCustomers());
         model.addAttribute("frameNumber", "");
         model.addAttribute("customerId", "");

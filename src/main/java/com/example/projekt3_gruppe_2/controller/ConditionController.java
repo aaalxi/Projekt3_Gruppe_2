@@ -70,7 +70,7 @@ public class ConditionController {
     // Jesper - Shows the condition form only for authorized users and lists cars currently in maintenance.
     @GetMapping("/conditions/create")
     public String showConditionFindCar(HttpSession session, Model model) {
-        if (!auth.canSeeConditions(session)) {
+        if (!auth.canCreateCondition(session)) {
             return "redirect:/dashboard";
         }
 
@@ -82,6 +82,9 @@ public class ConditionController {
     // Nicklas -  Opens the empty report form for one car
     @GetMapping("/conditions/create/new")
     public String showForm(@RequestParam(defaultValue = "0") int carNumber, Model model, HttpSession session) {
+        if(!auth.canCreateCondition(session)) {
+            return "redirect:/dashboard";
+        }
         Car car = carService.getCarByCarNumber(carNumber);
 
         if (car == null || car.getStatus() != CarStatus.MAINTENANCE) {

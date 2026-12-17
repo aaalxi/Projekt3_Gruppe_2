@@ -11,7 +11,7 @@
     border-radius: 2px;
 }
 
-.btn:hover:not(:disabled) {
+.btn:hover:not(:disabled, .btn-addition, .btn-danger) {
     background: var(--color-primary-hover);
 }
 
@@ -21,6 +21,14 @@
 
 .btn-danger:hover {
     background: var(--color-error-hover);
+}
+
+.btn-addition {
+    background: var(--color-less-noticable);
+}
+
+.btn-addition:hover {
+    background: var(--color-less-noticable-hover)
 }
 
 .btn-secondary {

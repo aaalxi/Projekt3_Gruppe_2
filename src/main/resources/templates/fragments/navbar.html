@@ -12,7 +12,7 @@
                 <input type="checkbox" id="agreements-toggle" class="nav-dropdown-toggle">
                 <label for="agreements-toggle" class="nav-dropdown-label">Agreements ▾</label>
                 <div class="nav-dropdown-menu">
-                    <a th:href="@{/leasing}">LeasingAgreement</a>
+                    <a th:if="${navEditLeasing}" th:href="@{/leasing}">LeasingAgreement</a>
                     <a th:href="@{/prepurchase}">PrePurchaseAgreement</a>
                     <a th:href="@{/overview/leasing}">LeasingOverview</a>
                 </div>
@@ -24,7 +24,7 @@
                 <input type="checkbox" id="conditions-toggle" class="nav-dropdown-toggle">
                 <label for="conditions-toggle" class="nav-dropdown-label">Condition Reports ▾</label>
                 <div class="nav-dropdown-menu">
-                    <a th:href="@{/conditions/create}">Create Condition Report</a>
+                    <a th:if="${navCreateCondition}" th:href="@{/conditions/create}">Create Condition Report</a>
                     <a th:href="@{/conditions}">View Condition Reports</a>
                 </div>
             </div>

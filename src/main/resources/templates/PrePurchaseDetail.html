@@ -135,7 +135,7 @@
       <dl class="info-grid info-grid-single" th:if="${leasing != null}">
         <div class="info-item">
           <dt>Leasing agreement ID</dt>
-          <dd><a th:href="@{/leasing/{id}/edit(id=${leasing.agreementId})}"
+          <dd><a th:href="@{/leasing/detail(id=${leasing.agreementId})}"
                  th:text="${leasing.agreementId}"></a></dd>
         </div>
         <div class="info-item">

@@ -11,7 +11,7 @@
     <h1>Pre-purchase Agreements</h1>
     <p class="subtitle">See the current pre-purchase agreements</p>
 
-    <div class="card">
+    <div class="card" th:if="${canEditLeasing}">
         <h2>Create pre-purchase agreement</h2>
         <a class="btn" th:href="@{/prepurchase/create}">Create New Pre-purchase Agreement</a>
     </div>
