@@ -96,11 +96,11 @@ public class LeasingAgreementRepository {
                 "maximum_kilometers = ?, " +
                 "end_date = ?, " +
                 "pickup_location_id = ?," +
-                "dropoff_location_id = ? " +
+                "dropoff_location_id = ?, " +
                 "WHERE agreement_id = ?";
         jdbcTemplate.update(sql,  agreement.getPrice(), agreement.getMaximumKilometers(),
-                agreement.getEndDate(), agreement.getPickupLocationId(), agreement.getDropoffLocationId(),
-                agreement.getAgreementId());
+                agreement.getEndDate(), agreement.getPickupLocationId(),
+                agreement.getDropoffLocationId(), agreement.getAgreementId());
     }
 
     //Ava

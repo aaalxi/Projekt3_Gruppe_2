@@ -135,9 +135,9 @@ public class LeasingAgreementService {
         }
         //Update fields that are editable from submit form
         existingAgreement.setPrice(submitAgreement.getPrice());
-        existingAgreement.setMaximumKilometers(submitAgreement.getMaximumKilometers());
         existingAgreement.setPickupLocationId(submitAgreement.getPickupLocationId());
         existingAgreement.setDropoffLocationId(submitAgreement.getDropoffLocationId());
+
         //Extend duration
         if (agreementDays != null) {
             if (existingAgreement.isLimited()) {
