@@ -112,7 +112,7 @@
 
     <div class="card-grid">
         <div class="card">
-            <h2>Customer</h2>
+            <h2>User</h2>
             <div class="user-identity">
                 <div class="avatar"
                      th:text="${userWhoCreated != null} ? ${#strings.toUpperCase(#strings.substring(userWhoCreated.username, 0, 1))} : '?'">
@@ -126,7 +126,7 @@
             </div>
             <dl class="info-grid info-grid-single">
                 <div class="info-item">
-                    <dt>Customer ID</dt>
+                    <dt>User ID</dt>
                     <dd th:if="${userWhoCreated != null}" th:text="${userWhoCreated.getUserId()}"></dd>
                 </div>
             </dl>
