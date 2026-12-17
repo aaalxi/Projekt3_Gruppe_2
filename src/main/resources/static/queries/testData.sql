@@ -1,4 +1,4 @@
--- RUN THIS FILE AFTER createDB.sql TO CREATE TEST DATA --
+-- RUN THIS FILE AFTER 'createDB.sql' TO CREATE TEST DATA --
 
 USE projekt3_gruppe_2_db;
 -- PASSWORD FOR ALL: demo

@@ -85,18 +85,20 @@ public class LeasingAgreementService {
         return null;
     }
 
-    //Ava, Check start and sets end date from agreement type, returns null if dates are valid
+    // Ava, Check start and sets end date from agreement type, returns null if dates are valid
     private String validateAgreementDates(LeasingAgreement agreement, Integer agreementDays) {
+
         if (agreement.getStartDate() == null) {
             return "Start date is required";
         }
-        if (agreement.isLimited()) {  //sets a limited agreement type to 150 days fixed
+        if (agreement.isLimited()) {
+            // Sets a limited agreement to 150 days fixed
             agreement.setEndDate(agreement.getStartDate().plusDays(150));
+
         } else {
-            if (agreementDays == null) {
-                if (agreementDays < 90 || agreementDays > 1095) {
-                    return "Duration for unlimited must be between 90 and 1095 days";
-                }
+            // Checks that an unlimited agreement has a valid duration
+            if (agreementDays == null || agreementDays < 90 || agreementDays > 1095) {
+                return "Duration for unlimited must be between 90 and 1095 days";
             }
             agreement.setEndDate(agreement.getStartDate().plusDays(agreementDays));
         }
@@ -133,9 +135,9 @@ public class LeasingAgreementService {
         }
         //Update fields that are editable from submit form
         existingAgreement.setPrice(submitAgreement.getPrice());
-        existingAgreement.setMaximumKilometers(submitAgreement.getMaximumKilometers());
         existingAgreement.setPickupLocationId(submitAgreement.getPickupLocationId());
         existingAgreement.setDropoffLocationId(submitAgreement.getDropoffLocationId());
+
         //Extend duration
         if (agreementDays != null) {
             if (existingAgreement.isLimited()) {

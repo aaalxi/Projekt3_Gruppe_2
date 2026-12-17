@@ -44,6 +44,18 @@
                     <input type="text" th:value="${customer.name + ' - ' + customer.email}" readonly>
                 </div>
 
+                <!-- PREPURCHASE? -->
+                <div class="form-group">
+                    <label for="prepurchaseId">Prepurchase Id:</label>
+                    <select id="prepurchaseId" th:field="*{prepurchaseId}" disabled>
+                        <option value="">No prepurchase agreement</option>
+                        <option th:each="prepurchase : ${prepurchaseList}"
+                                th:value="${prepurchase.prePurchaseId}"
+                                th:text="${prepurchase.prePurchaseId}">
+                        </option>
+                    </select>
+                </div>
+
                 <!-- CAR -->
                 <div class="form-row">
                     <label>Car:</label>
@@ -77,7 +89,7 @@
                     <input type="date" id="endDate" th:field="*{endDate}" readonly>
                 </div>
 
-                <!-- EXTEND AGREEMENT, HERE agreementDays is a 'name' not a $param.-->
+                <!-- EXTEND AGREEMENT -->
                 <div class="form-row" th:if="${editMode and !agreement.isLimited()}">
                     <label for="agreementDays">Extend with:</label>
                     <input type="number" id="agreementDays"

@@ -52,4 +52,7 @@ public class TrimLevel {
         this.equipmentList = equipmentList;
     }
 
+    public void setTrimLevelId(Integer trimLevelId) {
+        this.trimLevelId = trimLevelId;
+    }
 }
