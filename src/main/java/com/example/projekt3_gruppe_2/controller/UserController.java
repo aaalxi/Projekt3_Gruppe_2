@@ -97,7 +97,7 @@ public class UserController {
         if (!auth.isAdmin(session)) {
             return "redirect:/dashboard";
         }
-        int sessionUserId = (Integer) session.getAttribute("currentUserId");
+        int sessionUserId = (Integer) session.getAttribute("userId");
 
         try {
             service.deleteUser(userId, sessionUserId);
