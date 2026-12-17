@@ -191,6 +191,7 @@ public class LeasingAgreementController {
         model.addAttribute("agreement", agreement);
         model.addAttribute("car", carService.getCarByCarNumber(agreement.getCarNumber()));
         model.addAttribute("locations", locationService.getAll());
+        model.addAttribute("prepurchaseList" , prepurchaseService.getAllPrePurchaseAgreements());
         model.addAttribute("editMode", editMode);
         if(error!=null){
             model.addAttribute("error", error);
