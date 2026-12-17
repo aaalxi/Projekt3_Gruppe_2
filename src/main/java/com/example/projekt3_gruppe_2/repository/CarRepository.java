@@ -200,7 +200,7 @@ public class CarRepository {
             }
             return cars;
         } catch (SQLException exception) {
-            throw new IllegalStateException("Kunne ikke hente biler", exception);
+            throw new IllegalStateException("Couldn't retrieve cars", exception);
         }
     }
 

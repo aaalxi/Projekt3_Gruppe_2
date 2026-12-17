@@ -12,7 +12,7 @@
     <h1>Create Car</h1>
     <p class="subtitle">Create car and choose brand, model & trim level</p>
 
-    <p class="success" th:if="${created}" role="status">Bilen er oprettet.</p>
+    <p class="success" th:if="${created}" role="status">Car is created</p>
     <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
 
     <!-- GET-genindlæsning bruger de samme felter, så indtastede værdier bevares. -->
@@ -102,7 +102,7 @@
                 </div>
                 <div class="form-group">
                     <label for="registrationFee">Registration Fee</label>
-                    <input id="registrationFee" type="number" min="0" step="0.1" max="99999.99"
+                    <input id="registrationFee" type="number" min="0" step="0.1" max="999999.99"
                            th:field="*{registrationFee}" required>
                 </div>
                 <div class="form-group">
