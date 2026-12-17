@@ -29,13 +29,13 @@ class UserControllerUnitTest {
 
     private Model model;
     private UserController controller;
-
+/*
     @BeforeEach
     void setUp() {
         model = new ExtendedModelMap();
         controller = new UserController(service, auth);
     }
-
+*/
     // ---------- Access Check  ----------
 
     @Test
