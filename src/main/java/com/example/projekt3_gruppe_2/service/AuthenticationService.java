@@ -118,6 +118,7 @@ public class AuthenticationService {
         return hasAnyRole(session, Role.DATA_REGISTRATION, Role.ADMIN);
     }
 
+    // Nicklas - Checks if the user has permission to se the navbar link
     public void buildNav(HttpSession session, Model model) {
         model.addAttribute("navLoggedIn", isLoggedIn(session));
         model.addAttribute("navCars", canSeeCars(session));

@@ -13,7 +13,7 @@
 
     <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
 
-    <div class="card">
+    <div class="card" th:if="${canCreateConditions}">
         <h2>Create condition report</h2>
         <a class="btn" th:href="@{/conditions/create}">Create New Condition Report</a>
     </div>

@@ -38,6 +38,7 @@ public class PrePurchaseController {
         if (!auth.canSeeLeasing(session)) {
             return "redirect:/dashboard";
         }
+        model.addAttribute("canEditLeasing", auth.canEditLeasing(session));
         model.addAttribute("prePurchases", prePurchaseService.getAllPrePurchaseAgreements());
         auth.buildNav(session, model);
         return "prepurchaseList";

@@ -40,6 +40,7 @@ public class ConditionController {
         if (!auth.canSeeConditions(session)) {
             return "redirect:/dashboard";
         }
+        model.addAttribute("canCreateConditions", auth.canCreateCondition(session));
         model.addAttribute("conditionReports", conditionReportService.getAllReports());
         auth.buildNav(session, model);
         return "businessdeveloper/ConditionList";

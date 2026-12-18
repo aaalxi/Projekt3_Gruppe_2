@@ -85,6 +85,7 @@ public class TrimLevelController {
                 model.addAttribute("modelList", carService.getModelsByBrand(brandId));
             }
 
+            auth.buildNav(session, model);
             return "createTrimLevel";
         }
     }

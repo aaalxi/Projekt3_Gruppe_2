@@ -74,6 +74,8 @@ public class CarController {
         model.addAttribute("leasingAgreement", leasingAgreementService.getAgreementsByCarNumber(car.getCarNumber()));
         model.addAttribute("prePurchaseAgreement", prePurchaseService.getPrePurchaseByCarNumber(car.getCarNumber()));
         model.addAttribute("conditionReport", conditionReportService.getReportByCarNumber(car.getCarNumber()));
+        model.addAttribute("canSeeLeasing", auth.canSeeLeasing(session));
+        model.addAttribute("canSeeConditions", auth.canSeeConditions(session));
         auth.buildNav(session, model);
         return "car/CarDetails";
     }
