@@ -229,7 +229,7 @@ VALUES
 INSERT INTO ConditionReport (report_id, kilometers_driven, excess_kilometers, car_number, user_id)
 VALUES (1, 120000, 2500, 1004, (SELECT user_id FROM User WHERE username = 'Niels')),
        (2, 86500, 0, 1005, (SELECT user_id FROM User WHERE username = 'Niels')),
-       (3, 43200, 1200, 1007, (SELECT user_id FROM User WHERE username = 'Jannick'));
+       (3, 43200, 1200, 1007, (SELECT user_id FROM User WHERE username = 'Niels'));
 
 INSERT INTO Damage (damage_id, description, price, report_id)
 VALUES (1, 'Small scratch on front bumper', 1800.00, 1),
