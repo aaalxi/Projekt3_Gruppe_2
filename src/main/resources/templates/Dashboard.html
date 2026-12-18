@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <!-- Nicklas - th:block: thymeleaf element that does not create an HTML element (would be bad if it did).
+        th:replace is used to insert the common head fragment,
+        instead of needing to write the same head on every page -->
     <th:block th:replace="~{fragments/head :: common('Dashboard')}"></th:block>
     <link rel="stylesheet" th:href="@{/css/components/avatar.css}">
     <link rel="stylesheet" th:href="@{/css/components/entity-header.css}">
